@@ -1,0 +1,516 @@
+[
+  {
+    "id": "needs-analysis",
+    "title": "Needs Analysis",
+    "category": "Understand needs",
+    "purpose": "Turn evidence about how people use a product into solution-independent needs.",
+    "when": "When the brief is vague or users are asking for specific features before the problem is understood.",
+    "inputs": [
+      "User observations and interview notes",
+      "Product boundary and intended users"
+    ],
+    "steps": [
+      "Observe representative tasks and capture direct quotes or workarounds.",
+      "Interpret each observation as a positive statement of what the product enables.",
+      "Group related needs, preserve evidence and validate the wording with users.",
+      "Flag unsupported needs for follow-up and agree which needs matter most."
+    ],
+    "example": "A technician props open a battery cover with a screwdriver. Record “The technician can keep the service opening clear while using both hands” and trace it to the observation.",
+    "output": "A hierarchy of validated needs with evidence, relative importance and open questions.",
+    "pitfalls": [
+      "Recording a requested feature as a need",
+      "Treating frequent comments as proof of importance"
+    ],
+    "prompt": "Group my observations into solution-independent needs. For each, cite the source observation, identify uncertain interpretations and suggest a validation question. Evidence: [paste anonymised notes].",
+    "references": [
+      "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
+    ]
+  },
+  {
+    "id": "stakeholder-analysis",
+    "title": "Stakeholder Analysis",
+    "category": "Understand needs",
+    "purpose": "Identify who affects the design, who is affected and whose input is needed for decisions.",
+    "when": "When responsibilities, approval rights or effects across the product life cycle are unclear.",
+    "inputs": [
+      "Product and life-cycle boundary",
+      "Known users, operators and decision makers"
+    ],
+    "steps": [
+      "List stakeholders across manufacture, installation, operation, service and disposal.",
+      "Record interests, concerns, influence and exposure to consequences.",
+      "Identify decision owners and develop an engagement plan for each group.",
+      "Validate the map with stakeholders and revisit it when scope changes."
+    ],
+    "example": "For a dosing pump, operators value clear priming feedback, service staff need seal access and quality engineers own contamination acceptance criteria.",
+    "output": "A stakeholder map with interests, decision authority and agreed engagement actions.",
+    "pitfalls": [
+      "Confusing authority with exposure to risk",
+      "Omitting installers, maintainers or downstream users"
+    ],
+    "prompt": "Map stakeholders for [product and context]. Identify their interests, potential impact, decision rights and a suitable engagement action. Mark unknown ownership explicitly.",
+    "references": [
+      "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
+    ]
+  },
+  {
+    "id": "user-scenarios",
+    "title": "User Scenarios",
+    "category": "Understand needs",
+    "purpose": "Describe how a person pursues a goal in context so the team can uncover design demands.",
+    "when": "When interfaces, usage conditions or abnormal interactions need to be made concrete.",
+    "inputs": [
+      "User roles and goals",
+      "Context observations and known use constraints"
+    ],
+    "steps": [
+      "Specify an actor, trigger, starting condition and success condition.",
+      "Write the sequence from the actor’s viewpoint and include system feedback.",
+      "Add realistic variations such as interruptions, gloves or loss of power.",
+      "Walk through the scenario with representative users and extract candidate needs."
+    ],
+    "example": "A gloved line operator sees a feeder jam, makes the machine safe, clears the obstruction and checks its state before restarting.",
+    "output": "A set of reviewed scenarios and a traceable list of needs and unanswered questions.",
+    "pitfalls": [
+      "Writing an idealised demonstration only",
+      "Embedding unvalidated design decisions in the scenario"
+    ],
+    "prompt": "Draft normal and interrupted scenarios for [actor, goal and context]. Include triggers, feedback and success conditions. Mark assumptions and extract candidate needs separately.",
+    "references": [
+      "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
+    ]
+  },
+  {
+    "id": "requirements-development",
+    "title": "Requirements Development",
+    "category": "Understand needs",
+    "purpose": "Translate validated needs into measurable, traceable requirements with verification criteria.",
+    "when": "When several teams must design or verify against a shared specification.",
+    "inputs": [
+      "Validated needs and constraints",
+      "Interfaces and feasible measurement methods"
+    ],
+    "steps": [
+      "Trace each requirement to a need or governing constraint.",
+      "Write one obligation per statement with a measurable limit and applicable conditions.",
+      "Assign a verification method and capture unresolved thresholds as decisions.",
+      "Review for feasibility, ambiguity, conflicts and coverage before baselining."
+    ],
+    "example": "The enclosure shall limit mass to 2.4 kg in its fully assembled configuration, including fasteners. Verify by weighing the assembly on a calibrated balance.",
+    "output": "A requirement set with identifiers, sources, limits, rationale and verification methods.",
+    "pitfalls": [
+      "Using terms such as lightweight without a limit",
+      "Mixing several obligations in one requirement"
+    ],
+    "prompt": "Rewrite [needs and constraints] as atomic, verifiable requirements. Include source, operating condition, acceptance criterion and verification method. Flag any limits that require a decision.",
+    "references": [
+      "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
+    ]
+  },
+  {
+    "id": "requirements-prioritisation",
+    "title": "Requirements Prioritisation",
+    "category": "Understand needs",
+    "purpose": "Make trade-offs explicit and agree which requirements deserve the most design effort.",
+    "when": "When resources are limited or advancing one requirement can compromise another.",
+    "inputs": [
+      "Traceable requirements",
+      "Stakeholder priorities and mandatory constraints"
+    ],
+    "steps": [
+      "Identify mandatory constraints and their authority before ranking preferences.",
+      "Agree comparison criteria and a scoring scale with decision owners.",
+      "Rank discretionary requirements and record dependencies and disputed scores.",
+      "Check sensitivity to the weights and document the decision rationale."
+    ],
+    "example": "A portable pump must fit the specified envelope. Beyond that constraint, the team ranks one-handed carrying higher than a further reduction in refill time.",
+    "output": "A prioritised requirement set with mandatory constraints, trade-offs and decision rationale.",
+    "pitfalls": [
+      "Allowing preferences to offset mandatory constraints",
+      "Treating small score differences as decisive"
+    ],
+    "prompt": "Help rank [requirements] against [criteria]. Keep mandatory requirements separate, show how scores were assigned and flag rank changes under plausible weights.",
+    "references": [
+      "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
+    ]
+  },
+  {
+    "id": "functional-analysis",
+    "title": "Functional Analysis",
+    "category": "Define functions",
+    "purpose": "Describe what the product must do and how its subfunctions relate.",
+    "when": "When exploring architectures or diagnosing missing responsibilities across interfaces.",
+    "inputs": [
+      "System boundary and main purpose",
+      "Relevant flows and operating modes"
+    ],
+    "steps": [
+      "Express the overall function as a verb and object.",
+      "Break it into subfunctions that transform, transfer or control flows.",
+      "Connect material, energy and signal flows and check external interfaces.",
+      "Review coverage across operating modes and leave alternative working principles open."
+    ],
+    "example": "A fixture locates the workpiece, applies force and releases the workpiece. A separate indication function communicates whether clamping is complete.",
+    "output": "A function structure with named subfunctions, flows and interfaces.",
+    "pitfalls": [
+      "Using component names as functions",
+      "Ignoring reset, fault or service modes"
+    ],
+    "prompt": "Build a function structure for [system]. Name each function with a verb and object and identify its flows and operating modes. Flag unresolved boundaries.",
+    "references": [
+      "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
+    ]
+  },
+  {
+    "id": "black-box",
+    "title": "Black Box",
+    "category": "Define functions",
+    "purpose": "Define the system through its external inputs, outputs and overall transformation.",
+    "when": "When setting scope or comparing concepts that use different internal mechanisms.",
+    "inputs": [
+      "System purpose and context",
+      "Known external interfaces and operating modes"
+    ],
+    "steps": [
+      "Draw the system boundary and label the main transformation.",
+      "List the incoming and outgoing material, energy and signals.",
+      "Include unwanted outputs and distinguish operating modes where relevant.",
+      "Check the boundary with adjacent system owners and resolve missing flows."
+    ],
+    "example": "A handheld label applicator receives labels, operator force and positioning input. It outputs an applied label and spent backing material.",
+    "output": "A boundary diagram and a list of external flows and assumptions.",
+    "pitfalls": [
+      "Including internal parts in the boundary diagram",
+      "Omitting waste, heat or fault signals"
+    ],
+    "prompt": "Create a black-box description for [system and context]. Group flows as material, energy or signal and flag missing information about boundaries and operating modes.",
+    "references": [
+      "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
+    ]
+  },
+  {
+    "id": "transparent-box",
+    "title": "Transparent Box",
+    "category": "Define functions",
+    "purpose": "Expose the internal subfunctions and flows that realise a black-box transformation.",
+    "when": "When the overall transformation is agreed and internal interactions need to be explored.",
+    "inputs": [
+      "Black-box boundary and flows",
+      "Main operating modes and known constraints"
+    ],
+    "steps": [
+      "Carry the black-box boundary and its external flows into the diagram.",
+      "Add internal functions with named input and output ports.",
+      "Connect flows and show branches, storage and control where applicable.",
+      "Trace each external flow end to end and check alternate operating modes."
+    ],
+    "example": "A label applicator feeds the label web, separates the label from its liner, presses the label onto the package and collects the spent liner.",
+    "output": "A connected internal function structure consistent with the system boundary.",
+    "pitfalls": [
+      "Drawing only an assembly layout",
+      "Leaving connections or intermediate outputs unnamed"
+    ],
+    "prompt": "Decompose [black-box description] into internal subfunctions. Show the flow between each pair, reconcile external flows and flag assumptions about storage and control.",
+    "references": [
+      "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
+    ]
+  },
+  {
+    "id": "fast-diagram",
+    "title": "FAST Diagram",
+    "category": "Define functions",
+    "purpose": "Test the logic of a function hierarchy by asking how each function is achieved and why it exists.",
+    "when": "When a team needs to agree which functions serve the basic objective before allocating cost or exploring options.",
+    "inputs": [
+      "Scope and candidate basic function",
+      "Candidate supporting functions"
+    ],
+    "steps": [
+      "Define the scope and write functions as verb–noun pairs.",
+      "Read rightward by asking how the function is achieved.",
+      "Read leftward by asking why the adjacent function is needed.",
+      "Show simultaneous or supporting functions separately and verify the logic with the team."
+    ],
+    "example": "For a reusable shipping case, “protect instrument” leads rightward to “limit motion” and then “locate instrument”. Reading left explains why the location feature exists.",
+    "output": "A reviewed Function Analysis System Technique diagram with scope and supporting relationships.",
+    "pitfalls": [
+      "Using the diagram as a time sequence",
+      "Adding functions that fail the reverse why check"
+    ],
+    "prompt": "Propose a FAST diagram for [product and scope]. Show the main how–why chain and supporting functions, then flag each relationship that needs team validation.",
+    "references": [
+      "Lawrence D. Miles, Techniques of Value Analysis and Engineering, 3rd ed., function analysis.",
+      "Thomas J. Snodgrass and Muthiah Kasi, Function Analysis: The Stepping Stones to Good Value."
+    ]
+  },
+  {
+    "id": "scamper",
+    "title": "SCAMPER",
+    "category": "Generate concepts",
+    "purpose": "Use targeted prompts to generate variants of an existing concept.",
+    "when": "When there is a starting design and incremental or unconventional variants are welcome.",
+    "inputs": [
+      "A base concept or component",
+      "Target functions and relevant constraints"
+    ],
+    "steps": [
+      "Name the concept and the function you want to improve.",
+      "Generate variants by applying Substitute, Combine, Adapt, Modify, Put to another use, Eliminate and Reverse or Rearrange.",
+      "Sketch promising variants and state how each would help.",
+      "Cluster duplicates and identify feasibility questions for follow-up."
+    ],
+    "example": "For a service cover, combine the handle and latch, eliminate loose screws or reverse the hinge direction to improve tool access.",
+    "output": "A set of concept variants and questions for evaluation.",
+    "pitfalls": [
+      "Scoring each idea as soon as it is proposed",
+      "Keeping superficial variants with no functional effect"
+    ],
+    "prompt": "Apply all seven SCAMPER prompts to [concept and goal]. For each idea, describe the physical design change, likely functional effect and one feasibility check.",
+    "references": [
+      "Bob Eberle, SCAMPER: Games for Imagination Development."
+    ]
+  },
+  {
+    "id": "tjalve",
+    "title": "Tjalve",
+    "category": "Generate concepts",
+    "purpose": "Explore product structures by varying the arrangement and embodiment of functional elements.",
+    "when": "When working principles are emerging and physical layout still offers design freedom.",
+    "inputs": [
+      "Functional elements and interfaces",
+      "Envelope, load paths and packaging constraints"
+    ],
+    "steps": [
+      "Identify the elements that carry each function and their key relationships.",
+      "Sketch alternative relative positions, orientations and connections.",
+      "Vary the form and integration of the elements in promising arrangements.",
+      "Compare sketches against interfaces, access, force paths and manufacturing constraints."
+    ],
+    "example": "For a compact clamp, place the actuation above, beside or within the jaw structure, then sketch how each layout routes loads and permits access.",
+    "output": "A set of alternative product structures with sketches and embodiment trade-offs.",
+    "pitfalls": [
+      "Refining part geometry before exploring arrangements",
+      "Changing a layout without rechecking force and access paths"
+    ],
+    "prompt": "Using Tjalve’s structural design approach, propose alternative arrangements for [elements and constraints]. Describe relative position, connections and embodiment issues for each.",
+    "references": [
+      "Eskild Tjalve, A Short Course in Industrial Design, Newnes-Butterworths, 1979."
+    ]
+  },
+  {
+    "id": "brainwriting",
+    "title": "Brainwriting",
+    "category": "Generate concepts",
+    "purpose": "Generate and extend ideas through silent written contribution.",
+    "when": "When a group needs broad participation or verbal brainstorming is dominated by a few people.",
+    "inputs": [
+      "A focused engineering challenge",
+      "A shared format for words and sketches"
+    ],
+    "steps": [
+      "Set a clear challenge and explain how contributions will circulate.",
+      "Give participants equal time to write or sketch initial ideas independently.",
+      "Pass ideas around for additions and variations over several rounds.",
+      "Review the ideas as a group, consolidate duplicates and nominate follow-up concepts."
+    ],
+    "example": "Engineers independently sketch ways to guide a connector into place. Other participants extend the sketches with asymmetric keys, tapered lead-ins and tactile feedback.",
+    "output": "An idea collection with development notes and candidate concepts.",
+    "pitfalls": [
+      "Critiquing ideas during the writing rounds",
+      "Making the challenge too broad for meaningful additions"
+    ],
+    "prompt": "Design a short brainwriting session for [engineering challenge and group size]. Supply a focused challenge statement, round instructions and a lightweight way to capture follow-up ideas.",
+    "references": [
+      "Bernd Rohrbach, Kreativ nach Regeln: Methode 635, Absatzwirtschaft, 1969."
+    ]
+  },
+  {
+    "id": "morphological-matrix",
+    "title": "Morphological Matrix",
+    "category": "Generate concepts",
+    "purpose": "Generate system concepts by combining alternative working principles for subfunctions.",
+    "when": "When several subfunctions have viable alternatives and the team wants to explore their combinations.",
+    "inputs": [
+      "A function structure",
+      "Candidate working principles and interface constraints"
+    ],
+    "steps": [
+      "Use each critical subfunction as a row in the matrix.",
+      "Populate each row with distinct working principles or embodiments.",
+      "Identify incompatible combinations and select coherent paths through the rows.",
+      "Sketch the complete concepts and check flows and interfaces across the chosen principles."
+    ],
+    "example": "For a inspection fixture, combine a vee-block for location, a toggle clamp for retention and a laser line for alignment. Compare other coherent combinations.",
+    "output": "A morphological matrix and a shortlist of coherent system concepts.",
+    "pitfalls": [
+      "Assuming every combination is feasible",
+      "Listing cosmetic variants as working principles"
+    ],
+    "prompt": "Create a morphological matrix for [subfunctions and constraints]. Suggest distinct working principles, flag incompatibilities and propose three coherent combinations with rationale.",
+    "references": [
+      "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
+    ]
+  },
+  {
+    "id": "assumption-mapping",
+    "title": "Assumption Mapping",
+    "category": "Reduce uncertainty",
+    "purpose": "Expose uncertain beliefs and identify which ones could most affect the design decision.",
+    "when": "Before committing resources when the evidence for key design claims varies.",
+    "inputs": [
+      "Concept or decision under review",
+      "Existing evidence and known constraints"
+    ],
+    "steps": [
+      "Write assumptions as individually testable claims.",
+      "Record evidence for each claim and estimate the consequence if false.",
+      "Prioritise high-consequence claims supported by weak evidence.",
+      "Assign owners, evidence needs and review dates to the most important claims."
+    ],
+    "example": "A snap-fit concept assumes repeated removal will preserve retention force. The claim ranks high because failure would eliminate the architecture and bench evidence is missing.",
+    "output": "An assumption register ranked by consequence and strength of evidence.",
+    "pitfalls": [
+      "Confusing a known fact with a hypothesis",
+      "Ranking uncertainty without considering consequences"
+    ],
+    "prompt": "Extract testable assumptions from [concept and evidence]. Rank by consequence if false and strength of evidence, and suggest one way to resolve each priority assumption.",
+    "references": [
+      "Eric Ries, The Lean Startup, Crown Business, 2011, leap-of-faith assumptions and validated learning."
+    ]
+  },
+  {
+    "id": "killer-experiments",
+    "title": "Killer Experiments",
+    "category": "Reduce uncertainty",
+    "purpose": "Run a focused test that could rule out a concept before further investment.",
+    "when": "When a design depends on a critical, uncertain and testable claim.",
+    "inputs": [
+      "A critical hypothesis",
+      "Quantitative pass/fail criterion and representative conditions"
+    ],
+    "steps": [
+      "State the hypothesis and the decision that the test will inform.",
+      "Set the rejection threshold and measurement conditions in advance.",
+      "Build the simplest representative test setup and check measurement repeatability.",
+      "Run the test, record deviations and make the agreed decision or identify why the result was inconclusive."
+    ],
+    "example": "Before tooling a latch, test a representative joint to see whether it retains at least 120 N after 500 release cycles under the defined temperature condition.",
+    "output": "A test record with threshold, measured results, limitations and a concept decision.",
+    "pitfalls": [
+      "Moving the pass threshold after seeing results",
+      "Using a surrogate that omits the likely failure mechanism"
+    ],
+    "prompt": "Propose a focused test for [critical assumption]. Define the decision, rejection threshold, representative conditions, measurements and what would make the result inconclusive.",
+    "references": [
+      "Douglas C. Montgomery, Design and Analysis of Experiments, Wiley."
+    ]
+  },
+  {
+    "id": "pugh-matrix",
+    "title": "Pugh Matrix",
+    "category": "Evaluate and refine",
+    "purpose": "Compare concepts against a reference using agreed criteria and visible reasoning.",
+    "when": "When several concepts are defined well enough for relative comparison but precise estimates are unavailable.",
+    "inputs": [
+      "Comparable concept descriptions",
+      "Decision criteria and a credible reference concept"
+    ],
+    "steps": [
+      "Screen concepts against hard constraints.",
+      "Choose a credible datum and agree on the criteria.",
+      "Rate each viable concept better, same or worse than the datum per criterion, recording evidence and unknowns.",
+      "Review patterns, combine strengths and reassess with a different datum if the conclusion is sensitive."
+    ],
+    "example": "A tool-free cover improves service time over the current screw-fastened cover but worsens accidental opening resistance. The team investigates a secondary retention feature.",
+    "output": "A comparison matrix with rationale, unresolved criteria and candidates for refinement.",
+    "pitfalls": [
+      "Treating the tally as an automatic winner",
+      "Scoring unknown performance as equal"
+    ],
+    "prompt": "Build a Pugh matrix for [concepts] relative to [datum] using [criteria]. Explain each rating, distinguish unknowns from equal scores and suggest combinations worth exploring.",
+    "references": [
+      "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering, Addison-Wesley, 1991."
+    ]
+  },
+  {
+    "id": "design-to-cost",
+    "title": "Design to Cost",
+    "category": "Evaluate and refine",
+    "purpose": "Use a cost target to guide architecture and engineering trade-offs while maintaining required performance.",
+    "when": "When the allowable unit cost is known and the design still allows meaningful trade-offs.",
+    "inputs": [
+      "Target cost, volume and cost boundary",
+      "Current cost estimate and required performance"
+    ],
+    "steps": [
+      "State the target, volume, currency and cost boundary.",
+      "Build a baseline estimate and identify dominant cost drivers and uncertainty.",
+      "Allocate cost targets while protecting critical requirements.",
+      "Evaluate alternatives and update the estimate with supplier or process evidence as the design matures."
+    ],
+    "example": "A sensor bracket must cost under €3 at annual volume of 40,000. Compare bending and casting using tooling amortisation, cycle time, scrap and finish costs.",
+    "output": "A costed baseline and an action plan with owners and assumptions.",
+    "pitfalls": [
+      "Comparing estimates at different volumes",
+      "Reducing piece cost while increasing assembly cost"
+    ],
+    "prompt": "Analyse [design and cost inputs] against [target and volume]. Identify cost drivers, propose design changes and show which assumptions most affect estimated cost.",
+    "references": [
+      "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
+    ]
+  },
+  {
+    "id": "value-engineering",
+    "title": "Value Engineering",
+    "category": "Evaluate and refine",
+    "purpose": "Improve the relationship between required function and the resources spent to deliver it.",
+    "when": "When cost or complexity seems disproportionate to the function achieved.",
+    "inputs": [
+      "Function descriptions and acceptance criteria",
+      "Cost and performance evidence"
+    ],
+    "steps": [
+      "Define the basic and supporting functions and assign costs where possible.",
+      "Identify high-cost functions or weak value using stakeholder needs and evidence.",
+      "Generate alternative ways to deliver the required functions.",
+      "Compare life-cycle cost, performance and risk, then document implementation decisions."
+    ],
+    "example": "An enclosure has a separate guard and bracket. An integrated formed part could retain guarding and stiffness while reducing parts and assembly time.",
+    "output": "A function-cost assessment and proposals supported by performance and life-cycle trade-offs.",
+    "pitfalls": [
+      "Removing supporting functions without checking who depends on them",
+      "Ignoring tooling, maintenance and replacement costs"
+    ],
+    "prompt": "Assess the value of [product and known costs]. Map costs to functions, identify improvement opportunities and compare options on performance, life-cycle cost and risk.",
+    "references": [
+      "Lawrence D. Miles, Techniques of Value Analysis and Engineering, 3rd ed."
+    ]
+  },
+  {
+    "id": "dfma",
+    "title": "DFMA",
+    "category": "Evaluate and refine",
+    "purpose": "Simplify product manufacture and assembly by examining part necessity, process capability and assembly effort.",
+    "when": "When embodiment is open enough to change geometry, part count or joining strategy.",
+    "inputs": [
+      "Assembly sequence and bill of materials",
+      "Manufacturing processes, volume and service constraints"
+    ],
+    "steps": [
+      "Map part handling, orientation, insertion, fastening and inspection.",
+      "Review whether each separate part is needed for movement, material or access.",
+      "Propose part integration, easier orientations and process-compatible geometry.",
+      "Compare tooling, tolerance, assembly effort and service impacts before selecting changes."
+    ],
+    "example": "Replace two loose spacers in a housing with moulded bosses after evaluating mould access, sink marks, alignment tolerance and repairability.",
+    "output": "A ranked Design for Manufacture and Assembly improvement list with manufacturing and service impacts.",
+    "pitfalls": [
+      "Reducing part count at the expense of service access",
+      "Assuming tighter tolerances are free"
+    ],
+    "prompt": "Review [BOM, assembly sequence and processes] for DFMA. Identify difficult operations, suggest specific changes and explain impacts on tooling, tolerances and service.",
+    "references": [
+      "Geoffrey Boothroyd, Peter Dewhurst and Winston Knight, Product Design for Manufacture and Assembly, 3rd ed., CRC Press."
+    ]
+  }
+]

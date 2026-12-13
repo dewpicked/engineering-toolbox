@@ -1,0 +1,128 @@
+[
+  {
+    "id": "understand",
+    "title": "Understand users and stakeholders",
+    "description": "Clarify who the product serves and what they need.",
+    "recommendations": [
+      {
+        "method": "needs-analysis",
+        "reason": "Turn observations and requests into evidence-backed needs."
+      },
+      {
+        "method": "stakeholder-analysis",
+        "reason": "Identify who should inform or approve decisions."
+      },
+      {
+        "method": "user-scenarios",
+        "reason": "Reveal demands through realistic use situations."
+      }
+    ]
+  },
+  {
+    "id": "specify",
+    "title": "Define what the product must do",
+    "description": "Translate needs into functions and verifiable requirements.",
+    "recommendations": [
+      {
+        "method": "requirements-development",
+        "reason": "Translate needs into measurable acceptance criteria."
+      },
+      {
+        "method": "requirements-prioritisation",
+        "reason": "Resolve conflicting demands and agree priorities."
+      },
+      {
+        "method": "functional-analysis",
+        "reason": "Break the overall purpose into linked subfunctions."
+      },
+      {
+        "method": "black-box",
+        "reason": "Make system scope and interfaces explicit."
+      },
+      {
+        "method": "transparent-box",
+        "reason": "Trace external flows through internal subfunctions."
+      },
+      {
+        "method": "fast-diagram",
+        "reason": "Check the logic linking basic and supporting functions."
+      }
+    ]
+  },
+  {
+    "id": "generate",
+    "title": "Generate alternative concepts",
+    "description": "Explore working principles, layouts and design variants.",
+    "recommendations": [
+      {
+        "method": "morphological-matrix",
+        "reason": "Combine working principles across functions."
+      },
+      {
+        "method": "scamper",
+        "reason": "Find variations of a starting concept."
+      },
+      {
+        "method": "tjalve",
+        "reason": "Explore alternative physical arrangements."
+      },
+      {
+        "method": "brainwriting",
+        "reason": "Collect and develop contributions from the whole group."
+      }
+    ]
+  },
+  {
+    "id": "de-risk",
+    "title": "Reduce a critical uncertainty",
+    "description": "Find and test the assumptions that could change a decision.",
+    "recommendations": [
+      {
+        "method": "assumption-mapping",
+        "reason": "Rank uncertain claims by evidence and consequence."
+      },
+      {
+        "method": "killer-experiments",
+        "reason": "Test a claim that could rule out a concept."
+      }
+    ]
+  },
+  {
+    "id": "choose",
+    "title": "Compare and select concepts",
+    "description": "Make concept trade-offs and the evidence behind them visible.",
+    "recommendations": [
+      {
+        "method": "pugh-matrix",
+        "reason": "Compare alternatives against a credible reference."
+      },
+      {
+        "method": "requirements-prioritisation",
+        "reason": "Agree which performance differences matter most."
+      },
+      {
+        "method": "killer-experiments",
+        "reason": "Gather evidence when one uncertainty dominates the decision."
+      }
+    ]
+  },
+  {
+    "id": "optimise",
+    "title": "Reduce cost and assembly effort",
+    "description": "Improve cost, manufacturing and assembly while protecting function.",
+    "recommendations": [
+      {
+        "method": "design-to-cost",
+        "reason": "Use a target to guide design trade-offs."
+      },
+      {
+        "method": "value-engineering",
+        "reason": "Find lower-resource ways to deliver the required function."
+      },
+      {
+        "method": "dfma",
+        "reason": "Simplify part manufacture and assembly."
+      }
+    ]
+  }
+]

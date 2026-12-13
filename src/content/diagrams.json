@@ -1,0 +1,120 @@
+{
+  "stakeholder-analysis": {
+    "title": "Influence and impact map",
+    "type": "table",
+    "columns": ["Impact on stakeholder", "Lower decision influence", "Higher decision influence"],
+    "rows": [
+      ["Higher impact", "Operators · observe priming tasks", "Quality engineers · agree contamination criteria"],
+      ["Lower impact", "Training team · share operating changes", "Procurement · consult on supplier constraints"]
+    ],
+    "caption": "Illustrative map for the dosing pump. Use the two dimensions to plan engagement and confirm who owns each decision."
+  },
+  "user-scenarios": {
+    "title": "Feeder jam recovery",
+    "type": "flow",
+    "tracks": [
+      {"label": "Main scenario", "nodes": ["Jam alert appears", "Operator makes the machine safe", "Operator clears the jam", "Operator checks readiness before restart"]},
+      {"label": "Variation at the readiness check", "nodes": ["Readiness check fails", "Operator keeps the machine stopped", "Operator follows the escalation procedure"]}
+    ],
+    "caption": "Sketch the normal sequence and a realistic variation. Each step is a chance to check what the operator needs to know or do."
+  },
+  "functional-analysis": {
+    "title": "Fixture function structure",
+    "type": "flow",
+    "tracks": [
+      {"label": "Workpiece and clamping functions", "nodes": ["Locate workpiece", "Apply clamping force", "Hold workpiece", "Release workpiece"]},
+      {"label": "Signal path from the holding function", "nodes": ["Detect clamp state", "Indicate clamp status"]}
+    ],
+    "caption": "Name each block by what it does. Showing the signal path separately makes the indication function visible alongside the physical work."
+  },
+  "black-box": {
+    "title": "Label applicator boundary",
+    "type": "flow",
+    "tracks": [
+      {"nodes": [
+        {"title": "Inputs", "detail": "Label web · operator force · positioning input"},
+        {"title": "Apply label", "detail": "System boundary", "emphasis": true},
+        {"title": "Outputs", "detail": "Applied label · spent liner"}
+      ]}
+    ],
+    "caption": "Read across the system boundary from inputs to outputs. The middle block names the overall transformation."
+  },
+  "transparent-box": {
+    "title": "Inside the label applicator",
+    "type": "box",
+    "tracks": [
+      {"nodes": ["Feed label web", {"title":"Separate label from liner","branch":"Collect spent liner"}, "Press label onto package"]}
+    ],
+    "caption": "The dashed outline is the same applicator boundary used in the Black Box example. The web enters the feed block. At separation, the label and liner follow different paths and leave as an applied label and spent liner."
+  },
+  "fast-diagram": {
+    "title": "How–why logic for a shipping case",
+    "type": "flow",
+    "direction": "both",
+    "tracks": [{"nodes": ["Protect instrument", "Limit motion", "Locate instrument"]}],
+    "caption": "Move right to ask how a function is achieved. Move left to ask why a function is needed. For example, locating the instrument helps limit motion."
+  },
+  "tjalve": {
+    "title": "Three layouts for the same clamp functions",
+    "type": "layouts",
+    "layouts": [
+      {"label": "Actuator above", "position": "above"},
+      {"label": "Actuator beside", "position": "beside"},
+      {"label": "Actuator within", "position": "within"}
+    ],
+    "caption": "Each sketch retains actuation and clamping. Compare where the actuator sits relative to the jaw, then check the resulting load path, envelope and access."
+  },
+  "brainwriting": {
+    "title": "How ideas develop across rounds",
+    "type": "table",
+    "columns": ["Idea", "Round 1 · propose", "Round 2 · pass and extend", "Round 3 · pass and extend"],
+    "rows": [
+      ["A", "Asha · tapered lead-in", "Sam · asymmetric key", "Lou · tactile end stop"],
+      ["B", "Sam · floating mount", "Lou · limit lateral travel", "Asha · add a centring spring"],
+      ["C", "Lou · chamfered guide", "Asha · guide the cable first", "Sam · protect the guide during insertion"]
+    ],
+    "caption": "The people rotate between rows while each idea stays on its own sheet. The team reviews the ideas after the silent rounds."
+  },
+  "morphological-matrix": {
+    "title": "Build a concept across the rows",
+    "type": "table",
+    "columns": ["Subfunction", "Principle A", "Principle B", "Principle C"],
+    "rows": [
+      ["Locate workpiece", {"text":"Vee-block","selected":true}, "Locating pins", "Adjustable nest"],
+      ["Retain workpiece", "Spring clip", {"text":"Toggle clamp","selected":true}, "Vacuum pad"],
+      ["Check alignment", "Reference marks", "Dial indicator", {"text":"Laser line","selected":true}]
+    ],
+    "caption": "The highlighted cells form one inspection-fixture concept. Choose one working principle per row and check whether the selected principles work together."
+  },
+  "assumption-mapping": {
+    "title": "What should the team test first?",
+    "type": "table",
+    "columns": ["Consequence if false", "Weak evidence", "Stronger evidence"],
+    "rows": [
+      ["High", {"text":"Snap-fit retains force after repeated removal · test first","selected":true}, "Housing fits the installation envelope · confirm with final parts"],
+      ["Low", "Tool-free release saves a few seconds · investigate if useful", "Label is legible under normal lighting · monitor"]
+    ],
+    "caption": "Place each claim by the consequence of being wrong and the strength of the evidence. Start with claims that could change the decision and have little supporting evidence."
+  },
+  "pugh-matrix": {
+    "title": "Compare cover designs against a datum",
+    "type": "table",
+    "columns": ["Criterion", "Screw-fastened cover · datum", "Tool-free cover"],
+    "rows": [
+      ["Service time", "0 · reference", "+ · quicker access"],
+      ["Resistance to accidental opening", "0 · reference", "− · latch can be bumped"],
+      ["Envelope", "0 · reference", "0 · same envelope"],
+      ["Cycle life", "0 · reference", "? · test needed"]
+    ],
+    "caption": "Use + for better, 0 for same and − for worse relative to the datum. The question mark shows where the team still needs evidence."
+  },
+  "dfma": {
+    "title": "Loose spacers versus moulded bosses",
+    "type": "flow",
+    "tracks": [
+      {"label": "Before · three parts in the spacing operation", "nodes": ["Position housing", "Insert spacer 1", "Insert spacer 2"]},
+      {"label": "After · one part in the spacing operation", "nodes": [{"title":"Position housing with integrated bosses","emphasis":true}]}
+    ],
+    "caption": "Integrating the two spacers removes two handling steps. Check mould access, sink marks, alignment tolerance and repairability before adopting the change."
+  }
+}
