@@ -55,6 +55,10 @@
         "reason": "Resolve conflicting demands and agree priorities."
       },
       {
+        "method": "pairwise-comparison-chart",
+        "reason": "Compare requirements two at a time and reconcile priorities across departments."
+      },
+      {
         "method": "functional-analysis",
         "reason": "Break the overall purpose into linked subfunctions."
       },

@@ -475,5 +475,32 @@
       "Anta att snävare toleranser är kostnadsfria"
     ],
     "prompt": "Granska [stycklista, montage och processer] ur ett DFMA-perspektiv. Identifiera svåra moment, föreslå ändringar och förklara följder för verktyg, toleranser och service."
+  },
+  "pairwise-comparison-chart": {
+    "title": "Parvis jämförelsematris (PCC)",
+    "purpose": "Rangordna krav genom att fråga vilket som väger tyngst i varje par. Jämför avdelningarnas matriser för att se var prioriteringarna skiljer sig innan ni enas.",
+    "when": "När en kort lista med krav konkurrerar om konstruktionsarbetet och olika intressenter värderar resultaten olika.",
+    "inputs": [
+      "En gemensam lista över tydligt definierade krav eller förbättringar utöver obligatoriska miniminivåer",
+      "Ett gemensamt beslutsmål, ett driftscenario och en definierad förbättring för varje alternativ",
+      "Representanter från berörda avdelningar och en utsedd beslutsägare"
+    ],
+    "steps": [
+      "Enas om beslutsmålet och vad varje alternativ innebär. Kontrollera obligatoriska krav separat. Om ett kriterium har en miniminivå, jämför värdet av förbättringar över den nivån.",
+      "Lista varje unikt kravpar en gång. Ge alla avdelningar samma lista, definitioner och fråga: Vilken förbättring är viktigast för det här beslutet, och varför?",
+      "Dokumentera valet och en kort motivering. Vid lika prioritet får båda en halv poäng. Lämna olösta par öppna och notera vad ni behöver ta reda på.",
+      "Ge en poäng per vinst och summera poängen per krav inom varje avdelning. Markera ofullständiga rangordningar som preliminära. Leta efter cirklar som A före B, B före C och C före A, och granska motiveringarna.",
+      "Lägg avdelningarnas resultat bredvid varandra och diskutera paren där svaren skiljer sig. Undersök om skillnaden beror på antaganden, driftsituationer eller faktiska avvägningar. Dokumentera den gemensamma rangordningen eller beslutsägarens ställningstagande och kvarstående oenighet.",
+      "Om rangordningen ska användas i en viktad Pugh-matris, använd den som underlag för en separat diskussion om hur mycket förbättringarna är värda. Antalet vinster visar ordningsföljden och säger lite om hur stora skillnaderna är."
+    ],
+    "example": "Gruppen jämför tre förbättringar för en doseringspumpstation. A förkortar omställningen, B ger bättre åtkomst vid tätningsbyte och C minskar energianvändningen. Produktion väljer A före B och C, medan Underhåll väljer B före A och C. Båda rankar C sist. Vid den gemensamma genomgången jämför gruppen A och B utifrån hur mycket tid som kan sparas vid återkommande omställningar och tätningsbyten.",
+    "output": "En matris per avdelning, en genomgång av skillnaderna och en gemensam rangordning eller ett dokumenterat beslut med motivering.",
+    "pitfalls": [
+      "Ställa uppfyllelse av obligatoriska krav mot frivilliga förbättringar",
+      "Använda olika definitioner eller driftscenarier mellan avdelningarna",
+      "Slå ihop poängen innan ni har förstått varför bedömningarna skiljer sig",
+      "Använda antalet vinster som exakta Pugh-vikter"
+    ],
+    "prompt": "Skapa en parvis jämförelsematris för [prioriteringsbara krav, förbättringsintervall, beslutsmål och driftscenario]. Lista varje unikt par en gång och ge varje avdelning plats för val och motivering. Lämna okända bedömningar öppna. Summera vinster och lika bedömningar från [dokumenterade svar], markera öppna par och cirklar och lyft skillnader inför den gemensamma genomgången. Använd enbart de bedömningar som finns i underlaget."
   }
 }

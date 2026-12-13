@@ -27,7 +27,8 @@
       "functional-analysis": "Dela upp syftet i sammankopplade delfunktioner.",
       "black-box": "Tydliggör systemets omfattning och gränssnitt.",
       "transparent-box": "Följ externa flöden genom interna funktioner.",
-      "fast-diagram": "Pröva logiken mellan grundfunktion och stödfunktioner."
+      "fast-diagram": "Pröva logiken mellan grundfunktion och stödfunktioner.",
+      "pairwise-comparison-chart": "Jämför krav två i taget och samordna avdelningarnas prioriteringar."
     }
   },
   "generate": {

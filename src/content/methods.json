@@ -199,7 +199,41 @@
     "prompt": "Help rank [requirements] against [criteria]. Keep mandatory requirements separate, show how scores were assigned and flag rank changes under plausible weights.",
     "references": [
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
-    ]
+    ],
+    "relatedMethod": "pairwise-comparison-chart"
+  },
+  {
+    "id": "pairwise-comparison-chart",
+    "title": "Pairwise Comparison Chart (PCC)",
+    "category": "Understand needs",
+    "purpose": "Rank requirements by asking which one matters more in each pair. Compare departmental charts to surface differences before agreeing on shared priorities.",
+    "when": "When a short list of requirements competes for design attention and stakeholders may value different outcomes.",
+    "inputs": [
+      "A shared list of clearly defined requirements or improvements beyond mandatory thresholds",
+      "One decision goal, a common operating scenario and a defined improvement range for each item",
+      "Representatives from the affected departments and a named decision owner"
+    ],
+    "steps": [
+      "Agree on the decision goal and item definitions. Check mandatory requirements separately. If a criterion also has a minimum threshold, compare the value of improving beyond that threshold.",
+      "List every unique pair once. Give each department the same list, definitions and prompt: Which improvement matters more for this decision, and why?",
+      "Record the preferred item and a short reason. For genuinely equal priorities, give each item half a point. Mark unresolved comparisons as open and capture the evidence needed.",
+      "Award one point for each win and add up each item’s points within each department. Label incomplete rankings as provisional. Check for cycles such as A over B, B over C and C over A, and revisit the reasons behind them.",
+      "Put departmental results side by side and discuss pairs with different answers. Check for different assumptions, operating contexts or genuine trade-offs. Record the shared ranking or the decision owner’s resolution, along with any remaining disagreement.",
+      "If the ranking will inform a weighted Pugh Matrix, use it to start a separate discussion about how much each improvement matters. A win tally shows order and gives limited information about the size of the differences."
+    ],
+    "example": "A team compares three improvements to a dosing-pump station: A shortens changeover, B improves access for seal replacement and C reduces energy use. Production chooses A over B and C, while Maintenance chooses B over A and C. Both rank C last. At the joint review, they focus on A versus B and compare the expected time saved across routine changeovers and seal replacements.",
+    "output": "A chart per department, a comparison of differing judgments and a shared ranking or documented decision with its rationale.",
+    "pitfalls": [
+      "Comparing mandatory compliance against optional improvements",
+      "Letting departments use different definitions or scenarios for the same pair",
+      "Averaging away disagreement before examining the reasons",
+      "Using win counts as precise Pugh weights"
+    ],
+    "prompt": "Create a Pairwise Comparison Chart for [discretionary requirements, improvement ranges, decision goal and scenario]. List each unique pair once and provide separate columns for each department’s preferred item and rationale. Leave unknown judgments open. From [recorded judgments], tally each department’s wins and ties, flag incomplete pairs and cycles, and identify disagreements for the joint review. Use only supplied judgments.",
+    "references": [
+      "Minnesota Department of Health, Tools and Training: Prioritization Matrix, guidance on comparing criteria pairwise. The example uses a simple win tally."
+    ],
+    "relatedMethod": "requirements-prioritisation"
   },
   {
     "id": "functional-analysis",

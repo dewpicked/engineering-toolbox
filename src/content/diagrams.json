@@ -188,5 +188,43 @@
       {"label": "After · one part in the spacing operation", "nodes": [{"title":"Position housing with integrated bosses","emphasis":true}]}
     ],
     "caption": "Integrating the two spacers removes two handling steps. Check mould access, sink marks, alignment tolerance and repairability before adopting the change."
+  },
+  "pairwise-comparison-chart": {
+    "title": "Which requirement matters more in each pair?",
+    "type": "table",
+    "columns": [
+      "Pair",
+      "Production",
+      "Maintenance"
+    ],
+    "rows": [
+      [
+        "A vs B",
+        {
+          "text": "A · changeovers are frequent",
+          "selected": true
+        },
+        {
+          "text": "B · seal access reduces repair time",
+          "selected": true
+        }
+      ],
+      [
+        "A vs C",
+        "A · reduce line downtime",
+        "A · reduce line downtime"
+      ],
+      [
+        "B vs C",
+        "B · ease seal replacement",
+        "B · ease seal replacement"
+      ],
+      [
+        "Win tally",
+        "A: 2 · B: 1 · C: 0",
+        "A: 1 · B: 2 · C: 0"
+      ]
+    ],
+    "caption": "A is shorter changeover, B is better seal access and C is lower energy use. The highlighted pair is where the two departments disagree. Discuss the evidence behind that pair before agreeing on a shared priority."
   }
 }

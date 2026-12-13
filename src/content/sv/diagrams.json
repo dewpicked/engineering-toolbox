@@ -346,5 +346,43 @@
       }
     ],
     "caption": "Integreringen tar bort två hanteringsmoment. Kontrollera formåtkomst, sjunkmärken, uppriktningstolerans och reparerbarhet."
+  },
+  "pairwise-comparison-chart": {
+    "title": "Vilket krav väger tyngst i varje par?",
+    "type": "table",
+    "columns": [
+      "Kravpar",
+      "Produktion",
+      "Underhåll"
+    ],
+    "rows": [
+      [
+        "A mot B",
+        {
+          "text": "A · omställningar sker ofta",
+          "selected": true
+        },
+        {
+          "text": "B · bättre åtkomst kortar reparationen",
+          "selected": true
+        }
+      ],
+      [
+        "A mot C",
+        "A · kortare linjestopp",
+        "A · kortare linjestopp"
+      ],
+      [
+        "B mot C",
+        "B · enklare tätningsbyte",
+        "B · enklare tätningsbyte"
+      ],
+      [
+        "Antal vinster",
+        "A: 2 · B: 1 · C: 0",
+        "A: 1 · B: 2 · C: 0"
+      ]
+    ],
+    "caption": "A är kortare omställning, B är bättre åtkomst vid tätningsbyte och C är lägre energianvändning. Det markerade paret visar var avdelningarna skiljer sig åt. Gå igenom underlaget för det paret innan ni enas om en gemensam prioritering."
   }
 }
