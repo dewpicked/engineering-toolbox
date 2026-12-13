@@ -1,0 +1,518 @@
+{
+  "needs-analysis": {
+    "title": "Behovsanalys",
+    "purpose": "Formulera ett lösningsneutralt behov utifrån ett problem, en målgrupp och ett önskat utfall.",
+    "when": "När en observation, ett klagomål eller ett funktionsönskemål pekar på ett möjligt ouppfyllt behov. Metoden bygger på Identify-fasen i Stanford Biodesign.",
+    "inputs": [
+      "Observationer och intervjuer",
+      "Målgrupp, användningssituation och befintliga alternativ",
+      "Underlag om frekvens och konsekvens"
+    ],
+    "steps": [
+      "Dokumentera vad som hände och markera egna tolkningar som hypoteser.",
+      "Beskriv hindret och vilka som möter det, i vilket sammanhang.",
+      "Välj ett observerbart utfall och ange bara belagda nulägesvärden och målnivåer.",
+      "Formulera behovet som Ett sätt att hantera [problem] för [målgrupp i situation] så att [önskat utfall]. Kontrollera att flera lösningar är möjliga.",
+      "Pröva formuleringen med berörda personer. Sök motexempel och dokumentera kvarstående frågor."
+    ],
+    "example": "Vid omställning av en doseringspump upprepar linjeoperatörer flödeskontroller eftersom de är osäkra på om pumpen är redo. Behovet är ett sätt att minska osäkerheten för linjeoperatörer vid omställning så att färre kontroller behövs och produktionen återupptas snabbare. Mät först hur ofta kontrollerna upprepas och hur lång tid de tar.",
+    "output": "En behovsformulering med källobservationer, målgrupp, utfallsmått och öppna frågor.",
+    "pitfalls": [
+      "Nämna en lösning som en indikatorlampa",
+      "Beskriva målgruppen för brett",
+      "Använda vaga utfall eller hitta på målvärden"
+    ],
+    "prompt": "Utgå från [anonymiserade observationer]. Identifiera problem, målgrupp, sammanhang och önskat utfall. Skriv en lösningsneutral behovsformulering, koppla varje påstående till belägg och föreslå neutrala valideringsfrågor. Hitta inte på nulägesvärden eller mål."
+  },
+  "stakeholder-analysis": {
+    "title": "Intressentanalys",
+    "purpose": "Identifiera vilka som upplever behovet, kan bidra med belägg eller påverkar beslutet.",
+    "when": "När ett behov behöver belysas ur flera perspektiv eller när ansvar och beslutanderätt är oklara.",
+    "inputs": [
+      "Preliminär behovsformulering",
+      "Nuvarande arbetsflöde och berörda roller",
+      "Kända beslut och godkännanden"
+    ],
+    "steps": [
+      "Följ arbetsflödet och lista direkt och indirekt berörda roller.",
+      "Notera varje grupps intressen, konsekvenser och inflytande.",
+      "Identifiera vilka som har egna erfarenheter, kan bedöma omfattningen eller äger beslutet.",
+      "Planera observationer och neutrala intervjuer. Fråga efter faktiska fall och undantag.",
+      "Jämför uppgifterna och revidera behovsformuleringen när underlaget motiverar det."
+    ],
+    "example": "Vid pumpomställning visar operatörer när kontroller upprepas. Produktionsledare kan bidra med tidsdata, underhållspersonal känner till alternativa felorsaker och kvalitetsingenjörer förklarar frisläppningskraven.",
+    "output": "En intressentkarta med intressen, inflytande, belägg att samla in och nästa kontakt.",
+    "pitfalls": [
+      "Enbart tala med beslutsfattare",
+      "Förväxla inflytande med hur mycket någon påverkas",
+      "Dölja oenighet mellan roller"
+    ],
+    "prompt": "Utgå från [behov, arbetsflöde och anonymiserat underlag]. Kartlägg vem som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslut. Föreslå en neutral fråga och nästa uppföljning för varje grupp."
+  },
+  "contextual-observation": {
+    "title": "Observation i arbetsmiljön",
+    "purpose": "Upptäck behov genom att se hur människor arbetar med sin vanliga utrustning och under verkliga förhållanden.",
+    "when": "När instruktioner eller intervjuer lämnar frågor om vad som faktiskt händer där arbetet utförs.",
+    "inputs": [
+      "En avgränsad uppgift och godkänd tillgång",
+      "Mall för situation, beteende och observerbar följd"
+    ],
+    "steps": [
+      "Välj om möjligt både typiska och avvikande tillfällen. Kom överens om säker placering och dokumentation.",
+      "Följ uppgiften utan att ingripa. Notera agerande, signaler, avbrott och egna lösningar.",
+      "Ställ neutrala frågor vid lämpliga pauser och håll tolkningen skild från observationen.",
+      "Jämför tillfällena och formulera behovskandidater och återstående frågor."
+    ],
+    "example": "Vid tre pumpomställningar noterar du när linjeoperatörer upprepar flödeskontrollen. Om en omkontroll följer efter ett skiftbyte, dokumentera ordningsföljden och fråga vad som utlöste kontrollen.",
+    "output": "En observationslogg med sammanhang, iakttagelser, behovskandidater och uppföljningsfrågor.",
+    "pitfalls": [
+      "Störa arbetet",
+      "Skriva en antagen orsak som ett faktum",
+      "Generalisera från ett enda skift"
+    ],
+    "prompt": "Granska [anonymiserade fältanteckningar]. Skilj iakttagelser från tolkningar. Föreslå behovskandidater och nästa observation. Hänvisa till beläggen och markera osäkra slutsatser."
+  },
+  "stakeholder-interviews": {
+    "title": "Intressentintervjuer",
+    "purpose": "Undersök när ett problem uppstår, vilka följder det får och hur olika roller upplever det.",
+    "when": "När arbetet är svårt att observera direkt eller när berörda personer ger olika förklaringar.",
+    "inputs": [
+      "Undersökningsfrågor och deltagare med olika roller",
+      "Intervjuguide och överenskommen dokumentation"
+    ],
+    "steps": [
+      "Rekrytera personer med olika erfarenhet av situationen.",
+      "Be deltagaren beskriva ett nyligen inträffat fall, steg för steg.",
+      "Fråga efter ett tillfälle då arbetet gick bra och vad som skilde sig.",
+      "Jämför berättelserna och avgör vad som behöver styrkas med observationer eller data."
+    ],
+    "example": "Låt en operatör, en underhållstekniker och en kvalitetsingenjör beskriva samma pumpomställning. Operatören minns omkontrollen, underhåll registrerade inget fel och kvalitet kan förklara vilken information som krävdes före frisläppning.",
+    "output": "Dokumenterade händelser, perspektiv, undantag och uppgifter att kontrollera.",
+    "pitfalls": [
+      "Ställa ledande frågor om en idé",
+      "Förväxla hur ofta problemet nämns med faktisk frekvens",
+      "Släta över motstridiga uppgifter"
+    ],
+    "prompt": "Skriv en neutral intervjuguide utifrån [undersökningsfråga och roller]. Be om ett verkligt fall och ett motexempel. Föreslå följdfrågor om arbetssätt, konsekvenser och hur uppgifterna kan kontrolleras."
+  },
+  "workflow-mapping": {
+    "title": "Kartläggning av arbetsflöde",
+    "purpose": "Visa hur arbetet faktiskt utförs och var överlämningar, väntan eller omarbete uppstår.",
+    "when": "När ett problem berör flera roller eller visar sig som förseningar och upprepade kontroller.",
+    "inputs": [
+      "Tydlig start och målpunkt",
+      "Observationer, intervjuer och tillgängliga processdata"
+    ],
+    "steps": [
+      "Rita förloppet för ett konkret fall från start till slut.",
+      "Ange ansvarig roll, indata och vad som lämnas vidare för varje steg. Markera väntan, beslut och omtag.",
+      "Märk ut hinder, berörda roller, följder och belägg.",
+      "Granska kartan med deltagarna. Lägg till varianter och formulera behovskandidater."
+    ],
+    "example": "Kartlägg pumpomställningen från linjestopp till frisläppning. Efter att en operatör kontrollerat primningen överlämnas status. Mottagaren kan behöva göra om kontrollen. Jämför med förloppet när samma person sköter hela omställningen.",
+    "output": "En nulägeskarta med roller, överlämningar, avvikelser och underbyggda behovskandidater.",
+    "pitfalls": [
+      "Utgå enbart från den formella instruktionen",
+      "Dölja verkliga varianter",
+      "Utgå från att varje kontroll kan tas bort"
+    ],
+    "prompt": "Rita ett nulägesflöde från [start] till [slut] utifrån [anonymiserade anteckningar]. Visa roller, överlämningar, beslut och omtag. Koppla hinder till belägg och markera omtvistade steg."
+  },
+  "operational-data-review": {
+    "title": "Analys av driftdata",
+    "purpose": "Bedöm ett möjligt problems frekvens, sammanhang och mätbara konsekvenser med befintliga data.",
+    "when": "När observationer eller intervjuer pekar på ett problem vars omfattning behöver uppskattas.",
+    "inputs": [
+      "En behovskandidat och indikator med enhet och nämnare",
+      "Kända datakällor, tidsperiod och registreringsrutiner"
+    ],
+    "steps": [
+      "Definiera händelse, tidsperiod, målgrupp och jämförelse. Skilj direkta mått från indirekta indikatorer.",
+      "Kontrollera täckning, luckor, dubbletter och skillnader i registreringen.",
+      "Jämför exempelvis händelser per omställning och redovisa antal fall och variation.",
+      "Jämför med andra belägg. Beskriv alternativa förklaringar och kvarvarande osäkerhet."
+    ],
+    "example": "Jämför omställningstider med underhållsloggar för pumpen. Om loggen visar total stopptid men saknar omkontroller styrker den förekomst av förseningar. Samla observationer för att undersöka den misstänkta orsaken.",
+    "output": "En underlagssammanställning med definitioner, nämnare, jämförelser och databegränsningar.",
+    "pitfalls": [
+      "Jämföra råa antal för olika exponeringsnivåer",
+      "Tolka utebliven registrering som utebliven händelse",
+      "Förväxla samband med orsak"
+    ],
+    "prompt": "Föreslå indikatorer, nämnare och jämförelser utifrån [problem och anonymiserade data]. Markera bortfall, registreringsbias och alternativa förklaringar. Föreslå en uppföljning för att styrka fynden."
+  },
+  "user-scenarios": {
+    "title": "Användarscenarier",
+    "purpose": "Beskriv hur en person når ett mål i sitt sammanhang för att upptäcka krav på konstruktionen.",
+    "when": "När gränssnitt, användningsförhållanden eller avvikande förlopp behöver konkretiseras.",
+    "inputs": [
+      "Användarroller och mål",
+      "Observationer, sammanhang och begränsningar"
+    ],
+    "steps": [
+      "Beskriv aktör, utlösande händelse, startläge och kriterium för framgång.",
+      "Skriv stegen ur aktörens perspektiv och inkludera systemets återkoppling.",
+      "Lägg till variationer som avbrott, handskar eller strömavbrott.",
+      "Gå igenom scenarierna med användare och identifiera kandidatbehov."
+    ],
+    "example": "En operatör med handskar ser att en matare har fastnat, säkrar maskinen, löser stoppet och kontrollerar redoindikeringen före återstart.",
+    "output": "Granskade scenarier med spårbara behovskandidater och frågor.",
+    "pitfalls": [
+      "Beskriva enbart idealfallet",
+      "Baka in oprövade lösningar"
+    ],
+    "prompt": "Skriv normala och avvikande scenarier för [roll, mål och situation]. Visa utlösare, återkoppling och framgångskriterier. Markera antaganden och härled möjliga behov."
+  },
+  "requirements-development": {
+    "title": "Kravframtagning",
+    "purpose": "Översätt validerade behov till mätbara, spårbara krav med verifieringskriterier.",
+    "when": "När flera team ska konstruera eller verifiera mot en gemensam specifikation.",
+    "inputs": [
+      "Validerade behov och begränsningar",
+      "Gränssnitt och möjliga mätmetoder"
+    ],
+    "steps": [
+      "Spåra varje krav till dess behov eller styrande begränsning.",
+      "Skriv ett åtagande per krav med mätbar gräns och villkor.",
+      "Ange verifieringsmetod och markera olösta gränsvärden.",
+      "Granska genomförbarhet, tydlighet, konflikter och täckning."
+    ],
+    "example": "Kapslingen ska väga högst 2,4 kg komplett med fästelement. Verifiera genom att väga monteringen på kalibrerad våg.",
+    "output": "Krav med ID, källor, gränser, motivering och verifieringsmetoder.",
+    "pitfalls": [
+      "Använda ord som lätt utan mätbart värde",
+      "Blanda flera åtaganden i samma krav"
+    ],
+    "prompt": "Skriv verifierbara krav från [behov och begränsningar]. Ange källa, villkor, acceptanskriterium och verifieringsmetod. Markera gränsvärden som kräver beslut."
+  },
+  "requirements-prioritisation": {
+    "title": "Kravprioritering",
+    "purpose": "Synliggör avvägningar och enas om vilka krav som ska styra konstruktionsarbetet mest.",
+    "when": "När resurser är begränsade eller två krav konkurrerar.",
+    "inputs": [
+      "Spårbara krav",
+      "Intressentprioriteringar och absoluta begränsningar"
+    ],
+    "steps": [
+      "Fastställ obligatoriska krav och vem som äger dem.",
+      "Enas om jämförelsekriterier och skala.",
+      "Rangordna önskemål och dokumentera beroenden och oenighet.",
+      "Kontrollera känsligheten för vikterna och dokumentera beslutets grund."
+    ],
+    "example": "En portabel pump måste rymmas inom angivna mått. Bland önskemålen rankas enhandsbärande före snabbare påfyllning.",
+    "output": "Prioriterad kravlista med obligatoriska krav, avvägningar och motivering.",
+    "pitfalls": [
+      "Låta önskemål väga upp brott mot obligatoriska krav",
+      "Övertolka små poängskillnader"
+    ],
+    "prompt": "Rangordna [krav] mot [kriterier]. Håll obligatoriska krav åtskilda, visa hur poängen sattes och kontrollera om rimliga alternativa vikter ändrar rangordningen."
+  },
+  "functional-analysis": {
+    "title": "Funktionsanalys",
+    "purpose": "Beskriv vad produkten ska göra och hur delfunktionerna hör ihop.",
+    "when": "När en arkitektur behöver utforskas eller ansvar vid gränssnitt är oklart.",
+    "inputs": [
+      "Systemgräns och huvudsyfte",
+      "Flöden och driftlägen"
+    ],
+    "steps": [
+      "Skriv huvudfunktionen som verb och objekt.",
+      "Dela upp den i delfunktioner som omvandlar, för eller styr flöden.",
+      "Koppla material-, energi- och signalflöden och kontrollera gränssnitt.",
+      "Kontrollera varje driftläge och håll alternativa lösningsprinciper öppna."
+    ],
+    "example": "En fixtur positionerar arbetsstycket, applicerar spännkraft, håller fast stycket och frigör det. En separat signalfunktion visar fixturens status.",
+    "output": "En funktionsstruktur med namngivna delfunktioner, flöden och gränssnitt.",
+    "pitfalls": [
+      "Använda komponentnamn som funktioner",
+      "Utelämna återställning, fel eller service"
+    ],
+    "prompt": "Skapa en funktionsstruktur för [system]. Namnge funktioner med verb och objekt och identifiera flöden, gränssnitt och driftlägen."
+  },
+  "black-box": {
+    "title": "Svart låda",
+    "purpose": "Beskriv systemets övergripande omvandling och dess externa in- och utflöden.",
+    "when": "När systemgränsen behöver klargöras eller mekanismerna ska kunna jämföras.",
+    "inputs": [
+      "Systemets syfte och användningssammanhang",
+      "Kända gränssnitt och driftlägen"
+    ],
+    "steps": [
+      "Rita systemgränsen och namnge huvudomvandlingen.",
+      "Lista in- och utflöden av material, energi och signaler.",
+      "Ta med oönskade utflöden och särskilj relevanta driftlägen.",
+      "Kontrollera gränsen tillsammans med ägarna till angränsande system."
+    ],
+    "example": "En etikettapplikator tar emot etikettbana, handkraft och positioneringsinformation. Ut kommer en applicerad etikett och ett förbrukat bärpapper.",
+    "output": "En gränsbild med externa flöden och antaganden.",
+    "pitfalls": [
+      "Rita interna delar i systemgränsen",
+      "Glömma avfall, värme och felsignaler"
+    ],
+    "prompt": "Beskriv [system och sammanhang] som svart låda. Dela upp flödena i material, energi och signaler. Markera osäkra gränser och driftlägen."
+  },
+  "transparent-box": {
+    "title": "Transparent låda",
+    "purpose": "Visa vilka interna delfunktioner och flöden som åstadkommer systemets huvudomvandling.",
+    "when": "När systemets gräns är känd och de interna sambanden behöver utforskas.",
+    "inputs": [
+      "Svart låda med externa flöden",
+      "Driftlägen och begränsningar"
+    ],
+    "steps": [
+      "Behåll systemgränsen och alla externa flöden.",
+      "Lägg till interna funktioner och namnge in- och utflöden.",
+      "Koppla flöden och visa förgrening, lagring och styrning där de förekommer.",
+      "Följ varje externt flöde genom systemet och pröva alternativa driftlägen."
+    ],
+    "example": "Etikettapplikatorn matar etikettbanan, skiljer etiketten från bärpappret, pressar etiketten mot paketet och samlar upp bärpappret.",
+    "output": "En sammanhängande intern funktionsstruktur som stämmer med systemgränsen.",
+    "pitfalls": [
+      "Rita enbart strukturen för monteringen",
+      "Lämna anslutningar och mellanflöden utan namn"
+    ],
+    "prompt": "Dela upp [svart låda] i interna delfunktioner. Visa flödena mellan dem, stäm av externa flöden och markera antaganden om lagring och styrning."
+  },
+  "fast-diagram": {
+    "title": "FAST-diagram",
+    "purpose": "Pröva en funktionshierarki genom att fråga hur funktioner utförs och varför de behövs.",
+    "when": "När gruppen behöver enas om vilka funktioner som stödjer grundsyftet.",
+    "inputs": [
+      "Avgränsning och grundfunktion",
+      "Möjliga stödfunktioner"
+    ],
+    "steps": [
+      "Definiera omfattningen och skriv funktioner som verb och objekt.",
+      "Läs åt höger och fråga hur funktionen utförs.",
+      "Läs åt vänster och fråga varför funktionen behövs.",
+      "Visa parallella stödfunktioner och kontrollera sambanden med gruppen."
+    ],
+    "example": "I en transportlåda leder skydda instrumentet åt höger till begränsa rörelse och vidare till positionera instrumentet. Omvänd riktning förklarar varför positioneringen behövs.",
+    "output": "Ett granskat FAST-diagram med funktionssamband och omfattning.",
+    "pitfalls": [
+      "Tolkat diagrammet som tidsföljd",
+      "Accepterat en länk som inte klarar den omvända varför-frågan"
+    ],
+    "prompt": "Föreslå ett FAST-diagram för [produkt och omfattning]. Visa hur–varför-kedjan och stödfunktioner. Markera vilka länkar gruppen behöver verifiera."
+  },
+  "scamper": {
+    "title": "SCAMPER",
+    "purpose": "Använd riktade frågor för att skapa varianter av ett befintligt koncept.",
+    "when": "När du har ett utgångskoncept och vill utforska både små ändringar och oväntade alternativ.",
+    "inputs": [
+      "Ett utgångskoncept eller en komponent",
+      "Funktioner och begränsningar"
+    ],
+    "steps": [
+      "Välj konceptet och funktionen du vill förbättra.",
+      "Fråga vad som kan ersättas, kombineras, anpassas, modifieras, användas på annat sätt, tas bort eller vändas och arrangeras om.",
+      "Skissa lovande alternativ och beskriv deras funktionella bidrag.",
+      "Gruppera överlappande idéer och identifiera vad som behöver utredas."
+    ],
+    "example": "På ett servicelock kan handtaget och låset kombineras, lösa skruvar tas bort eller gångjärnet vändas för bättre verktygsåtkomst.",
+    "output": "En uppsättning konceptvarianter med frågor för vidare bedömning.",
+    "pitfalls": [
+      "Bedöma idéer medan de skapas",
+      "Samla ytliga varianter utan funktionell skillnad"
+    ],
+    "prompt": "Tillämpa SCAMPER-frågorna på [koncept och mål]. Beskriv för varje idé den fysiska ändringen, dess funktionella effekt och en genomförbarhetsfråga."
+  },
+  "tjalve": {
+    "title": "Tjalves metod",
+    "purpose": "Utforska produktstrukturer genom att variera funktionselementens placering och utformning.",
+    "when": "När lösningsprinciperna börjar ta form men den fysiska dispositionen är öppen.",
+    "inputs": [
+      "Funktionselement och gränssnitt",
+      "Utrymmeskrav, lastvägar och åtkomst"
+    ],
+    "steps": [
+      "Identifiera funktionselement och viktiga inbördes samband.",
+      "Skissa alternativa lägen, riktningar och kopplingar.",
+      "Variera elementens form och integration i lovande alternativ.",
+      "Jämför gränssnitt, kraftöverföring, åtkomst och tillverkning."
+    ],
+    "example": "Placera manöverdonet över, bredvid eller i en klämmas käftstruktur. Jämför lastvägarna och åtkomsten i respektive skiss.",
+    "output": "Alternativa produktstrukturer med skisser och konstruktionsmässiga avvägningar.",
+    "pitfalls": [
+      "Detaljera geometrin för tidigt",
+      "Flytta delar utan att kontrollera lastvägar och åtkomst"
+    ],
+    "prompt": "Använd Tjalves angreppssätt för [element och begränsningar]. Föreslå alternativa placeringar och kopplingar och beskriv konstruktionsfrågor för varje alternativ."
+  },
+  "brainwriting": {
+    "title": "Skriftlig idégenerering",
+    "purpose": "Låt deltagare ta fram och bygga vidare på idéer genom tysta, skriftliga rundor.",
+    "when": "När du vill få brett deltagande eller när muntlig brainstorming domineras av ett fåtal personer.",
+    "inputs": [
+      "En tydlig utmaning",
+      "Ett gemensamt sätt att skriva och skissa"
+    ],
+    "steps": [
+      "Formulera uppgiften och beskriv hur bidragen ska cirkulera.",
+      "Ge alla lika tid att skriva eller skissa individuellt.",
+      "Låt deltagarna skicka vidare förslagen och bygga vidare under flera rundor.",
+      "Granska idéerna tillsammans och välj vilka som ska undersökas vidare."
+    ],
+    "example": "Ingenjörer skissar sätt att styra en kontakt under anslutning. Andra utvecklar idéerna med asymmetrisk nyckling, avsmalnande styrning och taktil återkoppling.",
+    "output": "En samling idéer med utvecklingsanteckningar och uppföljningsförslag.",
+    "pitfalls": [
+      "Kritisera idéer under rundorna",
+      "Formulera en så bred utmaning att bidragen blir ytliga"
+    ],
+    "prompt": "Planera en skriftlig idégenerering för [utmaning och gruppstorlek]. Föreslå en avgränsad uppgift, tydliga rundor och ett enkelt sätt att samla upp idéerna."
+  },
+  "morphological-matrix": {
+    "title": "Morfologisk matris",
+    "purpose": "Kombinera alternativa lösningsprinciper för delfunktioner till systemkoncept.",
+    "when": "När flera delfunktioner kan lösas på olika sätt och kombinationerna behöver utforskas.",
+    "inputs": [
+      "Funktionsstruktur",
+      "Lösningsprinciper och gränssnittskrav"
+    ],
+    "steps": [
+      "Låt varje viktig delfunktion bilda en rad.",
+      "Fyll raderna med tydligt olika principer.",
+      "Markera oförenliga alternativ och välj sammanhängande kombinationer med en princip per rad.",
+      "Skissa hela koncepten och kontrollera flöden och gränssnitt."
+    ],
+    "example": "I en kontrollfixtur kombineras ett V-block för positionering, en spännklämma för fasthållning och en laserlinje för uppriktning.",
+    "output": "En matris och ett urval av genomförbara systemkoncept.",
+    "pitfalls": [
+      "Anta att alla kombinationer fungerar",
+      "Räkna kosmetiska variationer som olika principer"
+    ],
+    "prompt": "Skapa en morfologisk matris för [delfunktioner och begränsningar]. Föreslå distinkta principer, markera oförenlighet och beskriv tre sammanhängande kombinationer."
+  },
+  "assumption-mapping": {
+    "title": "Kartläggning av antaganden",
+    "purpose": "Synliggör osäkra påståenden och identifiera vilka som mest kan påverka beslutet.",
+    "when": "Inför ett beslut där beläggen är olika starka och konsekvenserna varierar.",
+    "inputs": [
+      "Koncept eller beslut",
+      "Kända belägg och begränsningar"
+    ],
+    "steps": [
+      "Skriv varje antagande som ett prövbart påstående.",
+      "Notera beläggen och bedöm konsekvensen om antagandet är fel.",
+      "Prioritera stora konsekvenser i kombination med svaga belägg.",
+      "Tilldela ansvarig och ange vilken information som behövs och när den ska granskas."
+    ],
+    "example": "Ett snäppfäste antas behålla sin hållkraft efter upprepad demontering. Antagandet prioriteras eftersom ett fel kan utesluta konceptet och provdata saknas.",
+    "output": "En lista över antaganden rangordnade efter konsekvens och evidensstyrka.",
+    "pitfalls": [
+      "Blanda hypoteser och kända fakta",
+      "Rangordna efter osäkerhet utan att bedöma konsekvens"
+    ],
+    "prompt": "Extrahera prövbara antaganden ur [koncept och belägg]. Bedöm konsekvens och evidensstyrka och föreslå ett sätt att pröva varje prioriterat antagande."
+  },
+  "killer-experiments": {
+    "title": "Avgörande experiment",
+    "purpose": "Pröva ett kritiskt antagande med ett fokuserat test som kan utesluta ett koncept.",
+    "when": "När konstruktionen bygger på ett viktigt, osäkert och prövbart påstående.",
+    "inputs": [
+      "Kritisk hypotes",
+      "Mätbart gränsvärde och representativa villkor"
+    ],
+    "steps": [
+      "Beskriv hypotesen och beslutet som testet ska ge underlag för.",
+      "Fastställ underkännandekriterium och mätvillkor i förväg.",
+      "Bygg enklast möjliga representativa uppställning och kontrollera mätningens repeterbarhet.",
+      "Kör provet, dokumentera avvikelser och fatta beslut eller ange varför resultatet är otillräckligt."
+    ],
+    "example": "Innan verktyg beställs provas om ett representativt lås tål minst 120 N efter 500 öppningscykler vid angiven temperatur.",
+    "output": "Ett provprotokoll med gränsvärde, resultat, begränsningar och konceptbeslut.",
+    "pitfalls": [
+      "Flytta gränsvärdet efter provet",
+      "Använda en provuppställning som utelämnar trolig felmekanism"
+    ],
+    "prompt": "Föreslå ett fokuserat prov för [kritiskt antagande]. Ange beslut, underkännandekriterium, villkor, mätning och vad som gör resultatet otillräckligt."
+  },
+  "pugh-matrix": {
+    "title": "Pugh-matris",
+    "purpose": "Jämför koncept mot en referens med gemensamma kriterier och spårbara motiveringar.",
+    "when": "När koncepten går att jämföra relativt men precisa uppskattningar saknas.",
+    "inputs": [
+      "Jämförbara konceptbeskrivningar",
+      "Kriterier och ett trovärdigt referenskoncept"
+    ],
+    "steps": [
+      "Grovsortera mot absoluta krav.",
+      "Välj referens och enas om kriterier.",
+      "Bedöm bättre, lika eller sämre per kriterium. Notera belägg och okända resultat.",
+      "Granska mönstret, kombinera styrkor och pröva annan referens om slutsatsen är känslig."
+    ],
+    "example": "Ett verktygsfritt servicelock förbättrar servicetiden men kan öppnas oavsiktligt lättare än ett skruvat lock. Gruppen undersöker en extra spärr.",
+    "output": "En jämförelsematris med motiveringar, osäkerheter och koncept att utveckla.",
+    "pitfalls": [
+      "Kora en vinnare enbart på poängsumman",
+      "Sätta okända resultat som lika"
+    ],
+    "prompt": "Skapa en Pugh-matris för [koncept] mot [referens] med [kriterier]. Motivera varje betyg, skilj okända resultat från lika resultat och föreslå kombinationer att undersöka."
+  },
+  "design-to-cost": {
+    "title": "Konstruktion mot målkostnad",
+    "purpose": "Använd en målkostnad för att styra konstruktionsval med bibehållen efterfrågad prestanda.",
+    "when": "När högsta tillåtna enhetskostnad är känd och konstruktionen går att påverka.",
+    "inputs": [
+      "Målkostnad, volym och vilka kostnader som ingår",
+      "Kostnadsunderlag och prestandakrav"
+    ],
+    "steps": [
+      "Ange mål, volym, valuta och kostnadsgräns.",
+      "Beräkna utgångsläget och identifiera kostnadsdrivare och osäkerhet.",
+      "Fördela delmål och skydda kritiska krav.",
+      "Jämför alternativ och uppdatera med leverantörs- och processdata."
+    ],
+    "example": "Ett sensorfäste får kosta högst 3 euro vid 40 000 enheter per år. Jämför bockning och gjutning inklusive verktyg, cykeltid, kassation och ytbehandling.",
+    "output": "En kostnadsbedömning och åtgärdsplan med ansvariga och antaganden.",
+    "pitfalls": [
+      "Jämföra olika produktionsvolymer",
+      "Minska detaljkostnaden på bekostnad av monteringskostnaden"
+    ],
+    "prompt": "Analysera [konstruktion och kostnader] mot [mål och volym]. Identifiera kostnadsdrivare och förändringar och visa vilka antaganden som påverkar bedömningen mest."
+  },
+  "value-engineering": {
+    "title": "Värdeanalys",
+    "purpose": "Förbättra förhållandet mellan nödvändig funktion och resurserna för att åstadkomma den.",
+    "when": "När kostnad eller komplexitet verkar oproportionerlig i förhållande till funktionen.",
+    "inputs": [
+      "Funktionsbeskrivning och acceptanskriterier",
+      "Kostnads- och prestandaunderlag"
+    ],
+    "steps": [
+      "Definiera grundfunktion och stödfunktioner och koppla kostnader där det går.",
+      "Identifiera dyra funktioner och funktioner som ger svagt värde.",
+      "Ta fram alternativa sätt att uppfylla nödvändiga funktioner.",
+      "Jämför livscykelkostnad, prestanda och risk och dokumentera beslutet."
+    ],
+    "example": "En kapsling har ett separat skydd och fäste. En integrerad formad detalj kan behålla skydd och styvhet med färre delar och mindre montagearbete.",
+    "output": "En funktions- och kostnadsbedömning och förslag med belagda avvägningar.",
+    "pitfalls": [
+      "Ta bort en stödfunktion utan att undersöka vem som behöver den",
+      "Glömma verktyg, underhåll och utbyte"
+    ],
+    "prompt": "Koppla [produktkostnader] till funktioner. Föreslå förbättringar och jämför alternativen avseende prestanda, livscykelkostnad och risk."
+  },
+  "dfma": {
+    "title": "DFMA: konstruktion för tillverkning och montering",
+    "purpose": "Förenkla tillverkning och montering genom att granska vilka delar som behövs och hur de hanteras och sammanfogas.",
+    "when": "När monteringsföljd, geometri och förband fortfarande kan ändras.",
+    "inputs": [
+      "Monteringssekvens och stycklista",
+      "Processer, volym och servicekrav"
+    ],
+    "steps": [
+      "Kartlägg hantering, orientering, insättning, fästning och kontroll.",
+      "Pröva om varje separat del behövs för rörelse, materialval eller åtkomst.",
+      "Föreslå delintegration, enklare orientering och geometrier som passar processen.",
+      "Jämför verktyg, toleranser, monteringsarbete och servicekonsekvenser."
+    ],
+    "example": "Byt två lösa distanser i en kapsling mot formgjutna distansbossar efter kontroll av formåtkomst, sjunkmärken, uppriktningstolerans och reparerbarhet.",
+    "output": "En prioriterad förbättringslista med tillverknings- och servicekonsekvenser.",
+    "pitfalls": [
+      "Minska delantalet på bekostnad av serviceåtkomst",
+      "Anta att snävare toleranser är kostnadsfria"
+    ],
+    "prompt": "Granska [stycklista, montage och processer] ur ett DFMA-perspektiv. Identifiera svåra moment, föreslå ändringar och förklara följder för verktyg, toleranser och service."
+  }
+}

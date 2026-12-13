@@ -4,10 +4,10 @@ import objectives from './content/objectives.json' with { type: 'json' };
 export { methods, objectives };
 export const categories = [...new Set(methods.map(method => method.category))];
 
-export function searchMethods(query, category = '') {
+export function searchMethods(query, category = '', entries = methods, categoryLabels = {}) {
   const terms = query.toLowerCase().trim().split(/\s+/);
-  return methods.filter(method => {
-    const searchable = [method.title, method.category, method.purpose, method.when, method.example].join(' ').toLowerCase();
+  return entries.filter(method => {
+    const searchable = [method.title, method.category, categoryLabels[method.category], method.purpose, method.when, method.example].join(' ').toLowerCase();
     return (!category || category === method.category) && terms.every(term => searchable.includes(term));
   });
 }
@@ -24,9 +24,9 @@ export function resolveRoute(pathname) {
   return { page: 'missing', title: 'Page not found' };
 }
 
-export function recommendedMethods(objective) {
+export function recommendedMethods(objective, entries = methods) {
   return objective.recommendations.map(({ method, reason }) => ({
-    method: methods.find(entry => entry.id === method),
+    method: entries.find(entry => entry.id === method),
     reason,
   }));
 }

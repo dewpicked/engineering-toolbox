@@ -69,3 +69,7 @@ Needs Analysis, Requirements Development, Requirements Prioritisation, SCAMPER, 
 ## Use on a phone
 
 Open the deployed HTTPS URL in Safari on iPhone or Chrome on Android. To launch from the Home Screen, use Safari’s **Share → Add to Home Screen** and enable **Open as Web App**, or use Chrome’s **Add to Home screen → Install** when available. The app uses the deployed site and requires an internet connection.
+
+## Languages
+
+The app starts in English and saves the selected language in the browser. Shared interface labels are in `src/content/interface.json`. Swedish method and objective translations use the existing IDs in `src/content/sv/`. Use the same method IDs for translated diagrams and recommendation reasons. Routes and category filter values are shared across languages. Reference titles stay in their published language.

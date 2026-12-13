@@ -1,41 +1,37 @@
 import { useState } from 'react';
-import diagrams from '../content/diagrams.json';
+import { useLocale } from '../LocaleContext.js';
 import MethodDiagram from './MethodDiagram.jsx';
 
-const sections = [
-  ['purpose', 'Purpose'], ['when', 'When to use'], ['inputs', 'Required input'],
-  ['steps', 'Step-by-step instructions'], ['example', 'Practical engineering example'],
-  ['output', 'Expected output'], ['pitfalls', 'Common pitfalls'],
-  ['prompt', 'Microsoft Copilot prompt'], ['references', 'References'],
-];
-
 function CopyPrompt({ prompt }) {
+  const { text } = useLocale();
   const [message, setMessage] = useState('');
   async function copy() {
     try {
       await navigator.clipboard.writeText(prompt);
-      setMessage('Copied to clipboard.');
+      setMessage(text.copied);
     } catch {
-      setMessage('Select the prompt text to copy it manually.');
+      setMessage(text.copyError);
     }
   }
   return <div className="prompt">
     <p>{prompt}</p>
-    <button className="button secondary" onClick={copy}>Copy prompt</button>
+    <button className="button secondary" onClick={copy}>{text.copy}</button>
     <span className="copy-status" role="status">{message}</span>
   </div>;
 }
 
 export default function MethodDetail({ method }) {
+  const { text, diagrams } = useLocale();
+  const sections = Object.entries(text.sections);
   return <>
-    <a className="back" href="/methods">← Method Library</a>
+    <a className="back" href="/methods">← {text.library}</a>
     <header className="page-heading">
-      <span className="eyebrow">{method.category}</span>
+      <span className="eyebrow">{text.categories[method.category] ?? method.category}</span>
       <h1>{method.title}</h1>
     </header>
     <div className="detail-grid">
-      <nav className="contents" aria-label="On this page">
-        <h2>On this page</h2>
+      <nav className="contents" aria-label={text.contents}>
+        <h2>{text.contents}</h2>
         {sections.map(([key, title]) => <a key={key} href={'#' + key}>{title}</a>)}
       </nav>
       <article className="method-detail">
@@ -44,7 +40,7 @@ export default function MethodDetail({ method }) {
           const List = key === 'steps' ? 'ol' : 'ul';
           return <section className={key === 'example' ? 'example' : ''} id={key} key={key}>
             <h2>{title}</h2>
-            {key === 'prompt' ? <CopyPrompt prompt={value} /> :
+            {key === 'prompt' ? <CopyPrompt key={value} prompt={value} /> :
               Array.isArray(value) ? <List>{value.map(item => <li key={item}>{item}</li>)}</List> : <p>{value}</p>}
             {key === 'example' && diagrams[method.id] && <MethodDiagram diagram={diagrams[method.id]} methodId={method.id} />}
           </section>;

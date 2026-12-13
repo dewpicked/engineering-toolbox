@@ -1,6 +1,9 @@
+import { useLocale } from '../LocaleContext.js';
+
 function Flow({ tracks, direction, boundary }) {
+  const { text: { diagram } } = useLocale();
   return <div className={boundary ? 'diagram-tracks diagram-boundary' : 'diagram-tracks'}>
-    {direction === 'both' && <div className="diagram-direction"><span>← Why?</span><span>How? →</span></div>}
+    {direction === 'both' && <div className="diagram-direction"><span>← {diagram.why}</span><span>{diagram.how} →</span></div>}
     {tracks.map(({ label, nodes }, trackIndex) => <div key={label ?? trackIndex}>
       {label && <p className="diagram-track-label">{label}</p>}
       <ol className="diagram-flow">
@@ -28,7 +31,8 @@ function Flow({ tracks, direction, boundary }) {
 }
 
 function DiagramTable({ columns, rows, title }) {
-  return <div className="diagram-table-wrap" tabIndex={0} role="region" aria-label={title + ', scrollable table'}>
+  const { text: { diagram } } = useLocale();
+  return <div className="diagram-table-wrap" tabIndex={0} role="region" aria-label={title + ', ' + diagram.table}>
     <table className="diagram-table">
       <thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
       <tbody>{rows.map(([label, ...cells]) => <tr key={label}>
@@ -36,7 +40,7 @@ function DiagramTable({ columns, rows, title }) {
         {cells.map((cell, index) => {
           const { text, selected } = typeof cell === 'string' ? { text: cell } : cell;
           return <td key={columns[index + 1]} className={selected ? 'diagram-selected' : undefined}>
-            {selected && <span aria-label="Highlighted">✓ </span>}{text}
+            {selected && <span aria-label={diagram.highlighted}>✓ </span>}{text}
           </td>;
         })}
       </tr>)}</tbody>
@@ -45,6 +49,7 @@ function DiagramTable({ columns, rows, title }) {
 }
 
 function ClampLayouts({ layouts }) {
+  const { text: { diagram } } = useLocale();
   return <div className="diagram-layouts">
     {layouts.map(({ label, position }) => <div className="diagram-layout" key={position}>
       <strong>{label}</strong>
@@ -52,7 +57,7 @@ function ClampLayouts({ layouts }) {
         <span className="clamp-jaw" /><span className="clamp-actuator" />
       </div>
     </div>)}
-    <p className="diagram-legend"><span>■ Actuator</span><span>▭ Jaw structure</span></p>
+    <p className="diagram-legend"><span>■ {diagram.actuator}</span><span>▭ {diagram.jaw}</span></p>
   </div>;
 }
 

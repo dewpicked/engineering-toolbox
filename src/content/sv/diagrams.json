@@ -1,0 +1,340 @@
+{
+  "workflow-mapping": {
+    "title": "Nuläge för omställning av doseringspump",
+    "type": "flow",
+    "tracks": [
+      {
+        "label": "Observerat förlopp",
+        "nodes": [
+          "Linjen stoppas för omställning",
+          "Operatören kontrollerar primningen",
+          {
+            "title": "Information om pumpstatus lämnas över",
+            "branch": "Vid oklar pumpstatus gör mottagaren om kontrollen"
+          },
+          "Produktionen frisläpps"
+        ]
+      }
+    ],
+    "caption": "Jämför fall med och utan överlämning. Notera vilken signal som saknades, när kontrollen upprepades och vilka som berördes av förseningen."
+  },
+  "needs-analysis": {
+    "title": "Tre delar i en behovsformulering",
+    "type": "table",
+    "columns": [
+      "Del",
+      "Exempel vid omställning av doseringspump"
+    ],
+    "rows": [
+      [
+        "Problem",
+        "Operatörerna är osäkra på om primningen är klar."
+      ],
+      [
+        "Målgrupp och sammanhang",
+        "Linjeoperatörer vid omställning av pumpen."
+      ],
+      [
+        "Önskat utfall",
+        "Färre omkontroller och kortare tid till återupptagen produktion."
+      ]
+    ],
+    "caption": "Motivera problemet och avgränsningen med observationer och välj ett utfall som gruppen kan kontrollera."
+  },
+  "stakeholder-analysis": {
+    "title": "Karta över påverkan och inflytande",
+    "type": "table",
+    "columns": [
+      "Påverkan på intressenten",
+      "Lägre inflytande",
+      "Högre inflytande"
+    ],
+    "rows": [
+      [
+        "Större påverkan",
+        "Linjeoperatörer · observera omkontroller",
+        "Produktionsledare · jämför omställningsloggar"
+      ],
+      [
+        "Mindre påverkan",
+        "Underhåll · granska felhistorik",
+        "Kvalitetsingenjörer · bekräfta frisläppningskrav"
+      ]
+    ],
+    "caption": "Exempel för pumpomställningen. Kontrollera hur varje grupp påverkas och vem som äger respektive beslut."
+  },
+  "user-scenarios": {
+    "title": "Åtgärd vid stopp i matare",
+    "type": "flow",
+    "tracks": [
+      {
+        "label": "Huvudscenario",
+        "nodes": [
+          "Stoppmeddelande visas",
+          "Operatören säkrar maskinen",
+          "Operatören åtgärdar stoppet",
+          "Operatören kontrollerar status före återstart"
+        ]
+      },
+      {
+        "label": "Alternativ vid statuskontrollen",
+        "nodes": [
+          "Kontrollen underkänns",
+          "Operatören låter maskinen vara stoppad",
+          "Operatören följer eskaleringsrutinen"
+        ]
+      }
+    ],
+    "caption": "Skissa normalförloppet och en realistisk variant. Utred vad operatören behöver veta och göra i varje steg."
+  },
+  "functional-analysis": {
+    "title": "Fixturens funktionsstruktur",
+    "type": "flow",
+    "tracks": [
+      {
+        "label": "Arbetsstycke och spännfunktioner",
+        "nodes": [
+          "Positionera arbetsstycke",
+          "Applicera spännkraft",
+          "Håll fast arbetsstycke",
+          "Frigör arbetsstycke"
+        ]
+      },
+      {
+        "label": "Signalväg från fasthållningen",
+        "nodes": [
+          "Detektera klämläge",
+          "Visa klämstatus"
+        ]
+      }
+    ],
+    "caption": "Namnge blocken efter vad de gör. En separat signalväg visar statusfunktionen tillsammans med det fysiska förloppet."
+  },
+  "black-box": {
+    "title": "Etikettapplikatorns systemgräns",
+    "type": "flow",
+    "tracks": [
+      {
+        "nodes": [
+          {
+            "title": "Inflöden",
+            "detail": "Etikettbana · handkraft · positionering"
+          },
+          {
+            "title": "Applicera etikett",
+            "detail": "Systemgräns",
+            "emphasis": true
+          },
+          {
+            "title": "Utflöden",
+            "detail": "Applicerad etikett · förbrukat bärpapper"
+          }
+        ]
+      }
+    ],
+    "caption": "Läs från inflöden till utflöden. Mittblocket anger den övergripande omvandlingen."
+  },
+  "transparent-box": {
+    "title": "Inuti etikettapplikatorn",
+    "type": "box",
+    "tracks": [
+      {
+        "nodes": [
+          "Mata etikettbanan",
+          {
+            "title": "Skilj etiketten från bärpappret",
+            "branch": "Samla upp förbrukat bärpapper"
+          },
+          "Pressa etiketten mot paketet"
+        ]
+      }
+    ],
+    "caption": "Den streckade ramen är samma systemgräns som i exemplet Svart låda. Etikettbanan matas in och delas upp i en applicerad etikett och ett förbrukat bärpapper."
+  },
+  "fast-diagram": {
+    "title": "Hur och varför i en transportlåda",
+    "type": "flow",
+    "direction": "both",
+    "tracks": [
+      {
+        "nodes": [
+          "Skydda instrumentet",
+          "Begränsa rörelse",
+          "Positionera instrumentet"
+        ]
+      }
+    ],
+    "caption": "Läs åt höger för att fråga hur, och åt vänster för att fråga varför. Att positionera instrumentet hjälper till att begränsa rörelse."
+  },
+  "tjalve": {
+    "title": "Tre placeringar för samma klämfunktioner",
+    "type": "layouts",
+    "layouts": [
+      {
+        "label": "Manöverdon ovanför",
+        "position": "above"
+      },
+      {
+        "label": "Manöverdon bredvid",
+        "position": "beside"
+      },
+      {
+        "label": "Manöverdon inuti",
+        "position": "within"
+      }
+    ],
+    "caption": "Alla skisser behåller manövrering och klämning. Jämför hur manöverdonets läge påverkar lastväg, utrymme och åtkomst."
+  },
+  "brainwriting": {
+    "title": "Så utvecklas idéerna mellan rundorna",
+    "type": "table",
+    "columns": [
+      "Idé",
+      "Runda 1 · föreslå",
+      "Runda 2 · skicka vidare",
+      "Runda 3 · bygg vidare"
+    ],
+    "rows": [
+      [
+        "A",
+        "Asha · avsmalnande instyrning",
+        "Sam · asymmetrisk nyckling",
+        "Lou · taktilt ändstopp"
+      ],
+      [
+        "B",
+        "Sam · flytande fäste",
+        "Lou · begränsa rörelse i sidled",
+        "Asha · lägg till centreringsfjäder"
+      ],
+      [
+        "C",
+        "Lou · fasad styrning",
+        "Asha · styr kabeln först",
+        "Sam · skydda styrningen vid insättning"
+      ]
+    ],
+    "caption": "Deltagarna byter rad medan varje idé stannar på sitt blad. Gruppen granskar idéerna efter de tysta rundorna."
+  },
+  "morphological-matrix": {
+    "title": "Kombinera en princip per rad",
+    "type": "table",
+    "columns": [
+      "Delfunktion",
+      "Princip A",
+      "Princip B",
+      "Princip C"
+    ],
+    "rows": [
+      [
+        "Positionera arbetsstycke",
+        {
+          "text": "V-block",
+          "selected": true
+        },
+        "Positioneringsstift",
+        "Justerbart stöd"
+      ],
+      [
+        "Håll fast arbetsstycke",
+        "Fjäderklämma",
+        {
+          "text": "Spännklämma",
+          "selected": true
+        },
+        "Vakuumdyna"
+      ],
+      [
+        "Kontrollera uppriktning",
+        "Referensmarkeringar",
+        "Mätklocka",
+        {
+          "text": "Laserlinje",
+          "selected": true
+        }
+      ]
+    ],
+    "caption": "De markerade cellerna bildar ett fixturkoncept. Kontrollera att valda principer fungerar tillsammans."
+  },
+  "assumption-mapping": {
+    "title": "Vad bör gruppen pröva först?",
+    "type": "table",
+    "columns": [
+      "Konsekvens om antagandet är fel",
+      "Svaga belägg",
+      "Starkare belägg"
+    ],
+    "rows": [
+      [
+        "Stor",
+        {
+          "text": "Snäppfästet behåller hållkraften efter demontering · prova först",
+          "selected": true
+        },
+        "Kapslingen ryms i avsett utrymme · bekräfta med slutdelar"
+      ],
+      [
+        "Liten",
+        "Verktygsfri öppning sparar sekunder · utred vid behov",
+        "Etiketten är läsbar i normal belysning · följ upp"
+      ]
+    ],
+    "caption": "Placera påståenden efter konsekvens och styrkan i beläggen. Börja med osäkra påståenden som kan ändra beslutet."
+  },
+  "pugh-matrix": {
+    "title": "Jämför lock mot ett referenskoncept",
+    "type": "table",
+    "columns": [
+      "Kriterium",
+      "Skruvat lock · referens",
+      "Verktygsfritt lock"
+    ],
+    "rows": [
+      [
+        "Servicetid",
+        "0 · referens",
+        "+ · snabbare åtkomst"
+      ],
+      [
+        "Motstånd mot oavsiktlig öppning",
+        "0 · referens",
+        "− · spärren kan stötas till"
+      ],
+      [
+        "Yttermått",
+        "0 · referens",
+        "0 · samma yttermått"
+      ],
+      [
+        "Livslängd i cykler",
+        "0 · referens",
+        "? · prov behövs"
+      ]
+    ],
+    "caption": "Plus betyder bättre, noll lika och minus sämre än referensen. Frågetecknet visar att underlag saknas."
+  },
+  "dfma": {
+    "title": "Lösa distanser och formgjutna distansbossar",
+    "type": "flow",
+    "tracks": [
+      {
+        "label": "Före · tre delar att hantera",
+        "nodes": [
+          "Placera kapslingen",
+          "Sätt i distans 1",
+          "Sätt i distans 2"
+        ]
+      },
+      {
+        "label": "Efter · en del att hantera",
+        "nodes": [
+          {
+            "title": "Placera kapsling med integrerade distanser",
+            "emphasis": true
+          }
+        ]
+      }
+    ],
+    "caption": "Integreringen tar bort två hanteringsmoment. Kontrollera formåtkomst, sjunkmärken, uppriktningstolerans och reparerbarhet."
+  }
+}

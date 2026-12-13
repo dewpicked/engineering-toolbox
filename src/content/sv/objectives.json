@@ -1,0 +1,71 @@
+{
+  "find-unmet-needs": {
+    "title": "Hitta ouppfyllda behov",
+    "description": "Samla förstahandsunderlag, hitta hinder i arbetet och undersök hur ofta problemet får konsekvenser.",
+    "reasons": {
+      "contextual-observation": "Se hur arbetet utförs för att upptäcka hinder och workarounds.",
+      "stakeholder-interviews": "Undersök aktuella händelser och jämför olika personers erfarenheter.",
+      "workflow-mapping": "Hitta problem som spänner över steg, roller eller överlämningar.",
+      "operational-data-review": "Kontrollera frekvens och konsekvenser i befintliga data.",
+      "stakeholder-analysis": "Identifiera vilka perspektiv som saknas och vem som kan bidra med belägg.",
+      "needs-analysis": "Formulera behovet från underlaget och identifiera vad som återstår att kontrollera."
+    }
+  },
+  "understand": {
+    "title": "Förstå användare och intressenter",
+    "description": "Avgränsa ett behov och hitta de perspektiv och belägg som kan hjälpa dig att validera det.",
+    "reasons": {
+      "needs-analysis": "Formulera ett lösningsneutralt behov utifrån problem, målgrupp och utfall.",
+      "stakeholder-analysis": "Hitta dem som upplever, kan validera eller påverkar behovet.",
+      "user-scenarios": "Hitta behov genom realistiska användningssituationer."
+    }
+  },
+  "specify": {
+    "title": "Definiera vad produkten ska göra",
+    "description": "Översätt behov till funktioner och verifierbara krav.",
+    "reasons": {
+      "requirements-development": "Översätt behov till mätbara acceptanskriterier.",
+      "requirements-prioritisation": "Lös kravkonflikter och enas om prioriteringar.",
+      "functional-analysis": "Dela upp syftet i sammankopplade delfunktioner.",
+      "black-box": "Tydliggör systemets omfattning och gränssnitt.",
+      "transparent-box": "Följ externa flöden genom interna funktioner.",
+      "fast-diagram": "Pröva logiken mellan grundfunktion och stödfunktioner."
+    }
+  },
+  "generate": {
+    "title": "Ta fram alternativa koncept",
+    "description": "Utforska lösningsprinciper, placeringar och konstruktionsvarianter.",
+    "reasons": {
+      "morphological-matrix": "Kombinera lösningsprinciper för olika funktioner.",
+      "scamper": "Skapa varianter av ett utgångskoncept.",
+      "tjalve": "Utforska alternativa fysiska dispositioner.",
+      "brainwriting": "Samla in och bygg vidare på hela gruppens idéer."
+    }
+  },
+  "de-risk": {
+    "title": "Minska en kritisk osäkerhet",
+    "description": "Hitta och pröva antaganden som kan ändra beslutet.",
+    "reasons": {
+      "assumption-mapping": "Rangordna osäkra påståenden efter belägg och konsekvens.",
+      "killer-experiments": "Pröva ett påstående som kan utesluta ett koncept."
+    }
+  },
+  "choose": {
+    "title": "Jämför och välj koncept",
+    "description": "Synliggör avvägningar mellan koncept och underlaget bakom dem.",
+    "reasons": {
+      "pugh-matrix": "Jämför alternativen mot en trovärdig referens.",
+      "requirements-prioritisation": "Enas om vilka prestandaskillnader som betyder mest.",
+      "killer-experiments": "Samla in belägg när en osäkerhet dominerar beslutet."
+    }
+  },
+  "optimise": {
+    "title": "Minska kostnad och monteringsarbete",
+    "description": "Underlätta tillverkning och montering med bibehållen funktion.",
+    "reasons": {
+      "design-to-cost": "Låt en målkostnad styra konstruktionsvalen.",
+      "value-engineering": "Hitta resurseffektivare sätt att uppfylla nödvändiga funktioner.",
+      "dfma": "Förenkla tillverkning och montering."
+    }
+  }
+}
