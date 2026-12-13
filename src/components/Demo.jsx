@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { methodUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
 import FixtureLayouts from './FixtureLayouts.jsx';
+import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
 
 export default function Demo() {
@@ -33,8 +34,13 @@ export default function Demo() {
     <section className="demo-case" aria-labelledby="demo-case-title">
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>
       <article className="demo-slide" data-category={method.category} aria-labelledby="demo-slide-title">
-        <p className="eyebrow">{count}</p>
-        <h3 id="demo-slide-title" aria-live="polite" aria-atomic="true">{title}</h3>
+        <div className="demo-method-heading">
+          <div>
+            <p className="eyebrow">{count}</p>
+            <h3 id="demo-slide-title" aria-live="polite" aria-atomic="true">{title}</h3>
+          </div>
+          <span className="sketch-tile"><TechnicalSketch name={method.id} /></span>
+        </div>
         <p>{step.action}</p>
         {step.diagram.type === 'fixture-layouts'
           ? <FixtureLayouts diagram={step.diagram} />

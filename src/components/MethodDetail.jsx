@@ -65,7 +65,7 @@ export default function MethodDetail({ method }) {
       <span className="eyebrow">{text.categories[method.category] ?? method.category}</span>
       <h1>{method.title}</h1>
     </header>
-    <article className="method-detail" ref={article}>
+    <article className="method-detail" data-category={method.category} ref={article}>
       <nav className="method-jumps" aria-label={text.contents}>
         <a href="#steps">{text.sections.steps}</a>
         <a href="#example">{text.sections.example}</a>

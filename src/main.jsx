@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { categories, libraryFilters, libraryResults, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
+import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
 import Demo from './components/Demo.jsx';
 import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
@@ -114,8 +114,9 @@ function Home() {
 function Library() {
   const { text, methods } = useLocale();
   const [filters, setFilters] = useState(() => libraryFilters(location.search));
-  const { query, category, view } = filters;
-  const results = libraryResults(filters, methods, text.categories);
+  const { query, category } = filters;
+  const groups = libraryGroups(filters, methods, text.categories);
+  const count = groups.reduce((total, group) => total + group.methods.length, 0);
   const from = libraryUrl(filters);
 
   function updateFilters(values) {
@@ -126,10 +127,6 @@ function Library() {
 
   return <>
     <header className="page-heading library-heading"><h1>{text.library}</h1></header>
-    <div className="library-views" role="group" aria-label={text.views}>
-      <button type="button" aria-pressed={view === 'core'} onClick={() => updateFilters({ view: 'core' })}>{text.coreView}</button>
-      <button type="button" aria-pressed={view === 'all'} onClick={() => updateFilters({ view: 'all' })}>{text.allView}</button>
-    </div>
     <div className="search-panel">
       <label className="search-label">{text.search}
         <input type="search" value={query} onChange={event => updateFilters({ query: event.target.value })} placeholder={text.searchHint} aria-describedby="search-scope" />
@@ -143,9 +140,12 @@ function Library() {
     </div>
     <div className="library-status">
       <p id="search-scope">{text.searchAll}</p>
-      <p role="status">{results.length} {results.length === 1 ? text.method : text.methods}</p>
+      <p role="status">{count} {count === 1 ? text.method : text.methods}</p>
     </div>
-    {results.length ? <div className="card-grid">{results.map(method => <MethodCard key={method.id} method={method} from={from} heading="h2" />)}</div> :
+    {count ? groups.map(({ category, methods }) => <section key={category} className="library-category" data-category={category} aria-labelledby={'category-' + categories.indexOf(category)}>
+      <h2 id={'category-' + categories.indexOf(category)}>{text.categories[category] ?? category}</h2>
+      <div className="card-grid">{methods.map(method => <MethodCard key={method.id} method={method} from={from} />)}</div>
+    </section>) :
       <div className="empty"><p>{text.noResults}</p><button className="button secondary" onClick={() => updateFilters({ query: '', category: '' })}>{text.clearFilters}</button></div>}
   </>;
 }

@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { libraryFilters, libraryResults, libraryUrl, methodContext, methodUrl, objectiveMethods } from '../src/catalog.js';
+import { libraryFilters, libraryGroups, libraryUrl, methodContext, methodUrl, objectiveMethods } from '../src/catalog.js';
 import { getLocale } from '../src/locales.js';
 
-test('the library defaults to ten core methods and searches the full catalog', () => {
+test('the unified library groups all methods and hides empty categories', () => {
   for (const language of ['en', 'sv']) {
     const { methods, text } = getLocale(language);
-    const filters = libraryFilters('');
-    assert.equal(filters.view, 'core');
-    const core = libraryResults(filters, methods, text.categories);
-    assert.equal(core.length, 10);
-    assert.ok(core.every(method => method.core));
-    assert.deepEqual(libraryResults({ ...filters, view: 'all' }, methods, text.categories), methods);
-    assert.ok(!core.some(method => method.id === 'scamper'));
-    assert.deepEqual(libraryResults({ ...filters, query: 'SCAMPER' }, methods, text.categories).map(method => method.id), ['scamper']);
-    assert.ok(libraryResults({ ...filters, category: 'Generate concepts' }, methods, text.categories).every(method => method.category === 'Generate concepts'));
+    const filters = libraryFilters('?view=core');
+    const groups = libraryGroups(filters, methods, text.categories);
+    assert.deepEqual(groups.flatMap(group => group.methods), methods);
+    assert.ok(groups.every(group => group.methods.every(method => method.category === group.category)));
+    assert.deepEqual(libraryGroups({ ...filters, query: 'SCAMPER' }, methods, text.categories).map(group => group.category), ['Generate concepts']);
+    const filtered = libraryGroups({ ...filters, category: 'Generate concepts' }, methods, text.categories);
+    assert.equal(filtered.length, 1);
+    assert.equal(filtered[0].category, 'Generate concepts');
+    assert.deepEqual(libraryGroups({ ...filters, query: 'unfindable123' }, methods, text.categories), []);
   }
 });
 
@@ -32,9 +32,9 @@ test('each objective identifies one starting method with reasons for all recomme
 });
 
 test('method links preserve library filters, objective and demo contexts', () => {
-  const library = libraryUrl({ query: 'Pugh-matris', category: 'Evaluate and refine', view: 'all' });
+  const library = libraryUrl({ query: 'Pugh-matris', category: 'Evaluate and refine' });
   assert.deepEqual(libraryFilters(new URL(library, 'https://example.test').search), {
-    query: 'Pugh-matris', category: 'Evaluate and refine', view: 'all',
+    query: 'Pugh-matris', category: 'Evaluate and refine',
   });
   for (const [href, label] of [
     [library, 'backResults'],

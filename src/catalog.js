@@ -38,21 +38,22 @@ export function libraryFilters(search) {
   return {
     query: params.get('q') ?? '',
     category: categories.includes(category) ? category : '',
-    view: params.get('view') === 'all' ? 'all' : 'core',
   };
 }
 
-export function libraryUrl({ query, category, view }) {
+export function libraryUrl({ query, category }) {
   const params = new URLSearchParams();
   if (query.trim()) params.set('q', query);
   if (category) params.set('category', category);
-  if (view === 'all') params.set('view', 'all');
   return '/methods' + (params.size ? '?' + params : '');
 }
 
-export function libraryResults({ query, category, view }, entries, categoryLabels) {
-  const scope = view === 'all' || query.trim() ? entries : entries.filter(method => method.core);
-  return searchMethods(query, category, scope, categoryLabels);
+export function libraryGroups({ query, category }, entries, categoryLabels) {
+  const matches = searchMethods(query, category, entries, categoryLabels);
+  return categories.map(category => ({
+    category,
+    methods: matches.filter(method => method.category === category),
+  })).filter(group => group.methods.length > 0);
 }
 
 export function methodUrl(id, from) {
