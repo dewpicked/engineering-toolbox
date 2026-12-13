@@ -1,7 +1,17 @@
+import { useState } from 'react';
 import { useLocale } from '../LocaleContext.js';
 
 export default function Demo() {
   const { text, demo, methods } = useLocale();
+  const [index, setIndex] = useState(0);
+  const step = demo.steps[index];
+  const method = methods.find(entry => entry.id === step.method);
+  const title = step.title ?? method.title;
+  const last = index === demo.steps.length - 1;
+  const count = demo.stepCount
+    .replace('{current}', index + 1)
+    .replace('{total}', demo.steps.length);
+
   return <>
     <a className="back" href="/">← {text.home}</a>
     <header className="page-heading">
@@ -11,22 +21,21 @@ export default function Demo() {
     </header>
     <section className="demo-case" aria-labelledby="demo-case-title">
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>
-      <p>{demo.brief}</p>
-      <ol className="demo-path">
-        {demo.steps.map(step => {
-          const method = methods.find(entry => entry.id === step.method);
-          return <li key={step.method}>
-            <h3>{step.title ?? method.title}</h3>
-            <p>{step.action}</p>
-            <p className="demo-output">{step.output}</p>
-            <a href={'/methods/' + method.id}>{demo.methodLabel} · {method.title}</a>
-          </li>;
-        })}
-      </ol>
-      <div className="demo-result">
-        <h3>{demo.resultLabel}</h3>
-        <p>{demo.result}</p>
+      <article className="demo-slide" aria-labelledby="demo-slide-title">
+        <p className="eyebrow">{count}</p>
+        <h3 id="demo-slide-title" aria-live="polite" aria-atomic="true">{title}</h3>
+        <p>{step.action}</p>
+        <p className="demo-output">{step.output}</p>
+      </article>
+      <div className="demo-controls">
+        <button type="button" className="button secondary" onClick={() => setIndex(index - 1)} disabled={index === 0}>
+          <span aria-hidden="true">←</span> {demo.previous}
+        </button>
+        <button type="button" className="button" onClick={() => setIndex(last ? 0 : index + 1)}>
+          {last ? demo.restart : demo.next} <span aria-hidden="true">{last ? '↺' : '→'}</span>
+        </button>
       </div>
+      <a className="demo-method-link" href={'/methods/' + method.id}>{demo.methodLabel} · {method.title}</a>
     </section>
   </>;
 }

@@ -1,38 +1,39 @@
 {
-  "title": "Utforska alternativa koncept",
+  "title": "Från behov till koncept",
   "caseTitle": "En fixtur för kontroll av bearbetade fästen",
-  "brief": "Kontrollteamet behöver en fixtur som positionerar ett bearbetat fäste repeterbart och ger åtkomst till mätytorna. Den befintliga skruvfixturen är referens. Teamet vill korta iläggningstiden och samtidigt klara befintliga krav på repeterbarhet och åtkomst.",
-  "guidance": "Det här är ett möjligt arbetssätt. Börja där det passar ert underlag och gå tillbaka till tidigare beslut när ni lär er mer.",
-  "linkDescription": "Följ ett fixturexempel från funktionsanalys till konceptval.",
-  "resultLabel": "Beslut",
-  "result": "Ta konceptet med spännklämma vidare till detaljkonstruktion. Behåll skruvfixturen som referens och mät iläggningstiden när prototypen motsvarar den tänkta uppställningen.",
+  "guidance": "Följ ett konstruktionsbeslut genom fem metoder. Gå vidare när du är redo.",
+  "linkDescription": "Följ ett fixturexempel från behov till koncept, en metod i taget.",
   "methodLabel": "Öppna metoden",
+  "previous": "Föregående metod",
+  "next": "Nästa metod",
+  "restart": "Börja om",
+  "stepCount": "Steg {current} av {total}",
   "steps": [
     {
+      "method": "needs-analysis",
+      "action": "Operatörerna lägger tid på att dra åt skruvar varje gång de sätter in ett fäste i kontrollfixturen.",
+      "output": "Behov: snabbare iläggning med bibehållen repeterbarhet och åtkomst för mätning."
+    },
+    {
       "method": "functional-analysis",
-      "action": "Beskriv vad fixturen ska göra. Skilj på att positionera fästet, hålla det på plats under kontrollen och ge åtkomst till mätytorna.",
-      "output": "Tre funktioner att ta vidare till den morfologiska matrisen."
+      "action": "Dela upp behovet i tre uppgifter som fixturen ska klara.",
+      "output": "Positionera fästet → håll det stadigt → ge mätproben åtkomst."
     },
     {
       "method": "morphological-matrix",
-      "action": "Lista lösningsprinciper per funktion. Positionera till exempel med V-block eller stift, håll fast med spännklämma eller vakuumdyna och skapa åtkomst med en öppen sida eller upphöjda stöd. Kontrollera vilka principer som går att kombinera.",
-      "output": "Två kombinationer att skissa: stift, spännklämma och öppen sida, eller V-block, vakuumdyna och upphöjda stöd."
+      "action": "Pröva olika lösningsprinciper för varje uppgift och kombinera dem till två koncept.",
+      "output": "A: positioneringsstift, spännklämma och öppen sida. B: V-block, vakuumdyna och upphöjda stöd."
     },
     {
       "method": "tjalve",
       "title": "Konceptgenerering",
-      "action": "Gör fysiska layouter av kombinationerna. Skissa lastvägen, var operatören placerar händerna och hur mätproben når fästet. Flytta spännklämman så att den går fri från probens väg.",
-      "output": "Två konceptskisser där samma förlopp för iläggning och mätning är markerat."
-    },
-    {
-      "method": "killer-experiments",
-      "action": "Vakuumkonceptet bygger på att fästet hamnar på samma plats vid upprepad iläggning. Prova representativa fästen flera gånger med samma mätmetod som för referensen. Använd befintlig repeterbarhetsgräns som godkännandekriterium.",
-      "output": "Vakuumkonceptet underkänns i repeterbarhetsprovet i demon. Ta konceptet med spännklämma vidare."
+      "action": "Skissa var stöden och klämman sitter, hur krafterna verkar och hur mätproben når fästet.",
+      "output": "Flytta spännklämman ur probens väg. Undersök om vakuumdynan kan positionera fästet repeterbart."
     },
     {
       "method": "pugh-matrix",
-      "action": "Jämför konceptet med spännklämma mot skruvfixturen. Verifiera obligatoriska krav innan ni rangordnar önskemålen. Layouten tyder på snabbare iläggning. Mät tiden på nästa prototyp och dokumentera även probåtkomst och servicearbete.",
-      "output": "Ett beslutsunderlag med motivering och kvarstående mätningar."
+      "action": "Jämför koncepten med skruvfixturen. I det här exemplet visar ett bänkprov att vakuumkonceptet inte klarar repeterbarhetskravet.",
+      "output": "Bygg en prototyp med spännklämma. Verifiera iläggningstid, repeterbarhet och probåtkomst före konceptval."
     }
   ]
 }

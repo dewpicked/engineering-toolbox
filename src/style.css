@@ -224,23 +224,24 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
   font-size: .9rem;
   color: var(--muted);
 }
-.demo-entry a, .demo-path a { color: var(--blue); font-weight: 700; text-decoration: underline; }
+.demo-entry a, .demo-method-link { color: var(--blue); font-weight: 700; text-decoration: underline; }
 .demo-case { max-width: 76ch; }
-.demo-case p { color: var(--muted); line-height: 1.6; }
-.demo-path { display: grid; gap: 1.75rem; margin-block: 1.5rem; padding-left: 0; list-style: none; }
-.demo-path li, .demo-result { position: relative; padding: 1rem; border: 1px solid var(--line); border-radius: 4px; }
-.demo-path li + li::before {
-  content: "";
-  position: absolute;
-  top: -1.15rem;
-  left: 1.375rem;
-  width: .55rem;
-  height: .55rem;
-  border: solid var(--blue);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+.demo-slide {
+  min-height: 16rem;
+  padding: clamp(1.1rem, 3.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 4px;
+  background: #f5f9fc;
 }
-.demo-path h3, .demo-result h3 { margin-bottom: .35rem; font-weight: 700; }
-.demo-path .demo-output { margin-block: .45rem .65rem; font-weight: 650; color: var(--ink); }
-.demo-path a { display: inline-block; padding-block: .25rem; font-size: .875rem; }
-.demo-result { background: #edf5fa; }
+.demo-slide h3 { margin-block: .4rem .65rem; font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; }
+.demo-slide p { color: var(--muted); line-height: 1.55; }
+.demo-slide .eyebrow { color: var(--blue); }
+.demo-slide .demo-output { margin-top: 1rem; padding: .8rem 1rem; background: #e5f1f8; color: var(--ink); font-weight: 650; }
+.demo-controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem .7rem; }
+.demo-controls .button { min-height: 44px; }
+.demo-controls .button:disabled { opacity: .5; background: transparent; cursor: default; }
+.demo-method-link { display: inline-block; padding-block: .3rem; font-size: .875rem; }
+@media (max-width: 400px) {
+  .demo-controls .button { flex: 1 1 auto; gap: 7px; padding-inline: 9px; }
+}
