@@ -65,3 +65,7 @@ Original diagrams are defined by method ID in `src/content/diagrams.json` and re
 | Morphological Matrix, Pugh Matrix | How to combine working principles or compare alternatives with a datum |
 
 Needs Analysis, Requirements Development, Requirements Prioritisation, SCAMPER, Killer Experiments, Design to Cost and Value Engineering use worked text examples. For these examples, the important points are the wording, selection criteria, test conditions or reasoning. A future diagram is worth adding when an example needs to show a relationship those details alone do not convey, such as a cost breakdown with multiple contributors.
+
+## Use on a phone
+
+Open the deployed HTTPS URL in Safari on iPhone or Chrome on Android. To launch from the Home Screen, use Safari’s **Share → Add to Home Screen** and enable **Open as Web App**, or use Chrome’s **Add to Home screen → Install** when available. The app uses the deployed site and requires an internet connection.

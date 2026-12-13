@@ -95,7 +95,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
 @media (max-width: 620px) {
   .shell { width: calc(100% - 30px); }
   .header-layout { align-items: flex-start; justify-content: center; flex-direction: column; gap: 7px; padding-block: 11px 6px; }
-  .main-nav a { padding-inline: 8px; }
+  .main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
   main.shell { padding-block: 22px 40px; }
   .hero { display: block; }
   .blueprint { height: 162px; mask-image: linear-gradient(180deg, transparent, black 20%); }
@@ -103,6 +103,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
   .entry-grid, .card-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .contents { position: static; }
   .search-panel { flex-direction: column; align-items: stretch; }
+  .search-panel :is(input, select) { min-height: 44px; font-size: 1rem; }
 }
 
 .method-diagram {
