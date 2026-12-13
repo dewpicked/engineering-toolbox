@@ -1,5 +1,36 @@
 [
   {
+    "id": "find-unmet-needs",
+    "title": "Find unmet needs",
+    "description": "Gather firsthand evidence, identify where people struggle and check how often the problem matters.",
+    "recommendations": [
+      {
+        "method": "contextual-observation",
+        "reason": "Observe real work to discover obstacles and workarounds people may leave out of interviews."
+      },
+      {
+        "method": "stakeholder-interviews",
+        "reason": "Explore recent incidents and compare what different people experienced."
+      },
+      {
+        "method": "workflow-mapping",
+        "reason": "Locate friction that spans steps, handoffs or several roles."
+      },
+      {
+        "method": "operational-data-review",
+        "reason": "Check the frequency and consequences of a suspected problem using existing records."
+      },
+      {
+        "method": "stakeholder-analysis",
+        "reason": "Identify whose perspective is missing and who can provide evidence."
+      },
+      {
+        "method": "needs-analysis",
+        "reason": "Use the evidence you have to draft a focused need statement and identify what still needs checking."
+      }
+    ]
+  },
+  {
     "id": "understand",
     "title": "Understand users and stakeholders",
     "description": "Frame an unmet need and identify whose perspective or evidence can help you validate it.",

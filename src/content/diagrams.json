@@ -1,4 +1,23 @@
 {
+  "workflow-mapping": {
+    "title": "Current-state dosing-pump changeover",
+    "type": "flow",
+    "tracks": [
+      {
+        "label": "Observed sequence",
+        "nodes": [
+          "Line stops for changeover",
+          "Operator checks priming",
+          {
+            "title": "Readiness is handed over",
+            "branch": "If readiness is unclear, receiving operator repeats the check"
+          },
+          "Production is released"
+        ]
+      }
+    ],
+    "caption": "Compare cases with and without a handoff. Record which cue was missing, when the check was repeated and who was affected by any delay."
+  },
   "needs-analysis": {
     "title": "Three parts of a need statement",
     "type": "table",
