@@ -23,7 +23,7 @@ function CopyPrompt({ prompt }) {
 export default function MethodDetail({ method }) {
   const { text, diagrams, methods } = useLocale();
   const related = methods.find(entry => entry.id === method.relatedMethod);
-  const sections = Object.entries(text.sections);
+  const sections = Object.entries(text.sections).filter(([key]) => method[key]);
   return <>
     <a className="back" href="/methods">← {text.library}</a>
     <header className="page-heading">

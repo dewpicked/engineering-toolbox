@@ -15,6 +15,7 @@ export function searchMethods(query, category = '', entries = methods, categoryL
 export function resolveRoute(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/') return { page: 'home', title: 'Engineering Toolbox' };
+  if (path === '/demo') return { page: 'demo', title: 'Demo' };
   if (path === '/methods') return { page: 'library', title: 'Method Library' };
   if (path === '/objectives') return { page: 'objectives', title: 'I want to…' };
   const method = methods.find(entry => path === '/methods/' + entry.id);

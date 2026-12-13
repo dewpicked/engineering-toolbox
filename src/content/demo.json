@@ -1,0 +1,38 @@
+{
+  "title": "Explore alternative concepts",
+  "caseTitle": "A fixture for inspecting machined brackets",
+  "brief": "The inspection team needs a fixture that locates a machined bracket repeatably and leaves its measurement surfaces accessible. The current bolted fixture is the reference. The team wants faster loading while meeting the existing repeatability and access requirements.",
+  "guidance": "This is one possible path. Start with the step that matches your evidence and revisit earlier decisions as you learn.",
+  "linkDescription": "Follow a fixture example from functions to concept selection.",
+  "resultLabel": "Decision",
+  "result": "Carry the toggle-clamp concept into detailed design. Keep the bolted fixture as the reference and measure loading time once the prototype represents the intended setup.",
+  "methodLabel": "Open method",
+  "steps": [
+    {
+      "method": "functional-analysis",
+      "action": "Describe what the fixture must do. Separate locating the bracket, retaining it during inspection and exposing the measurement surfaces.",
+      "output": "Three functions to carry into the morphological matrix."
+    },
+    {
+      "method": "morphological-matrix",
+      "action": "List working principles for each function. For example, locate with a V-block or pins, retain with a toggle clamp or a vacuum pad, and provide access with an open side or raised supports. Check which combinations fit together.",
+      "output": "Two combinations to sketch: pins, toggle clamp and open side, or V-block, vacuum pad and raised supports."
+    },
+    {
+      "method": "tjalve",
+      "title": "Concept generation",
+      "action": "Turn both combinations into physical layouts. Sketch the force path, where the operator puts their hands and how the probe reaches the bracket. Move the toggle clamp clear of the probe path.",
+      "output": "Two concept sketches with the same loading and measurement sequence marked."
+    },
+    {
+      "method": "killer-experiments",
+      "action": "The vacuum concept depends on repeatable seating. Test representative brackets across multiple loadings using the same measurement procedure as the reference. Use the existing repeatability limit as the pass criterion.",
+      "output": "The vacuum concept fails the repeatability check in this demo. Carry the toggle-clamp concept forward."
+    },
+    {
+      "method": "pugh-matrix",
+      "action": "Compare the surviving toggle-clamp concept with the bolted reference. Verify mandatory limits before ranking preferences. The layout suggests quicker loading; measure it on the next prototype. Record probe access and service effort alongside loading time.",
+      "output": "A decision record with the rationale and the measurements still needed."
+    }
+  ]
+}

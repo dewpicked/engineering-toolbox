@@ -29,7 +29,8 @@
     "references": [
       "Stanford Mussallem Center for Biodesign, The Biodesign Innovation Process, Identify phase.",
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
-    ]
+    ],
+    "whenNot": "If the need is already agreed and the task is to write acceptance criteria, use Requirements Development. If evidence about the problem is missing, collect it before treating any statement as validated."
   },
   {
     "id": "stakeholder-analysis",
@@ -61,7 +62,8 @@
     "references": [
       "Stanford Mussallem Center for Biodesign, Innovation Fellowship Program Curriculum, needs finding and needs screening.",
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
-    ]
+    ],
+    "whenNot": "For a routine change with known responsibilities and no change in who is affected, confirm the relevant owners directly. To learn what people actually do, gather firsthand evidence from those affected."
   },
   {
     "id": "user-scenarios",
@@ -88,7 +90,8 @@
     "prompt": "Draft normal and interrupted scenarios for [actor, goal and context]. Include triggers, feedback and success conditions. Mark assumptions and extract candidate needs separately.",
     "references": [
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
-    ]
+    ],
+    "whenNot": "If the decision concerns a component property such as stiffness and depends on a known load case, use measurement or engineering analysis. A scenario can help identify the load case."
   },
   {
     "id": "requirements-development",
@@ -120,7 +123,8 @@
     "references": [
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements.",
       "NASA Systems Engineering Handbook, Appendix C: How to Write a Good Requirement."
-    ]
+    ],
+    "whenNot": "If the problem, users or desired outcome are still unclear, return to Needs Analysis. Use temporary targets for exploration and resolve them before approving the specification."
   },
   {
     "id": "requirements-prioritisation",
@@ -149,7 +153,8 @@
     "references": [
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
     ],
-    "relatedMethod": "pairwise-comparison-chart"
+    "relatedMethod": "pairwise-comparison-chart",
+    "whenNot": "If every item is mandatory, verify compliance and resolve any conflicts with the requirement owners. Ranking is useful for discretionary trade-offs, such as improvements beyond minimum requirements."
   },
   {
     "id": "pairwise-comparison-chart",
@@ -182,7 +187,8 @@
     "references": [
       "Minnesota Department of Health, Tools and Training: Prioritization Matrix, guidance on comparing criteria pairwise. The example uses a simple win tally."
     ],
-    "relatedMethod": "requirements-prioritisation"
+    "relatedMethod": "requirements-prioritisation",
+    "whenNot": "Skip a full chart for a long, overlapping list. Merge duplicate criteria and shortlist first. If teams disagree about what a criterion means, agree on definitions and the decision scenario before comparing pairs."
   },
   {
     "id": "functional-analysis",
@@ -209,7 +215,8 @@
     "prompt": "Build a function structure for [system]. Name each function with a verb and object and identify its flows and operating modes. Flag unresolved boundaries.",
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
-    ]
+    ],
+    "whenNot": "If the architecture is settled and the decision is a local sizing or tolerance problem, use the relevant calculation or test. Revisit the function structure when the change affects other functions or interfaces."
   },
   {
     "id": "black-box",
@@ -236,7 +243,8 @@
     "prompt": "Create a black-box description for [system and context]. Group flows as material, energy or signal and flag missing information about boundaries and operating modes.",
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
-    ]
+    ],
+    "whenNot": "If the decision depends on an internal sequence, flow split or control interaction, move to a Transparent Box or a function structure."
   },
   {
     "id": "transparent-box",
@@ -263,7 +271,8 @@
     "prompt": "Decompose [black-box description] into internal subfunctions. Show the flow between each pair, reconcile external flows and flag assumptions about storage and control.",
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
-    ]
+    ],
+    "whenNot": "If the system boundary and external flows are disputed, establish the Black Box first. Detailed internal blocks can reinforce an unagreed boundary."
   },
   {
     "id": "fast-diagram",
@@ -291,7 +300,8 @@
     "references": [
       "Lawrence D. Miles, Techniques of Value Analysis and Engineering, 3rd ed., function analysis.",
       "Thomas J. Snodgrass and Muthiah Kasi, Function Analysis: The Stepping Stones to Good Value."
-    ]
+    ],
+    "whenNot": "If the question is what happens first or how a flow moves through the system, use a scenario or function-flow representation. FAST expresses how and why functions support one another."
   },
   {
     "id": "scamper",
@@ -318,7 +328,8 @@
     "prompt": "Apply all seven SCAMPER prompts to [concept and goal]. For each idea, describe the physical design change, likely functional effect and one feasibility check.",
     "references": [
       "Bob Eberle, SCAMPER: Games for Imagination Development."
-    ]
+    ],
+    "whenNot": "If there is no useful starting concept or the team needs a broad search across different architectures, begin with Functional Analysis and consider a Morphological Matrix."
   },
   {
     "id": "tjalve",
@@ -345,7 +356,8 @@
     "prompt": "Using Tjalve’s structural design approach, propose alternative arrangements for [elements and constraints]. Describe relative position, connections and embodiment issues for each.",
     "references": [
       "Eskild Tjalve, A Short Course in Industrial Design, Newnes-Butterworths, 1979."
-    ]
+    ],
+    "whenNot": "If the functions or working principles are still unresolved, establish them before exploring layouts. If the task is detailed dimensioning of a fixed layout, use engineering analysis."
   },
   {
     "id": "brainwriting",
@@ -372,7 +384,8 @@
     "prompt": "Design a short brainwriting session for [engineering challenge and group size]. Supply a focused challenge statement, round instructions and a lightweight way to capture follow-up ideas.",
     "references": [
       "Bernd Rohrbach, Kreativ nach Regeln: Methode 635, Absatzwirtschaft, 1969."
-    ]
+    ],
+    "whenNot": "If a decision depends on evaluating evidence, use a comparison or test method. Brainwriting is useful when the team still needs options to consider."
   },
   {
     "id": "morphological-matrix",
@@ -399,7 +412,8 @@
     "prompt": "Create a morphological matrix for [subfunctions and constraints]. Suggest distinct working principles, flag incompatibilities and propose three coherent combinations with rationale.",
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
-    ]
+    ],
+    "whenNot": "If the subfunctions have only one viable working principle each, sketch the system directly. If they are tightly coupled, explore feasible bundles and interfaces before mixing principles across rows."
   },
   {
     "id": "assumption-mapping",
@@ -426,7 +440,8 @@
     "prompt": "Extract testable assumptions from [concept and evidence]. Rank by consequence if false and strength of evidence, and suggest one way to resolve each priority assumption.",
     "references": [
       "Eric Ries, The Lean Startup, Crown Business, 2011, leap-of-faith assumptions and validated learning."
-    ]
+    ],
+    "whenNot": "If a critical unknown and the evidence needed to resolve it are already clear, plan the test directly. Revisit the map if new uncertainties emerge."
   },
   {
     "id": "killer-experiments",
@@ -453,7 +468,8 @@
     "prompt": "Propose a focused test for [critical assumption]. Define the decision, rejection threshold, representative conditions, measurements and what would make the result inconclusive.",
     "references": [
       "Douglas C. Montgomery, Design and Analysis of Experiments, Wiley."
-    ]
+    ],
+    "whenNot": "If the test cannot represent the suspected failure mechanism or the team lacks a meaningful rejection threshold, refine the hypothesis or test setup first."
   },
   {
     "id": "pugh-matrix",
@@ -488,7 +504,8 @@
       "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering, Addison-Wesley, 1991.",
       "NASA Systems Engineering Handbook, §6.8 Decision Analysis, for mandatory criteria and weighted trade-off matrices."
     ],
-    "relatedMethod": "requirements-prioritisation"
+    "relatedMethod": "requirements-prioritisation",
+    "whenNot": "If the concepts do not yet have comparable descriptions or critical criteria lack evidence, clarify the concepts or test the unknowns first. Screen mandatory requirements separately."
   },
   {
     "id": "design-to-cost",
@@ -515,7 +532,8 @@
     "prompt": "Analyse [design and cost inputs] against [target and volume]. Identify cost drivers, propose design changes and show which assumptions most affect estimated cost.",
     "references": [
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
-    ]
+    ],
+    "whenNot": "If cost scope, production volume or required performance are unknown, establish a working baseline before setting detailed cost targets."
   },
   {
     "id": "value-engineering",
@@ -542,7 +560,8 @@
     "prompt": "Assess the value of [product and known costs]. Map costs to functions, identify improvement opportunities and compare options on performance, life-cycle cost and risk.",
     "references": [
       "Lawrence D. Miles, Techniques of Value Analysis and Engineering, 3rd ed."
-    ]
+    ],
+    "whenNot": "If the required function or its acceptance criteria are unclear, clarify them first. Comparing savings is premature until the team knows what performance the alternatives must preserve."
   },
   {
     "id": "dfma",
@@ -569,6 +588,7 @@
     "prompt": "Review [BOM, assembly sequence and processes] for DFMA. Identify difficult operations, suggest specific changes and explain impacts on tooling, tolerances and service.",
     "references": [
       "Geoffrey Boothroyd, Peter Dewhurst and Winston Knight, Product Design for Manufacture and Assembly, 3rd ed., CRC Press."
-    ]
+    ],
+    "whenNot": "If working principles are still wide open, use DFMA as a qualitative check. Wait with detailed comparisons until concepts have plausible parts, processes and assembly sequences."
   }
 ]

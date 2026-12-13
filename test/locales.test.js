@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { categories, recommendedMethods, searchMethods } from '../src/catalog.js';
+import { categories, recommendedMethods, resolveRoute, searchMethods } from '../src/catalog.js';
 import { getLocale } from '../src/locales.js';
 
 test('English is the default and Swedish covers the same catalog', () => {
@@ -27,4 +27,22 @@ test('Swedish search and filters use translated content and stable category valu
   const sv = getLocale('sv');
   assert.deepEqual(searchMethods('Pugh-matris', 'Evaluate and refine', sv.methods, sv.text.categories).map(method => method.id), ['pugh-matrix']);
   assert.ok(searchMethods('Förstå behoven', '', sv.methods, sv.text.categories).some(method => method.id === 'needs-analysis'));
+});
+
+test('both demo paths connect to methods with localised guidance on when to skip', () => {
+  assert.equal(resolveRoute('/demo/').page, 'demo');
+  const en = getLocale('en');
+  const sv = getLocale('sv');
+  assert.deepEqual(sv.demo.steps.map(step => step.method), en.demo.steps.map(step => step.method));
+  for (const locale of [en, sv]) {
+    assert.ok(locale.text.sections.whenNot);
+    for (const method of locale.methods) assert.ok(method.whenNot?.trim(), method.id);
+    for (const step of locale.demo.steps) {
+      assert.ok(locale.methods.some(method => method.id === step.method), step.method);
+      assert.ok(step.action && step.output);
+    }
+  }
+  for (const [index, method] of sv.methods.entries()) {
+    assert.notEqual(method.whenNot, en.methods[index].whenNot, method.id);
+  }
 });

@@ -33,6 +33,7 @@
     "sections": {
       "purpose": "Purpose",
       "when": "When to use",
+      "whenNot": "When not to use",
       "inputs": "Required input",
       "steps": "Step-by-step instructions",
       "example": "Practical engineering example",
@@ -50,7 +51,8 @@
       "jaw": "Jaw structure"
     },
     "categories": {},
-    "relatedMethod": "See also"
+    "relatedMethod": "See also",
+    "demo": "Demo"
   },
   "sv": {
     "skip": "Hoppa till innehållet",
@@ -86,6 +88,7 @@
     "sections": {
       "purpose": "Syfte",
       "when": "När metoden passar",
+      "whenNot": "När metoden inte passar",
       "inputs": "Underlag som behövs",
       "steps": "Gör så här",
       "example": "Praktiskt konstruktionsexempel",
@@ -109,6 +112,7 @@
       "Reduce uncertainty": "Minska osäkerhet",
       "Evaluate and refine": "Utvärdera och förbättra"
     },
-    "relatedMethod": "Se även"
+    "relatedMethod": "Se även",
+    "demo": "Demo"
   }
 }

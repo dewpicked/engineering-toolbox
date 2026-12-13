@@ -1,6 +1,8 @@
 import { methods, objectives } from './catalog.js';
 import text from './content/interface.json' with { type: 'json' };
 import englishAbout from './content/about.json' with { type: 'json' };
+import englishDemo from './content/demo.json' with { type: 'json' };
+import swedishDemo from './content/sv/demo.json' with { type: 'json' };
 import englishDiagrams from './content/diagrams.json' with { type: 'json' };
 import swedishAbout from './content/sv/about.json' with { type: 'json' };
 import swedishDiagrams from './content/sv/diagrams.json' with { type: 'json' };
@@ -8,7 +10,7 @@ import swedishMethods from './content/sv/methods.json' with { type: 'json' };
 import swedishObjectives from './content/sv/objectives.json' with { type: 'json' };
 
 const locales = {
-  en: { text: text.en, methods, objectives, about: englishAbout, diagrams: englishDiagrams },
+  en: { text: text.en, methods, objectives, about: englishAbout, diagrams: englishDiagrams, demo: englishDemo },
   sv: {
     text: text.sv,
     methods: methods.map(method => ({ ...method, ...swedishMethods[method.id] })),
@@ -20,6 +22,7 @@ const locales = {
       };
     }),
     about: swedishAbout,
+    demo: swedishDemo,
     diagrams: swedishDiagrams,
   },
 };

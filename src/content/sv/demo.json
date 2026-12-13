@@ -1,0 +1,38 @@
+{
+  "title": "Utforska alternativa koncept",
+  "caseTitle": "En fixtur för kontroll av bearbetade fästen",
+  "brief": "Kontrollteamet behöver en fixtur som positionerar ett bearbetat fäste repeterbart och ger åtkomst till mätytorna. Den befintliga skruvfixturen är referens. Teamet vill korta iläggningstiden och samtidigt klara befintliga krav på repeterbarhet och åtkomst.",
+  "guidance": "Det här är ett möjligt arbetssätt. Börja där det passar ert underlag och gå tillbaka till tidigare beslut när ni lär er mer.",
+  "linkDescription": "Följ ett fixturexempel från funktionsanalys till konceptval.",
+  "resultLabel": "Beslut",
+  "result": "Ta konceptet med spännklämma vidare till detaljkonstruktion. Behåll skruvfixturen som referens och mät iläggningstiden när prototypen motsvarar den tänkta uppställningen.",
+  "methodLabel": "Öppna metoden",
+  "steps": [
+    {
+      "method": "functional-analysis",
+      "action": "Beskriv vad fixturen ska göra. Skilj på att positionera fästet, hålla det på plats under kontrollen och ge åtkomst till mätytorna.",
+      "output": "Tre funktioner att ta vidare till den morfologiska matrisen."
+    },
+    {
+      "method": "morphological-matrix",
+      "action": "Lista lösningsprinciper per funktion. Positionera till exempel med V-block eller stift, håll fast med spännklämma eller vakuumdyna och skapa åtkomst med en öppen sida eller upphöjda stöd. Kontrollera vilka principer som går att kombinera.",
+      "output": "Två kombinationer att skissa: stift, spännklämma och öppen sida, eller V-block, vakuumdyna och upphöjda stöd."
+    },
+    {
+      "method": "tjalve",
+      "title": "Konceptgenerering",
+      "action": "Gör fysiska layouter av kombinationerna. Skissa lastvägen, var operatören placerar händerna och hur mätproben når fästet. Flytta spännklämman så att den går fri från probens väg.",
+      "output": "Två konceptskisser där samma förlopp för iläggning och mätning är markerat."
+    },
+    {
+      "method": "killer-experiments",
+      "action": "Vakuumkonceptet bygger på att fästet hamnar på samma plats vid upprepad iläggning. Prova representativa fästen flera gånger med samma mätmetod som för referensen. Använd befintlig repeterbarhetsgräns som godkännandekriterium.",
+      "output": "Vakuumkonceptet underkänns i repeterbarhetsprovet i demon. Ta konceptet med spännklämma vidare."
+    },
+    {
+      "method": "pugh-matrix",
+      "action": "Jämför konceptet med spännklämma mot skruvfixturen. Verifiera obligatoriska krav innan ni rangordnar önskemålen. Layouten tyder på snabbare iläggning. Mät tiden på nästa prototyp och dokumentera även probåtkomst och servicearbete.",
+      "output": "Ett beslutsunderlag med motivering och kvarstående mätningar."
+    }
+  ]
+}

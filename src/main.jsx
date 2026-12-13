@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, resolveRoute, recommendedMethods, searchMethods } from './catalog.js';
+import Demo from './components/Demo.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
@@ -23,6 +24,7 @@ function App() {
     document.documentElement.lang = language;
     const titles = {
       library: text.library,
+      demo: locale.demo.title,
       objectives: text.objectives,
       method: locale.methods.find(entry => entry.id === route.data?.id)?.title,
       recommendations: locale.objectives.find(entry => entry.id === route.data?.id)?.title,
@@ -64,6 +66,7 @@ function Page() {
   switch (route.page) {
     case 'home': return <Home />;
     case 'library': return <Library />;
+    case 'demo': return <Demo />;
     case 'objectives': return <Objectives />;
     case 'recommendations': return <Recommendations objective={objectives.find(entry => entry.id === route.data.id)} />;
     case 'method': return <MethodDetail method={methods.find(entry => entry.id === route.data.id)} />;
@@ -72,7 +75,7 @@ function Page() {
 }
 
 function Home() {
-  const { text, methods, about } = useLocale();
+  const { text, methods, about, demo } = useLocale();
   useEffect(() => {
     if (location.hash === '#about') document.getElementById('about')?.scrollIntoView();
   }, []);
@@ -103,6 +106,10 @@ function Home() {
         </a>
       </div>
     </section>
+    <div className="demo-entry">
+      <a href="/demo">{text.demo} <span aria-hidden="true">→</span></a>
+      <p>{demo.linkDescription}</p>
+    </div>
     <section id="about" className="about-section" aria-labelledby="about-title">
       <h2 id="about-title" className="section-title">{about.title}</h2>
       {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

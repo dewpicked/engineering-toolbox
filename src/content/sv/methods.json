@@ -22,7 +22,8 @@
       "Beskriva målgruppen för brett",
       "Använda vaga utfall eller hitta på målvärden"
     ],
-    "prompt": "Utgå från [anonymiserade observationer]. Identifiera problem, målgrupp, sammanhang och önskat utfall. Skriv en lösningsneutral behovsformulering, koppla varje påstående till belägg och föreslå neutrala valideringsfrågor. Hitta inte på nulägesvärden eller mål."
+    "prompt": "Utgå från [anonymiserade observationer]. Identifiera problem, målgrupp, sammanhang och önskat utfall. Skriv en lösningsneutral behovsformulering, koppla varje påstående till belägg och föreslå neutrala valideringsfrågor. Hitta inte på nulägesvärden eller mål.",
+    "whenNot": "Om behovet är förankrat och uppgiften är att skriva acceptanskriterier, använd Kravframtagning. Samla in belägg innan ni betraktar ett behov som validerat."
   },
   "stakeholder-analysis": {
     "title": "Intressentanalys",
@@ -47,7 +48,8 @@
       "Förväxla inflytande med hur mycket någon påverkas",
       "Dölja oenighet mellan roller"
     ],
-    "prompt": "Utgå från [behov, arbetsflöde och anonymiserat underlag]. Kartlägg vem som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslut. Föreslå en neutral fråga och nästa uppföljning för varje grupp."
+    "prompt": "Utgå från [behov, arbetsflöde och anonymiserat underlag]. Kartlägg vem som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslut. Föreslå en neutral fråga och nästa uppföljning för varje grupp.",
+    "whenNot": "Vid en rutinändring med kända ansvariga och oförändrad påverkan räcker det att stämma av med berörda. Samla förstahandsunderlag för att förstå hur arbetet faktiskt utförs."
   },
   "user-scenarios": {
     "title": "Användarscenarier",
@@ -69,7 +71,8 @@
       "Beskriva enbart idealfallet",
       "Baka in oprövade lösningar"
     ],
-    "prompt": "Skriv normala och avvikande scenarier för [roll, mål och situation]. Visa utlösare, återkoppling och framgångskriterier. Markera antaganden och härled möjliga behov."
+    "prompt": "Skriv normala och avvikande scenarier för [roll, mål och situation]. Visa utlösare, återkoppling och framgångskriterier. Markera antaganden och härled möjliga behov.",
+    "whenNot": "Om beslutet gäller en komponentegenskap som styvhet vid ett känt lastfall, använd mätning eller teknisk analys. Ett scenario kan hjälpa er att identifiera lastfallet."
   },
   "requirements-development": {
     "title": "Kravframtagning",
@@ -95,7 +98,8 @@
       "Använda en föränderlig jämförelse som ”mindre än konkurrenterna” som acceptanskriterium",
       "Skriva ”får inte gå sönder under 10 N” utan att ange riktning, lastpunkt, varaktighet eller hur ett fel bedöms"
     ],
-    "prompt": "Skriv om [behov och begränsningar] till enskilda, verifierbara krav. Beskriv önskat utfall positivt där det är lämpligt. Ange objekt, mätstorhet, gränsvärde, enhet, villkor och verifieringsmetod. Lägg konkurrentjämförelser i motiveringen och markera värden eller acceptanskriterier som behöver beslutas. Behåll nödvändiga uttryckliga förbud."
+    "prompt": "Skriv om [behov och begränsningar] till enskilda, verifierbara krav. Beskriv önskat utfall positivt där det är lämpligt. Ange objekt, mätstorhet, gränsvärde, enhet, villkor och verifieringsmetod. Lägg konkurrentjämförelser i motiveringen och markera värden eller acceptanskriterier som behöver beslutas. Behåll nödvändiga uttryckliga förbud.",
+    "whenNot": "Om problemet, användarna eller önskat utfall fortfarande är oklart, börja med Behovsanalys. Använd preliminära mål vid utforskning och avgör dem innan specifikationen fastställs."
   },
   "requirements-prioritisation": {
     "title": "Kravprioritering",
@@ -118,7 +122,8 @@
       "Låta önskemål väga upp brott mot obligatoriska krav",
       "Övertolka små poängskillnader"
     ],
-    "prompt": "Rangordna [krav] mot [kriterier]. Håll obligatoriska krav åtskilda, visa hur poängen sattes och kontrollera om rimliga alternativa vikter ändrar rangordningen."
+    "prompt": "Rangordna [krav] mot [kriterier]. Håll obligatoriska krav åtskilda, visa hur poängen sattes och kontrollera om rimliga alternativa vikter ändrar rangordningen.",
+    "whenNot": "Om alla poster är obligatoriska, verifiera kravuppfyllelse och lös konflikter med kravägarna. Rangordna sådant ni kan göra avvägningar mellan, till exempel förbättringar över miniminivån."
   },
   "functional-analysis": {
     "title": "Funktionsanalys",
@@ -140,7 +145,8 @@
       "Använda komponentnamn som funktioner",
       "Utelämna återställning, fel eller service"
     ],
-    "prompt": "Skapa en funktionsstruktur för [system]. Namnge funktioner med verb och objekt och identifiera flöden, gränssnitt och driftlägen."
+    "prompt": "Skapa en funktionsstruktur för [system]. Namnge funktioner med verb och objekt och identifiera flöden, gränssnitt och driftlägen.",
+    "whenNot": "Om arkitekturen är fastställd och frågan gäller lokal dimensionering eller tolerans, använd relevant beräkning eller provning. Gå tillbaka till funktionsstrukturen när ändringen påverkar andra funktioner eller gränssnitt."
   },
   "black-box": {
     "title": "Svart låda",
@@ -162,7 +168,8 @@
       "Rita interna delar i systemgränsen",
       "Glömma avfall, värme och felsignaler"
     ],
-    "prompt": "Beskriv [system och sammanhang] som svart låda. Dela upp flödena i material, energi och signaler. Markera osäkra gränser och driftlägen."
+    "prompt": "Beskriv [system och sammanhang] som svart låda. Dela upp flödena i material, energi och signaler. Markera osäkra gränser och driftlägen.",
+    "whenNot": "Om beslutet beror på en intern sekvens, ett förgrenat flöde eller en styrinteraktion, använd Transparent låda eller en funktionsstruktur."
   },
   "transparent-box": {
     "title": "Transparent låda",
@@ -184,7 +191,8 @@
       "Rita enbart strukturen för monteringen",
       "Lämna anslutningar och mellanflöden utan namn"
     ],
-    "prompt": "Dela upp [svart låda] i interna delfunktioner. Visa flödena mellan dem, stäm av externa flöden och markera antaganden om lagring och styrning."
+    "prompt": "Dela upp [svart låda] i interna delfunktioner. Visa flödena mellan dem, stäm av externa flöden och markera antaganden om lagring och styrning.",
+    "whenNot": "Om systemgränsen eller de externa flödena är omtvistade, börja med Svart låda. Detaljerade interna block kan annars låsa en gräns som gruppen ännu inte har enats om."
   },
   "fast-diagram": {
     "title": "FAST-diagram",
@@ -206,7 +214,8 @@
       "Tolkat diagrammet som tidsföljd",
       "Accepterat en länk som inte klarar den omvända varför-frågan"
     ],
-    "prompt": "Föreslå ett FAST-diagram för [produkt och omfattning]. Visa hur–varför-kedjan och stödfunktioner. Markera vilka länkar gruppen behöver verifiera."
+    "prompt": "Föreslå ett FAST-diagram för [produkt och omfattning]. Visa hur–varför-kedjan och stödfunktioner. Markera vilka länkar gruppen behöver verifiera.",
+    "whenNot": "Om frågan gäller vad som händer först eller hur ett flöde rör sig genom systemet, använd ett scenario eller en funktionsstruktur med flöden. FAST visar hur och varför funktioner stödjer varandra."
   },
   "scamper": {
     "title": "SCAMPER",
@@ -228,7 +237,8 @@
       "Bedöma idéer medan de skapas",
       "Samla ytliga varianter utan funktionell skillnad"
     ],
-    "prompt": "Tillämpa SCAMPER-frågorna på [koncept och mål]. Beskriv för varje idé den fysiska ändringen, dess funktionella effekt och en genomförbarhetsfråga."
+    "prompt": "Tillämpa SCAMPER-frågorna på [koncept och mål]. Beskriv för varje idé den fysiska ändringen, dess funktionella effekt och en genomförbarhetsfråga.",
+    "whenNot": "Om det saknas ett användbart utgångskoncept eller om gruppen behöver söka brett mellan olika arkitekturer, börja med Funktionsanalys och överväg en Morfologisk matris."
   },
   "tjalve": {
     "title": "Tjalves metod",
@@ -250,7 +260,8 @@
       "Detaljera geometrin för tidigt",
       "Flytta delar utan att kontrollera lastvägar och åtkomst"
     ],
-    "prompt": "Använd Tjalves angreppssätt för [element och begränsningar]. Föreslå alternativa placeringar och kopplingar och beskriv konstruktionsfrågor för varje alternativ."
+    "prompt": "Använd Tjalves angreppssätt för [element och begränsningar]. Föreslå alternativa placeringar och kopplingar och beskriv konstruktionsfrågor för varje alternativ.",
+    "whenNot": "Om funktionerna eller lösningsprinciperna fortfarande är oklara, utred dem innan ni utforskar placeringar. För detaljdimensionering av en fast layout, använd teknisk analys."
   },
   "brainwriting": {
     "title": "Skriftlig idégenerering",
@@ -272,7 +283,8 @@
       "Kritisera idéer under rundorna",
       "Formulera en så bred utmaning att bidragen blir ytliga"
     ],
-    "prompt": "Planera en skriftlig idégenerering för [utmaning och gruppstorlek]. Föreslå en avgränsad uppgift, tydliga rundor och ett enkelt sätt att samla upp idéerna."
+    "prompt": "Planera en skriftlig idégenerering för [utmaning och gruppstorlek]. Föreslå en avgränsad uppgift, tydliga rundor och ett enkelt sätt att samla upp idéerna.",
+    "whenNot": "Om beslutet beror på en bedömning av befintligt underlag, använd en jämförelse- eller provmetod. Skriftlig idégenerering passar när gruppen behöver fler alternativ."
   },
   "morphological-matrix": {
     "title": "Morfologisk matris",
@@ -294,7 +306,8 @@
       "Anta att alla kombinationer fungerar",
       "Räkna kosmetiska variationer som olika principer"
     ],
-    "prompt": "Skapa en morfologisk matris för [delfunktioner och begränsningar]. Föreslå distinkta principer, markera oförenlighet och beskriv tre sammanhängande kombinationer."
+    "prompt": "Skapa en morfologisk matris för [delfunktioner och begränsningar]. Föreslå distinkta principer, markera oförenlighet och beskriv tre sammanhängande kombinationer.",
+    "whenNot": "Om varje delfunktion bara har en möjlig lösningsprincip, skissa systemet direkt. Om delfunktionerna är tätt kopplade, undersök fungerande kombinationer och gränssnitt innan ni blandar principer mellan raderna."
   },
   "assumption-mapping": {
     "title": "Kartläggning av antaganden",
@@ -316,7 +329,8 @@
       "Blanda hypoteser och kända fakta",
       "Rangordna efter osäkerhet utan att bedöma konsekvens"
     ],
-    "prompt": "Extrahera prövbara antaganden ur [koncept och belägg]. Bedöm konsekvens och evidensstyrka och föreslå ett sätt att pröva varje prioriterat antagande."
+    "prompt": "Extrahera prövbara antaganden ur [koncept och belägg]. Bedöm konsekvens och evidensstyrka och föreslå ett sätt att pröva varje prioriterat antagande.",
+    "whenNot": "Om den kritiska osäkerheten och vilket underlag som behövs redan är tydliga, planera provet direkt. Gå tillbaka till kartan om nya osäkerheter uppstår."
   },
   "killer-experiments": {
     "title": "Avgörande experiment",
@@ -338,7 +352,8 @@
       "Flytta gränsvärdet efter provet",
       "Använda en provuppställning som utelämnar trolig felmekanism"
     ],
-    "prompt": "Föreslå ett fokuserat prov för [kritiskt antagande]. Ange beslut, underkännandekriterium, villkor, mätning och vad som gör resultatet otillräckligt."
+    "prompt": "Föreslå ett fokuserat prov för [kritiskt antagande]. Ange beslut, underkännandekriterium, villkor, mätning och vad som gör resultatet otillräckligt.",
+    "whenNot": "Om provet inte kan representera den misstänkta felmekanismen eller om ett meningsfullt gränsvärde saknas, förtydliga hypotesen eller förbättra provuppställningen först."
   },
   "pugh-matrix": {
     "title": "Pugh-matris",
@@ -366,7 +381,8 @@
       "Dubbelräkna kriterier som mäter samma sak",
       "Låta en hög totalpoäng väga upp ett underkänt obligatoriskt krav"
     ],
-    "prompt": "Skapa en Pugh-matris för [koncept] mot [referens]. Sålla mot [obligatoriska krav] och bedöm kvarvarande koncept med [kriterier och överenskomna vikter]. Motivera varje −1, 0 eller +1. Markera okända värden med ? och visa hur de påverkar möjlig totalpoäng. Om vikter saknas, föreslå hur gruppen kan enas om dem före bedömningen. Pröva alternativa vikter och markera ändrad rangordning."
+    "prompt": "Skapa en Pugh-matris för [koncept] mot [referens]. Sålla mot [obligatoriska krav] och bedöm kvarvarande koncept med [kriterier och överenskomna vikter]. Motivera varje −1, 0 eller +1. Markera okända värden med ? och visa hur de påverkar möjlig totalpoäng. Om vikter saknas, föreslå hur gruppen kan enas om dem före bedömningen. Pröva alternativa vikter och markera ändrad rangordning.",
+    "whenNot": "Om koncepten inte går att jämföra på samma grund eller om underlag saknas för avgörande kriterier, förtydliga koncepten eller prova de osäkra delarna först. Kontrollera obligatoriska krav separat."
   },
   "design-to-cost": {
     "title": "Konstruktion mot målkostnad",
@@ -388,7 +404,8 @@
       "Jämföra olika produktionsvolymer",
       "Minska detaljkostnaden på bekostnad av monteringskostnaden"
     ],
-    "prompt": "Analysera [konstruktion och kostnader] mot [mål och volym]. Identifiera kostnadsdrivare och förändringar och visa vilka antaganden som påverkar bedömningen mest."
+    "prompt": "Analysera [konstruktion och kostnader] mot [mål och volym]. Identifiera kostnadsdrivare och förändringar och visa vilka antaganden som påverkar bedömningen mest.",
+    "whenNot": "Om kostnadsomfattning, produktionsvolym eller nödvändig prestanda är okänd, fastställ ett utgångsläge innan ni fördelar detaljerade målkostnader."
   },
   "value-engineering": {
     "title": "Värdeanalys",
@@ -410,7 +427,8 @@
       "Ta bort en stödfunktion utan att undersöka vem som behöver den",
       "Glömma verktyg, underhåll och utbyte"
     ],
-    "prompt": "Koppla [produktkostnader] till funktioner. Föreslå förbättringar och jämför alternativen avseende prestanda, livscykelkostnad och risk."
+    "prompt": "Koppla [produktkostnader] till funktioner. Föreslå förbättringar och jämför alternativen avseende prestanda, livscykelkostnad och risk.",
+    "whenNot": "Om nödvändig funktion eller dess acceptanskriterier är oklara, förtydliga dem först. Jämför besparingar när gruppen vet vilken prestanda alternativen måste bevara."
   },
   "dfma": {
     "title": "DFMA: konstruktion för tillverkning och montering",
@@ -432,7 +450,8 @@
       "Minska delantalet på bekostnad av serviceåtkomst",
       "Anta att snävare toleranser är kostnadsfria"
     ],
-    "prompt": "Granska [stycklista, montage och processer] ur ett DFMA-perspektiv. Identifiera svåra moment, föreslå ändringar och förklara följder för verktyg, toleranser och service."
+    "prompt": "Granska [stycklista, montage och processer] ur ett DFMA-perspektiv. Identifiera svåra moment, föreslå ändringar och förklara följder för verktyg, toleranser och service.",
+    "whenNot": "Om lösningsprinciperna fortfarande är öppna, använd DFMA som en kvalitativ kontroll. Vänta med detaljerad jämförelse tills koncepten har rimliga delar, processer och monteringsföljder."
   },
   "pairwise-comparison-chart": {
     "title": "Parvis jämförelsematris (PCC)",
@@ -459,6 +478,7 @@
       "Slå ihop poängen innan ni har förstått varför bedömningarna skiljer sig",
       "Använda antalet vinster som exakta Pugh-vikter"
     ],
-    "prompt": "Skapa en parvis jämförelsematris för [prioriteringsbara krav, förbättringsintervall, beslutsmål och driftscenario]. Lista varje unikt par en gång och ge varje avdelning plats för val och motivering. Lämna okända bedömningar öppna. Summera vinster och lika bedömningar från [dokumenterade svar], markera öppna par och cirklar och lyft skillnader inför den gemensamma genomgången. Använd enbart de bedömningar som finns i underlaget."
+    "prompt": "Skapa en parvis jämförelsematris för [prioriteringsbara krav, förbättringsintervall, beslutsmål och driftscenario]. Lista varje unikt par en gång och ge varje avdelning plats för val och motivering. Lämna okända bedömningar öppna. Summera vinster och lika bedömningar från [dokumenterade svar], markera öppna par och cirklar och lyft skillnader inför den gemensamma genomgången. Använd enbart de bedömningar som finns i underlaget.",
+    "whenNot": "Hoppa över en fullständig matris för en lång lista med överlappande kriterier. Slå ihop dubbletter och gör ett urval först. Enas om definitioner och beslutssituation innan avdelningarna jämför par."
   }
 }
