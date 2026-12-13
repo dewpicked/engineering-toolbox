@@ -27,11 +27,11 @@ main:focus { outline: none; }
 .main-nav a:hover, .main-nav .active { background: #e7eee2; color: var(--green); }
 main.shell { min-height: calc(100vh - 160px); padding-block: 35px 67px; }
 .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; border: 1px solid #d5dfd1; border-radius: 21px; background: #eaf0e5; }
-.hero-content { padding: clamp(29px, 5vw, 63px); position: relative; z-index: 1; }
+.hero-content { padding: clamp(25px, 4.5vw, 54px); position: relative; z-index: 1; }
 .eyebrow { color: var(--green); font-size: .73rem; font-weight: 750; letter-spacing: .095em; text-transform: uppercase; }
 .hero-label { display: inline-block; }
-h1 { font-size: clamp(2.5rem, 6vw, 4.65rem); line-height: .99; font-weight: 750; letter-spacing: -.075em; overflow-wrap: anywhere; }
-.hero h1 { margin-top: 21px; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.hero h1 { margin-top: 16px; font-size: clamp(2.35rem, 5vw, 3.85rem); }
 .period { color: #4b7656; }
 .hero p, .page-heading p { max-width: 56ch; color: var(--muted); line-height: 1.65; }
 .hero p { max-width: 40ch; margin-block: 21px 26px; }
@@ -41,7 +41,7 @@ h1 { font-size: clamp(2.5rem, 6vw, 4.65rem); line-height: .99; font-weight: 750;
 .button.secondary:hover { background: #e3ebe0; }
 .blueprint { width: 100%; height: 100%; display: grid; place-items: center; background-image: linear-gradient(#708f771a 1px, transparent 1px), linear-gradient(90deg, #708f771a 1px, transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, black 12%); }
 .blueprint canvas { width: 100%; max-height: 390px; object-fit: contain; }
-.section-title { margin-bottom: 17px; font-size: 1.55rem; font-weight: 750; letter-spacing: -.04em; }
+.section-title { margin-bottom: 17px; font-size: 1.35rem; font-weight: 700; letter-spacing: -.04em; }
 .entry-grid, .card-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .entry, .method-card { position: relative; display: block; border: 1px solid var(--line); border-radius: 15px; background: #fffefa; transition: background .15s, border-color .15s; }
 .entry:hover, .method-card:hover { border-color: #839c83; background: #f3f7ef; }
@@ -49,7 +49,7 @@ h1 { font-size: clamp(2.5rem, 6vw, 4.65rem); line-height: .99; font-weight: 750;
 .entry-icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 10px; font-size: 25px; color: var(--green); background: #e7efe4; }
 .objective-icon { background: #f2ecdc; color: #705322; }
 .entry-arrow { position: absolute; right: 24px; top: 21px; color: var(--green); font-size: 21px; }
-.entry h3, .method-card h2, .method-card h3 { margin-top: 13px; font-size: 1.25rem; font-weight: 740; letter-spacing: -.03em; }
+.entry h3, .method-card h2, .method-card h3 { margin-top: 13px; font-size: 1.125rem; font-weight: 700; letter-spacing: -.03em; }
 .entry p, .method-card p { margin-top: 5px; color: var(--muted); line-height: 1.55; }
 .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .method-card { padding: 20px; }
@@ -75,7 +75,7 @@ h1 { font-size: clamp(2.5rem, 6vw, 4.65rem); line-height: .99; font-weight: 750;
 .method-detail { max-width: 76ch; min-width: 0; background: #fffefa; border: 1px solid var(--line); border-radius: 15px; padding: clamp(18px, 4vw, 35px); }
 .method-detail section { scroll-margin-top: 16px; }
 .method-detail section + section { margin-top: 29px; }
-.method-detail h2 { margin-bottom: 7px; font-size: 1.35rem; font-weight: 750; letter-spacing: -.025em; }
+.method-detail h2 { margin-bottom: 7px; font-size: 1.2rem; font-weight: 700; letter-spacing: -.025em; }
 .method-detail p, .method-detail li { line-height: 1.68; color: var(--muted); }
 .method-detail ul { list-style: disc; padding-left: 1.3em; }
 .method-detail ol { list-style: decimal; padding-left: 1.3em; }
