@@ -1,3 +1,5 @@
+import { useLocale } from '../LocaleContext.js';
+
 // Each drawing uses the same drafting scale and the category ink of its host.
 const sketches = {
   'needs-analysis': 'M8 16h26v27H8z M13 22h15m-15 6h12m-12 6h8 M43 15a9 9 0 1 1 0 18a9 9 0 0 1 0-18m6 16 9 10',
@@ -41,6 +43,17 @@ const accents = {
 };
 
 export default function TechnicalSketch({ name }) {
+  const { diagrams } = useLocale();
+  if (name === 'omcf-classification') {
+    return <svg className="technical-sketch" viewBox="0 0 128 54" aria-hidden="true" focusable="false">
+      {diagrams[name].panels.map(({ code, label }, index) => <g key={code} transform={`translate(${index % 2 * 62 + 4} ${Math.floor(index / 2) * 23 + 5})`}>
+        <rect width="58" height="20" rx="2" fill="none" stroke="currentColor" />
+        <path d="M15 0v20" fill="none" stroke="currentColor" />
+        <text x="7.5" y="13" textAnchor="middle" fill="currentColor" fontSize="10" fontWeight="700">{code}</text>
+        <text x="18" y="13" fill="currentColor" fontSize="7.4">{label}</text>
+      </g>)}
+    </svg>;
+  }
   return <svg className="technical-sketch" viewBox="0 0 128 54" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <g transform="translate(11 0) scale(1.65 1)">
       <path d={sketches[name]} stroke="currentColor" />

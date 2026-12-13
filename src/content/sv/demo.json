@@ -94,7 +94,7 @@
       "action": "Följ förvaring → montering på bil → lastning → fastsättning → körning → bagageåtkomst vid parkering → avlastning → demontering och förvaring. Gå igenom förloppet på ojämnt underlag, i regn och i trånga utrymmen med personer med olika styrka och räckvidd.",
       "output": "Scenarier: ensam lastning på en kort plats, montering efter förvaring och bagageåtkomst när cyklarna sitter kvar.",
       "learning": "En lång ramp kan minska kraften men ändå vara oanvändbar på en kort parkeringsplats.",
-      "next": "Härled mätbara gränser, önskvärda resultat och verifieringsförhållanden ur scenarierna.",
+      "next": "Sortera utsagorna från scenarierna och det ursprungliga rampönskemålet innan du skriver krav.",
       "diagram": {
         "type": "flow",
         "title": "Resans förlopp",
@@ -116,8 +116,44 @@
       }
     },
     {
+      "method": "omcf-classification",
+      "situation": "Produktchefen skriver ”Cykelhållaren ska ha en integrerad lastramp.”",
+      "question": "Vilka delar ska styra konstruktionen, och vilka är lösningsförslag?",
+      "action": "Dela upp utsagan, följ avsikten bakom rampen och kontrollera bindande gränser mot fordonsdokumentationen. Scenariot med kort parkeringsplats motiverar ett utrymmesprov. Exakt utrymmesgräns återstår att bekräfta.",
+      "output": "Ett mål att prioritera, en känd fordonsgräns att verifiera mot, en funktion att analysera och en ramp att jämföra med andra lösningar.",
+      "learning": "Ordet ”ska” räcker inte för att göra rampen obligatorisk.",
+      "next": "Använd målet och fordonsgränsen i kravframtagningen, för höjfunktionen till funktionsanalysen och rampen till konceptgenereringen.",
+      "diagram": {
+        "type": "classification",
+        "title": "Rampönskemålet uppdelat",
+        "panels": [
+          {
+            "code": "O",
+            "label": "Mål",
+            "detail": "Minska den fysiska ansträngningen vid lastning."
+          },
+          {
+            "code": "M",
+            "label": "Medel",
+            "detail": "Integrerad lastramp, med lyftplattform och hävarm som alternativ."
+          },
+          {
+            "code": "C",
+            "label": "Begränsning",
+            "detail": "Använd fordonets dokumenterade gräns för tillåtet kultryck."
+          },
+          {
+            "code": "F",
+            "label": "Funktion",
+            "detail": "Höj cykeln från marknivå till transportläget."
+          }
+        ],
+        "caption": "Behåll rampen som kandidat och jämför den mot samma funktion och gränser som alternativen."
+      }
+    },
+    {
       "method": "requirements-development",
-      "situation": "Scenarierna visar att kraft, utrymme, passform, transport och förvaring är olika behov.",
+      "situation": "OMCF pekar ut låg lastansträngning som mål och den dokumenterade gränsen för kultryck som bindande. Scenarierna visar dessutom behov kring utrymme, passform, transport och förvaring.",
       "question": "Hur avgör vi om prestandan räcker?",
       "action": "Tabellen visar preliminära konstruktionsmål. M är föreslaget obligatoriskt krav och T är önskvärt mål. Alla siffror är illustrativa och behöver valideras. Tillämpliga regelkrav behöver identifieras.",
       "output": "Kravutkast med ID, motivering och verifieringsmetod. Lämna lasthjälpens arbetssätt öppet.",
@@ -135,7 +171,7 @@
           [
             "R1 · M",
             "Högst 30 kg per cykel; transportera två",
-            "Tunga elcyklar på gemensam resa · väg representativa cyklar och prova kapaciteten."
+            "Tunga elcyklar på gemensam resa · väg representativa cyklar och prova kapaciteten. Kontrollera även att cyklar och hållare tillsammans ryms inom det dokumenterade kultrycket för varje fordonskonfiguration."
           ],
           [
             "R2 · M",
@@ -188,7 +224,7 @@
     },
     {
       "method": "requirements-prioritisation",
-      "situation": "En hjälpmekanism kan förenkla lastning och samtidigt öka vikt, volym och kostnad.",
+      "situation": "Målet om låg lastansträngning från OMCF behöver vägas mot vikt, förvaringsvolym och kostnad.",
       "question": "Vilka avvägningar är acceptabla?",
       "action": "Behandla lastkapacitet, högsta lastkraft, arbetsutrymme, passform, fasthållning och hållbarhet som obligatoriska. Därutöver värderar montörer låg vikt, kompakt förvaring, bredare kompatibilitet och snabb montering. Ägare prioriterar hantering och arbetsutrymme. Produktion vill hålla nere kostnaden.",
       "output": "Grindkrav och jämförelsekriterier: kraft, hantering, vikt, förvaring, komplexitet, kostnad, kompatibilitet utöver minimikraven och servicebarhet.",
@@ -257,7 +293,7 @@
     },
     {
       "method": "functional-analysis",
-      "situation": "En ramp beskriver en lösningsprincip. Gruppen behöver en lösningsneutral systembild.",
+      "situation": "Utgå från OMCF-funktionen ”höj cykeln” och beskriv vad hållaren behöver göra i hela användningsförloppet.",
       "question": "Vad går in och ut ur systemet, och vilka funktioner behövs?",
       "action": "Svarta lådan tar emot en cykel, användarens kraft och ett fordonsgränssnitt. Resultatet är en positionerad och fasthållen cykel, överförda laster och möjlighet att lasta av. Dela upp i ta emot, höja, positionera, hålla fast, överföra laster, ansluta till fordon, frigöra och möjliggöra förvaring.",
       "output": "Funktionsstruktur med separata flöden för cykelhantering och lastöverföring till bilen.",
@@ -284,7 +320,7 @@
     },
     {
       "method": "morphological-matrix",
-      "situation": "Flera lösningsprinciper kan uppfylla varje funktion.",
+      "situation": "Rampen från OMCF är en av flera lösningsprinciper som kan höja cykeln.",
       "question": "Vilka kombinationer bildar fyra sammanhängande koncept?",
       "action": "Kombinera en princip per relevant funktion. Alla fyra behöver anslutning och lastväg till bilen. Kontrollera kollisioner, cykelgeometrier, stabilitet vid montering och hur cykeln frigörs innan en kombination bedöms genomförbar.",
       "output": "Fyra koncept med olika arbetssätt för lastning och tillräcklig detaljnivå för att hitta osäkerheter.",
@@ -447,7 +483,7 @@
       "method": "pugh-matrix",
       "situation": "Gruppen jämför mot en konventionell dragkrokshållare. Den simulerade sållningen tillför underlag som saknades i första jämförelsen.",
       "question": "Vilket koncept ska få nästa utvecklingsinsats, och när skulle beslutet ändras?",
-      "action": "Sållningen mot obligatoriska krav kommer först. Endast B klarar den demonstrerade lastsållningen. A, C och D visas för att belysa avvägningar, men går inte vidare enligt de simulerade resultaten för kort parkering. Fasthållning, passform och hållbarhet är öppna för alla.",
+      "action": "Använd målet om låg lastansträngning från OMCF som ett jämförelsekriterium. Sållningen mot obligatoriska krav kommer först. Endast B klarar den demonstrerade lastsållningen. A, C och D visas för att belysa avvägningar, men går inte vidare enligt de simulerade resultaten för kort parkering. Fasthållning, passform och hållbarhet är öppna för alla.",
       "output": "Ta preliminärt B vidare för att verifiera hantering, fasthållning, passform och hållbarhet. Behåll A som alternativ om kravet på kort parkeringsplats ändras.",
       "learning": "Känslighet: före parkeringsprovet får A och D +1 vardera på kända kriterier. Dubbel vikt på hantering ger A ledning med 2 mot 0. Dubbel vikt på förvaring ger D ledning med 2 mot 1. Redovisa osäkra kriterier separat. Om 1,50 m bakom bilen är acceptabelt behöver A jämföras igen med tanke på lägre komplexitet och kostnadsrisk.",
       "next": "Använd det preliminära valet av B för att undersöka kostnad och komplexitet med bevarade lastkrav.",

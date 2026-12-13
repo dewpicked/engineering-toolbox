@@ -207,5 +207,83 @@
       ]
     ],
     "caption": "A is shorter changeover, B is better seal access and C is lower energy use. The highlighted pair is where the two departments disagree. Discuss the evidence behind that pair before agreeing on a shared priority."
+  },
+  "omcf-classification": {
+    "type": "table",
+    "panels": [
+      {
+        "code": "O",
+        "label": "Objective",
+        "question": "What do we want to achieve?",
+        "detail": "A desired outcome or characteristic to achieve or optimise."
+      },
+      {
+        "code": "M",
+        "label": "Means",
+        "question": "How could we achieve it?",
+        "detail": "A proposed solution, implementation or working principle."
+      },
+      {
+        "code": "C",
+        "label": "Constraint",
+        "question": "What limits us?",
+        "detail": "A mandatory boundary that every acceptable solution must satisfy."
+      },
+      {
+        "code": "F",
+        "label": "Function",
+        "question": "What must the system do?",
+        "detail": "An action or capability the system must perform."
+      }
+    ],
+    "title": "Classifying the bicycle carrier statements",
+    "columns": [
+      "Statement",
+      "Classification",
+      "Reasoning"
+    ],
+    "rows": [
+      [
+        "Minimise physical effort during loading.",
+        "O · Objective",
+        "A desirable characteristic to optimise."
+      ],
+      [
+        "Use an integrated loading ramp.",
+        "M · Means",
+        "A proposed technical solution."
+      ],
+      [
+        "Do not exceed the vehicle’s permitted towbar load.",
+        "C · Constraint",
+        "A binding boundary set by vehicle documentation."
+      ],
+      [
+        "Elevate the bicycle.",
+        "F · Function",
+        "An action the system has to perform."
+      ],
+      [
+        "Minimise carrier weight.",
+        "O · Objective",
+        "A characteristic to optimise."
+      ],
+      [
+        "Use an aluminium frame.",
+        "M · Means",
+        "A material proposal unless a binding restriction requires aluminium."
+      ],
+      [
+        "Fit within a specified storage envelope.",
+        "C · Constraint",
+        "A mandatory dimensional boundary if confirmed."
+      ],
+      [
+        "Retain the bicycle during transport.",
+        "F · Function",
+        "A required system capability."
+      ]
+    ],
+    "caption": "Confirm who sets the storage dimensions before treating them as a binding limit."
   }
 }

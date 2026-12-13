@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { methodContext, methodUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
 import TechnicalSketch from './TechnicalSketch.jsx';
-import MethodDiagram from './MethodDiagram.jsx';
+import MethodDiagram, { ClassificationPanels } from './MethodDiagram.jsx';
 
 function MethodValue({ name, value }) {
   if (!Array.isArray(value)) return <p>{value}</p>;
@@ -41,7 +41,8 @@ function CopyPrompt({ prompt }) {
 export default function MethodDetail({ method }) {
   const { text, diagrams, methods } = useLocale();
   const from = methodContext(location.search);
-  const related = methods.find(entry => entry.id === method.relatedMethod);
+  const related = (method.relatedMethods ?? [method.relatedMethod])
+    .map(id => methods.find(entry => entry.id === id)).filter(Boolean);
   const diagram = diagrams[method.id];
   const article = useRef(null);
   const essentials = ['purpose', 'when', 'whenNot', 'output', 'inputs', 'steps'];
@@ -75,10 +76,14 @@ export default function MethodDetail({ method }) {
         {essentials.filter(key => method[key]).map(key => <section id={key} key={key}>
           <h2>{text.sections[key]}</h2>
           <MethodValue name={key} value={method[key]} />
+          {key === 'purpose' && diagram?.panels && <ClassificationPanels panels={diagram.panels} />}
         </section>)}
       </div>
-      {related && <p className="related-method">
-        {text.relatedMethod} <a href={methodUrl(related.id, from.label === 'library' ? undefined : from.href)}>{related.title} <span aria-hidden="true">→</span></a>
+      {related.length > 0 && <p className="related-method">
+        {text.relatedMethod}{' '}
+        {related.map((entry, index) => <span key={entry.id}>
+          {index > 0 && ' · '}<a href={methodUrl(entry.id, from.label === 'library' ? undefined : from.href)}>{entry.title} <span aria-hidden="true">→</span></a>
+        </span>)}
       </p>}
       <div className="method-extras">
         {more.filter(key => method[key]).map(key => key === 'prompt'

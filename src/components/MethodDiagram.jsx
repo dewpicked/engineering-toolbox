@@ -61,11 +61,21 @@ function ClampLayouts({ layouts }) {
   </div>;
 }
 
+export function ClassificationPanels({ panels }) {
+  return <dl className="classification-panels">
+    {panels.map(({ code, label, question, detail }) => <div key={code}>
+      <dt><span>{code}</span> {label}</dt>
+      <dd>{question && <strong>{question}</strong>}{detail}</dd>
+    </div>)}
+  </dl>;
+}
+
 export default function MethodDiagram({ diagram, methodId, headingLevel: Heading = 'h3' }) {
   const titleId = methodId + '-diagram';
   return <figure className="method-diagram" aria-labelledby={titleId}>
     <Heading id={titleId}>{diagram.title}</Heading>
     {diagram.type === 'table' ? <DiagramTable {...diagram} /> :
+      diagram.type === 'classification' ? <ClassificationPanels panels={diagram.panels} /> :
       diagram.type === 'layouts' ? <ClampLayouts layouts={diagram.layouts} /> :
         <Flow tracks={diagram.tracks} direction={diagram.direction} boundary={diagram.type === 'box'} />}
     <figcaption>{diagram.caption}</figcaption>

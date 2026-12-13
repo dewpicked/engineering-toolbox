@@ -480,5 +480,41 @@
     ],
     "prompt": "Skapa en parvis jämförelsematris för [prioriteringsbara krav, förbättringsintervall, beslutsmål och driftscenario]. Lista varje unikt par en gång och ge varje avdelning plats för val och motivering. Lämna okända bedömningar öppna. Summera vinster och lika bedömningar från [dokumenterade svar], markera öppna par och cirklar och lyft skillnader inför den gemensamma genomgången. Använd enbart de bedömningar som finns i underlaget.",
     "whenNot": "Hoppa över en fullständig matris för en lång lista med överlappande kriterier. Slå ihop dubbletter och gör ett urval först. Enas om definitioner och beslutssituation innan avdelningarna jämför par."
+  },
+  "omcf-classification": {
+    "title": "OMCF-klassificering",
+    "purpose": "Sortera intressentutsagor, föreslagna krav och konstruktionsavsikter i mål, medel, begränsningar och funktioner (Objectives, Means, Constraints and Functions). Det synliggör tidiga lösningsval och håller lösningsrymden öppen.",
+    "when": "I början av konceptutvecklingen, vid granskning av kund- eller intressentkrav och före kravframtagning eller funktionsanalys. Använd metoden när uppdragsbeskrivningen föreskriver en teknisk lösning eller gruppen verkar ha låst sig vid ett koncept för tidigt.",
+    "inputs": [
+      "Intressentutsagor, föreslagna krav och konstruktionsförslag.",
+      "Användarscenarier och information om vem som framförde utsagan och varför.",
+      "Tillgängliga belägg för begränsningar, exempelvis fordonsdokumentation, avtalskrav eller fastställda gränssnitt."
+    ],
+    "steps": [
+      "Samla in intressentutsagor, föreslagna krav och konstruktionsförslag.",
+      "Dela upp utsagor som innehåller flera avsikter och behåll kopplingen till originalet.",
+      "Klassificera varje del som mål (O), medel (M), begränsning (C) eller funktion (F). Låt oklara fall vara öppna tills sammanhanget är känt.",
+      "Motivera varje klassificering utifrån sammanhang och avsikt. Ord som ”ska” och ”måste” avgör inte kategorin.",
+      "Fråga vilket mål eller vilken funktion varje föreslaget medel är tänkt att uppfylla.",
+      "Kontrollera att varje hävdad begränsning är bindande och har belägg. Ett föreslaget medel kan vara en legitim begränsning om ett dokumenterat, bindande villkor föreskriver det.",
+      "Formulera om onödigt lösningsbundna utsagor och behåll ursprunglig avsikt och bindande begränsningar.",
+      "För vidare underlaget till kravframtagning, funktionsanalys och konceptgenerering."
+    ],
+    "example": "Produktchefens ursprungliga formulering är ”Cykelhållaren ska ha en integrerad lastramp.” Målet är att minimera den fysiska ansträngningen vid lastning. Funktionen är att höja cykeln från marknivå till transportläget. En ramp, lyftplattform, hävarm eller assisterad lyftmekanism kan utföra funktionen. Kontrollera tillgängligt utrymme, tillåtna fordonslaster, säkerhetskrav och kompatibilitet. Rampen finns kvar som ett möjligt koncept. Gör den till ett bindande krav först när det finns grund för det.",
+    "output": "En tabell med originalutsaga, OMCF-kategori, motivering, bakomliggande mål eller funktion där det är relevant, belägg för begränsningar, föreslagen omformulering och öppna frågor.",
+    "pitfalls": [
+      "Behandla varje intressentönskemål som ett bindande krav.",
+      "Blanda ihop mål med funktioner.",
+      "Behandla föredragna lösningar som begränsningar.",
+      "Utgå från att ordet ”ska” gör ett villkor bindande.",
+      "Ta bort bindande begränsningar för att göra formuleringen lösningsneutral.",
+      "Tvinga in oklara utsagor i en kategori.",
+      "Använda klassificeringen som ersättning för kravvalidering."
+    ],
+    "prompt": "Granska [intressentutsagor och föreslagna krav] med hjälp av [sammanhang och tillgängliga belägg för begränsningar]. Dela upp utsagor som rymmer flera avsikter och behåll originalet. Klassificera utifrån sammanhang och avsikt som mål (O), medel (M), begränsning (C) eller funktion (F). Motivera varje klassificering. Peka ut tidiga lösningsval och begränsningar som saknar belägg. Identifiera bakomliggande mål och funktion för föreslagna medel där underlaget räcker. Föreslå lösningsneutrala formuleringar och bevara bindande begränsningar. Lämna oklara fall öppna och ange vilken information som saknas. Svara i en tabell med originalutsaga, delutsaga, klassificering, motivering, bakomliggande mål eller funktion, belägg för begränsning, föreslagen omformulering och öppna frågor. Hitta inte på krav, intressentbehov, gränsvärden eller belägg. Ta inte bort eller ändra den ursprungliga konstruktionsavsikten utan att tydligt ange det.",
+    "references": [
+      "Ingen originalriktlinje för OMCF finns bland projektets källor."
+    ],
+    "whenNot": "När uppgiften är att validera krav eller visa att en konstruktion klarar dem. Använd kravvalidering och relevanta verifieringsmetoder för det."
   }
 }

@@ -156,6 +156,34 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .diagram-table thead, .diagram-table th[scope="row"] { background: var(--sketch-paper); }
 .diagram-table tbody tr:last-child > * { border-bottom: 0; }
 .diagram-table td.diagram-selected { background: var(--sketch-paper); font-weight: 700; }
+.classification-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-block: .65rem;
+}
+.classification-panels > div {
+  padding: .6rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--sketch-paper);
+  font-size: .85rem;
+}
+.classification-panels dt { margin-bottom: .3rem; font-weight: 700; }
+.classification-panels dt span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1px solid var(--sketch-ink);
+  border-radius: 4px;
+  color: var(--sketch-accent);
+}
+.classification-panels dd { line-height: 1.45; }
+.classification-panels dd strong { display: block; }
+@media (max-width: 430px) {
+  .classification-panels { grid-template-columns: minmax(0, 1fr); }
+}
 .diagram-selected span { color: var(--blue); }
 .diagram-layouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .diagram-layout { padding: 8px 4px; background: var(--sketch-paper); border: 1px solid var(--line); border-radius: 6px; text-align: center; font-size: .79rem; }

@@ -51,9 +51,9 @@ test('both demo paths connect to methods with localised guidance on when to skip
   }
 });
 
-test('the bicycle carrier case follows the same twelve methods, concepts and scoring in both languages', () => {
+test('the bicycle carrier case follows the same thirteen methods, concepts and scoring in both languages', () => {
   const expected = [
-    'needs-analysis', 'stakeholder-analysis', 'user-scenarios', 'requirements-development',
+    'needs-analysis', 'stakeholder-analysis', 'user-scenarios', 'omcf-classification', 'requirements-development',
     'requirements-prioritisation', 'pairwise-comparison-chart', 'functional-analysis',
     'morphological-matrix', 'assumption-mapping', 'killer-experiments', 'pugh-matrix', 'value-engineering',
   ];
@@ -63,9 +63,26 @@ test('the bicycle carrier case follows the same twelve methods, concepts and sco
     for (const step of steps) {
       for (const field of ['situation', 'question', 'action', 'output', 'learning', 'next']) assert.ok(step[field]?.trim(), step.method + '.' + field);
     }
-    assert.deepEqual(steps[7].concepts.map(concept => concept.variant), ['ramp', 'platform', 'tilt', 'modular']);
-    const rows = steps[10].diagram.rows;
+    assert.deepEqual(steps.find(step => step.method === 'morphological-matrix').concepts.map(concept => concept.variant), ['ramp', 'platform', 'tilt', 'modular']);
+    const rows = steps.find(step => step.method === 'pugh-matrix').diagram.rows;
     const value = { '+': 1, '−': -1, '0': 0, '?': 0 };
     assert.deepEqual(rows.slice(0, -1).reduce((totals, [, ...ratings]) => totals.map((total, i) => total + value[ratings[i]]), [0, 0, 0, 0]), rows.at(-1).slice(1).map(text => Number(text.replace('−', '-'))));
+  }
+});
+
+test('OMCF links the method library, objectives and demonstration in both languages', () => {
+  const id = 'omcf-classification';
+  for (const language of ['en', 'sv']) {
+    const { methods, objectives, diagrams, demo } = getLocale(language);
+    const [method] = searchMethods('OMCF', 'Understand needs', methods);
+    assert.equal(method.id, id);
+    assert.deepEqual(method.relatedMethods, ['needs-analysis', 'stakeholder-analysis', 'requirements-development', 'functional-analysis', 'morphological-matrix']);
+    assert.ok(method.relatedMethods.every(related => methods.some(entry => entry.id === related)));
+    const panels = diagrams[id].panels;
+    assert.equal(panels.map(panel => panel.code).join(''), 'OMCF');
+    assert.deepEqual(demo.steps[3].diagram.panels.map(panel => panel.label), panels.map(panel => panel.label));
+    assert.equal(diagrams[id].rows.length, 8);
+    assert.equal(objectives.find(objective => objective.id === 'specify').start, id);
+    assert.ok(objectives.find(objective => objective.id === 'understand').recommendations.some(entry => entry.method === id));
   }
 });

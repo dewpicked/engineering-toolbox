@@ -365,5 +365,83 @@
       ]
     ],
     "caption": "A är kortare omställning, B är bättre åtkomst vid tätningsbyte och C är lägre energianvändning. Det markerade paret visar var avdelningarna skiljer sig åt. Gå igenom underlaget för det paret innan ni enas om en gemensam prioritering."
+  },
+  "omcf-classification": {
+    "type": "table",
+    "panels": [
+      {
+        "code": "O",
+        "label": "Mål",
+        "question": "Vad vill vi uppnå?",
+        "detail": "Ett önskat resultat eller en egenskap att uppnå eller optimera."
+      },
+      {
+        "code": "M",
+        "label": "Medel",
+        "question": "Hur skulle vi kunna uppnå det?",
+        "detail": "En föreslagen lösning, utformning eller arbetsprincip."
+      },
+      {
+        "code": "C",
+        "label": "Begränsning",
+        "question": "Vad begränsar oss?",
+        "detail": "Ett bindande villkor som varje godtagbar lösning måste uppfylla."
+      },
+      {
+        "code": "F",
+        "label": "Funktion",
+        "question": "Vad måste systemet göra?",
+        "detail": "En uppgift som systemet måste kunna utföra."
+      }
+    ],
+    "title": "Klassificering av cykelhållarens utsagor",
+    "columns": [
+      "Utsaga",
+      "Klassificering",
+      "Motivering"
+    ],
+    "rows": [
+      [
+        "Minimera den fysiska ansträngningen vid lastning.",
+        "O · Mål",
+        "Önskvärd egenskap att optimera."
+      ],
+      [
+        "Använd en integrerad lastramp.",
+        "M · Medel",
+        "Förslag på teknisk lösning."
+      ],
+      [
+        "Överskrid inte fordonets tillåtna kultryck.",
+        "C · Begränsning",
+        "Bindande gräns enligt fordonsdokumentationen."
+      ],
+      [
+        "Höj cykeln.",
+        "F · Funktion",
+        "Uppgift som systemet ska utföra."
+      ],
+      [
+        "Minimera hållarens vikt.",
+        "O · Mål",
+        "Egenskap att optimera."
+      ],
+      [
+        "Använd en aluminiumram.",
+        "M · Medel",
+        "Materialförslag om inget bindande villkor föreskriver aluminium."
+      ],
+      [
+        "Rym hållaren inom angivna förvaringsmått.",
+        "C · Begränsning",
+        "Bindande måttgräns om den är bekräftad."
+      ],
+      [
+        "Håll fast cykeln under transport.",
+        "F · Funktion",
+        "Förmåga systemet måste ha."
+      ]
+    ],
+    "caption": "Bekräfta vem som fastställer förvaringsmåtten innan de används som bindande gräns."
   }
 }

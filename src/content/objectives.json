@@ -11,6 +11,10 @@
       {
         "method": "needs-analysis",
         "reason": "Use the evidence you have to draft a focused need statement and identify what still needs checking."
+      },
+      {
+        "method": "omcf-classification",
+        "reason": "Separate early feature requests from needs that require more evidence."
       }
     ],
     "start": "stakeholder-analysis"
@@ -31,6 +35,10 @@
       {
         "method": "user-scenarios",
         "reason": "Reveal demands through realistic use situations."
+      },
+      {
+        "method": "omcf-classification",
+        "reason": "Distinguish stakeholder goals and proposed solutions from binding restrictions."
       }
     ],
     "start": "stakeholder-analysis"
@@ -40,6 +48,10 @@
     "title": "Define requirements and functions",
     "description": "Translate needs into functions and verifiable requirements.",
     "recommendations": [
+      {
+        "method": "omcf-classification",
+        "reason": "Separate desired outcomes, proposed solutions, binding limits and system functions before writing requirements."
+      },
       {
         "method": "requirements-development",
         "reason": "Translate needs into measurable acceptance criteria."
@@ -69,7 +81,7 @@
         "reason": "Check the logic linking basic and supporting functions."
       }
     ],
-    "start": "requirements-development"
+    "start": "omcf-classification"
   },
   {
     "id": "generate",
