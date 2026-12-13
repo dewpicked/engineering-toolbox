@@ -208,14 +208,20 @@
     ],
     "caption": "A is shorter changeover, B is better seal access and C is lower energy use. The highlighted pair is where the two departments disagree. Discuss the evidence behind that pair before agreeing on a shared priority."
   },
-  "omcf-classification": {
+  "ocmf-classification": {
     "type": "table",
     "panels": [
       {
         "code": "O",
-        "label": "Objective",
+        "label": "Objectives",
         "question": "What do we want to achieve?",
         "detail": "A desired outcome or characteristic to achieve or optimise."
+      },
+      {
+        "code": "C",
+        "label": "Constraints",
+        "question": "What limits us?",
+        "detail": "A mandatory boundary that every acceptable solution must satisfy."
       },
       {
         "code": "M",
@@ -224,14 +230,8 @@
         "detail": "A proposed solution, implementation or working principle."
       },
       {
-        "code": "C",
-        "label": "Constraint",
-        "question": "What limits us?",
-        "detail": "A mandatory boundary that every acceptable solution must satisfy."
-      },
-      {
         "code": "F",
-        "label": "Function",
+        "label": "Functions",
         "question": "What must the system do?",
         "detail": "An action or capability the system must perform."
       }

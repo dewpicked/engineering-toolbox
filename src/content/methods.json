@@ -97,10 +97,10 @@
     "core": false
   },
   {
-    "id": "omcf-classification",
-    "title": "OMCF Classification",
+    "id": "ocmf-classification",
+    "title": "OCMF Classification",
     "category": "Understand needs",
-    "purpose": "Classify stakeholder statements, proposed requirements and design intentions as Objectives, Means, Constraints and Functions. This exposes premature design decisions and keeps the solution space open.",
+    "purpose": "Classify stakeholder statements, proposed requirements and design intentions as Objectives, Constraints, Means and Functions. This exposes premature design decisions and keeps the solution space open.",
     "when": "Early in concept development, when reviewing customer or stakeholder requirements, and before requirements development or functional analysis. Use it to challenge a brief with prescribed solutions or when the team appears to have committed to a concept too early.",
     "inputs": [
       "Stakeholder statements, proposed requirements and design proposals.",
@@ -110,7 +110,7 @@
     "steps": [
       "Collect stakeholder statements, proposed requirements and design proposals.",
       "Split compound statements into individual intentions while keeping a link to the original.",
-      "Classify each item as Objective (O), Means (M), Constraint (C) or Function (F). Leave ambiguous items unresolved until there is enough context.",
+      "Classify each item as Objective (O), Constraint (C), Means (M) or Function (F). Leave ambiguous items unresolved until there is enough context.",
       "Document the reasoning for each classification using context and intent. Words such as “shall” or “must” do not determine the category.",
       "Ask what objective or function each proposed means is meant to address.",
       "Verify that each claimed constraint is binding and supported by evidence. A proposed means can be a legitimate constraint when a documented, binding restriction requires it.",
@@ -118,7 +118,7 @@
       "Feed the results into requirements development, functional analysis and concept generation."
     ],
     "example": "The product manager’s original statement is “The bicycle carrier shall have an integrated loading ramp.” The objective is to minimise physical effort during loading. The function is to elevate the bicycle from ground level to its transport position. A ramp, lifting platform, lever mechanism or assisted lifting system could deliver that function. Check available space, permitted vehicle loads, safety and compatibility. Keep the ramp as a candidate and make it mandatory only if there is evidence of a binding restriction.",
-    "output": "A classification table with each original statement, OMCF category, rationale, underlying objective or function where relevant, evidence for constraints, suggested reformulation and open questions.",
+    "output": "A classification table with each original statement, OCMF category, rationale, underlying objective or function where relevant, evidence for constraints, suggested reformulation and open questions.",
     "pitfalls": [
       "Treating every stakeholder request as mandatory.",
       "Confusing objectives with functions.",
@@ -128,9 +128,10 @@
       "Forcing ambiguous statements into a single category.",
       "Using classification as a substitute for requirements validation."
     ],
-    "prompt": "Review [stakeholder statements and proposed requirements] using [context and available evidence for constraints]. Split compound statements and retain the original wording. Classify each item by context and intent as Objective (O), Means (M), Constraint (C) or Function (F), and explain why. Identify premature design commitments, challenge unsupported constraints and identify the objectives and functions behind proposed means where the evidence allows. Suggest solution-independent reformulations and preserve binding constraints. Leave ambiguous items unresolved and flag missing evidence. Return a table with the original statement, split statement, classification, rationale, underlying objective or function, evidence for constraints, suggested reformulation and open questions. Do not invent requirements, stakeholder needs, numerical limits or evidence. Do not silently remove or change the original design intent.",
+    "prompt": "Review [stakeholder statements and proposed requirements] using [context and available evidence for constraints]. Split compound statements and retain the original wording. Classify each item by context and intent as Objective (O), Constraint (C), Means (M) or Function (F), and explain why. Identify premature design commitments, challenge unsupported constraints and identify the objectives and functions behind proposed means where the evidence allows. Suggest solution-independent reformulations and preserve binding constraints. Leave ambiguous items unresolved and flag missing evidence. Return a table with the original statement, split statement, classification, rationale, underlying objective or function, evidence for constraints, suggested reformulation and open questions. Do not invent requirements, stakeholder needs, numerical limits or evidence. Do not silently remove or change the original design intent.",
     "references": [
-      "The project reference material contains no original OMCF guideline."
+      "The four categories are grounded in established engineering design literature. Dym, Little and Orwin show how design statements can be classified using these categories. Engineering Toolbox uses the name OCMF Classification for its practical application of the categories using the steps above.",
+      "Dym, C. L., Little, P., & Orwin, E. J. (2013). Engineering Design: A Project-Based Introduction. 4th ed. John Wiley & Sons. ISBN 978-1-118-32458-5. Chapter 3, section 3.2.1, pp. 42–43 (Table 3.1 on p. 42)."
     ],
     "whenNot": "When the task is to validate requirements or show that a design meets them. Use requirements validation and the relevant verification methods.",
     "relatedMethods": [

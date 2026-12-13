@@ -5,7 +5,7 @@
     "reasons": {
       "stakeholder-analysis": "Identifiera vilka perspektiv som saknas och vem som kan bidra med belägg.",
       "needs-analysis": "Formulera behovet från underlaget och identifiera vad som återstår att kontrollera.",
-      "omcf-classification": "Skilj tidiga lösningsförslag från behov som kräver mer underlag."
+      "ocmf-classification": "Skilj tidiga lösningsförslag från behov som kräver mer underlag."
     }
   },
   "understand": {
@@ -15,7 +15,7 @@
       "needs-analysis": "Formulera ett lösningsneutralt behov utifrån problem, målgrupp och utfall.",
       "stakeholder-analysis": "Hitta dem som upplever, kan validera eller påverkar behovet.",
       "user-scenarios": "Hitta behov genom realistiska användningssituationer.",
-      "omcf-classification": "Skilj intressenternas mål och föreslagna lösningar från bindande villkor."
+      "ocmf-classification": "Skilj intressenternas mål och föreslagna lösningar från bindande villkor."
     }
   },
   "specify": {
@@ -29,7 +29,7 @@
       "transparent-box": "Följ externa flöden genom interna funktioner.",
       "fast-diagram": "Pröva logiken mellan grundfunktion och stödfunktioner.",
       "pairwise-comparison-chart": "Jämför krav två i taget och samordna avdelningarnas prioriteringar.",
-      "omcf-classification": "Sortera mål, lösningsförslag, bindande gränser och funktioner innan du skriver krav."
+      "ocmf-classification": "Sortera mål, bindande gränser, lösningsförslag och funktioner innan du skriver krav."
     }
   },
   "generate": {

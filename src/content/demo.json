@@ -116,7 +116,7 @@
       }
     },
     {
-      "method": "omcf-classification",
+      "method": "ocmf-classification",
       "situation": "The product manager writes “The bicycle carrier shall have an integrated loading ramp.”",
       "question": "Which parts should guide the design, and which are proposed solutions?",
       "action": "Separate the intent behind the ramp from the proposed mechanism. Check binding limits against the vehicle documentation. The short parking bay calls for a clearance trial. The exact space limit still needs confirmation.",
@@ -129,8 +129,13 @@
         "panels": [
           {
             "code": "O",
-            "label": "Objective",
+            "label": "Objectives",
             "detail": "Reduce physical effort during loading."
+          },
+          {
+            "code": "C",
+            "label": "Constraints",
+            "detail": "Use the vehicle’s documented limit for permitted towbar load."
           },
           {
             "code": "M",
@@ -138,22 +143,17 @@
             "detail": "Integrated ramp, with a lifting platform and lever as alternatives."
           },
           {
-            "code": "C",
-            "label": "Constraint",
-            "detail": "Use the vehicle’s documented limit for permitted towbar load."
-          },
-          {
             "code": "F",
-            "label": "Function",
+            "label": "Functions",
             "detail": "Elevate the bicycle from ground level to its transport position."
           }
         ],
-        "caption": "Keep the ramp as a candidate and compare it with alternatives against the same function and limits."
+        "caption": "Keep the ramp as a candidate and compare it with alternatives against the same function and limits. For the four categories, see Dym, Little and Orwin (2013), Table 3.1, p. 42."
       }
     },
     {
       "method": "requirements-development",
-      "situation": "OMCF identifies low loading effort as an objective and the documented towbar load limit as binding. The scenarios add demands for clearance, fit, transport and storage.",
+      "situation": "OCMF identifies low loading effort as an objective and the documented towbar load limit as binding. The scenarios add demands for clearance, fit, transport and storage.",
       "question": "What would count as successful performance?",
       "action": "The table gives provisional engineering targets. M is a proposed mandatory gate and T is a desirable target. All numbers are illustrative and require validation. Applicable obligations still need to be identified.",
       "output": "Draft requirements with IDs, rationale and verification methods. Keep the loading-assistance mechanism open.",
@@ -224,7 +224,7 @@
     },
     {
       "method": "requirements-prioritisation",
-      "situation": "The OMCF objective of low loading effort may trade off against mass, storage volume and cost.",
+      "situation": "The OCMF objective of low loading effort may trade off against mass, storage volume and cost.",
       "question": "Which trade-offs are acceptable?",
       "action": "Keep payload, loading-force ceiling, bay clearance, approved fit, retention and durability as gates. Beyond them, installers value lower carrier mass, compact storage, wider compatibility and quicker installation. Owners give more weight to handling effort and usable space. Manufacturing wants to keep cost down.",
       "output": "Gate list plus trade-off criteria: effort, usability, carrier mass, storage, manufacturing complexity, cost, compatibility beyond minimum fit and serviceability.",
@@ -293,7 +293,7 @@
     },
     {
       "method": "functional-analysis",
-      "situation": "Start with the OMCF function “elevate the bicycle” and describe what the carrier has to do across the full trip.",
+      "situation": "Start with the OCMF function “elevate the bicycle” and describe what the carrier has to do across the full trip.",
       "question": "What flows enter and leave the carrier system, and what functions transform them?",
       "action": "In the black box, a bicycle, user effort and vehicle interface enter the system. The outcomes are a positioned and retained bicycle, transmitted loads and a reversible loading process. Decompose that into receive, elevate, position, retain, transfer loads, connect to vehicle, release and enable storage.",
       "output": "Function structure with separate bicycle-handling and vehicle load paths.",
@@ -320,7 +320,7 @@
     },
     {
       "method": "morphological-matrix",
-      "situation": "The ramp identified as a means in OMCF is one of several ways to elevate the bicycle.",
+      "situation": "The ramp identified as a means in OCMF is one of several ways to elevate the bicycle.",
       "question": "Which combinations make four coherent carrier concepts?",
       "action": "Combine one principle per relevant function. All four options still need a vehicle connection and load path. Check interference, bike geometry, mounting stability and how you would release the bicycle before treating a combination as feasible.",
       "output": "Four concepts with different loading principles and enough detail to identify their uncertainties.",
@@ -483,7 +483,7 @@
       "method": "pugh-matrix",
       "situation": "The team compares concepts with a conventional towbar carrier. The simulated screen now supplies information missing from the first review.",
       "question": "Which concept deserves the next development investment, and when would that choice change?",
-      "action": "Use the OMCF objective of low loading effort as one comparison criterion. Screen mandatory constraints first. B is the only concept to clear the demonstrated loading screen. A, C and D remain in the comparison to show their trade-offs, but are ineligible under the simulated short-bay results. Transport retention, compatibility and durability are open for every concept.",
+      "action": "Use the OCMF objective of low loading effort as one comparison criterion. Screen mandatory constraints first. B is the only concept to clear the demonstrated loading screen. A, C and D remain in the comparison to show their trade-offs, but are ineligible under the simulated short-bay results. Transport retention, compatibility and durability are open for every concept.",
       "output": "Provisionally advance B to validate handling, retention, fit and durability. Keep A as an alternative if the short-bay need is revised.",
       "learning": "Sensitivity: before the short-bay trial, A and D each score +1 on known preferences. Double ease of use and A leads 2 to 0; double storage instead and D leads 2 to 1. Treat unknowns separately. If 1.50 m clearance is acceptable, A re-enters and its simpler mechanism and lower cost risk warrant another comparison.",
       "next": "Use the provisional B choice to investigate cost and complexity while keeping loading performance as a gate.",

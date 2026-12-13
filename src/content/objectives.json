@@ -13,7 +13,7 @@
         "reason": "Use the evidence you have to draft a focused need statement and identify what still needs checking."
       },
       {
-        "method": "omcf-classification",
+        "method": "ocmf-classification",
         "reason": "Separate early feature requests from needs that require more evidence."
       }
     ],
@@ -37,7 +37,7 @@
         "reason": "Reveal demands through realistic use situations."
       },
       {
-        "method": "omcf-classification",
+        "method": "ocmf-classification",
         "reason": "Distinguish stakeholder goals and proposed solutions from binding restrictions."
       }
     ],
@@ -49,8 +49,8 @@
     "description": "Translate needs into functions and verifiable requirements.",
     "recommendations": [
       {
-        "method": "omcf-classification",
-        "reason": "Separate desired outcomes, proposed solutions, binding limits and system functions before writing requirements."
+        "method": "ocmf-classification",
+        "reason": "Separate desired outcomes, binding limits, proposed solutions and system functions before writing requirements."
       },
       {
         "method": "requirements-development",
@@ -81,7 +81,7 @@
         "reason": "Check the logic linking basic and supporting functions."
       }
     ],
-    "start": "omcf-classification"
+    "start": "ocmf-classification"
   },
   {
     "id": "generate",

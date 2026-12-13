@@ -366,7 +366,7 @@
     ],
     "caption": "A är kortare omställning, B är bättre åtkomst vid tätningsbyte och C är lägre energianvändning. Det markerade paret visar var avdelningarna skiljer sig åt. Gå igenom underlaget för det paret innan ni enas om en gemensam prioritering."
   },
-  "omcf-classification": {
+  "ocmf-classification": {
     "type": "table",
     "panels": [
       {
@@ -376,20 +376,20 @@
         "detail": "Ett önskat resultat eller en egenskap att uppnå eller optimera."
       },
       {
+        "code": "C",
+        "label": "Begränsningar",
+        "question": "Vad begränsar oss?",
+        "detail": "Ett bindande villkor som varje godtagbar lösning måste uppfylla."
+      },
+      {
         "code": "M",
         "label": "Medel",
         "question": "Hur skulle vi kunna uppnå det?",
         "detail": "En föreslagen lösning, utformning eller arbetsprincip."
       },
       {
-        "code": "C",
-        "label": "Begränsning",
-        "question": "Vad begränsar oss?",
-        "detail": "Ett bindande villkor som varje godtagbar lösning måste uppfylla."
-      },
-      {
         "code": "F",
-        "label": "Funktion",
+        "label": "Funktioner",
         "question": "Vad måste systemet göra?",
         "detail": "En uppgift som systemet måste kunna utföra."
       }

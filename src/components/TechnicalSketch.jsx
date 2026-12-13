@@ -44,13 +44,13 @@ const accents = {
 
 export default function TechnicalSketch({ name }) {
   const { diagrams } = useLocale();
-  if (name === 'omcf-classification') {
+  if (name === 'ocmf-classification') {
     return <svg className="technical-sketch" viewBox="0 0 128 54" aria-hidden="true" focusable="false">
       {diagrams[name].panels.map(({ code, label }, index) => <g key={code} transform={`translate(${index % 2 * 62 + 4} ${Math.floor(index / 2) * 23 + 5})`}>
         <rect width="58" height="20" rx="2" fill="none" stroke="currentColor" />
         <path d="M15 0v20" fill="none" stroke="currentColor" />
         <text x="7.5" y="13" textAnchor="middle" fill="currentColor" fontSize="10" fontWeight="700">{code}</text>
-        <text x="18" y="13" fill="currentColor" fontSize="7.4">{label}</text>
+        <text x="18" y="13" fill="currentColor" fontSize={label.length > 10 ? '6.3' : '7.4'}>{label}</text>
       </g>)}
     </svg>;
   }

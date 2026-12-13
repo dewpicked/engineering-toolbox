@@ -53,7 +53,7 @@ test('both demo paths connect to methods with localised guidance on when to skip
 
 test('the bicycle carrier case follows the same thirteen methods, concepts and scoring in both languages', () => {
   const expected = [
-    'needs-analysis', 'stakeholder-analysis', 'user-scenarios', 'omcf-classification', 'requirements-development',
+    'needs-analysis', 'stakeholder-analysis', 'user-scenarios', 'ocmf-classification', 'requirements-development',
     'requirements-prioritisation', 'pairwise-comparison-chart', 'functional-analysis',
     'morphological-matrix', 'assumption-mapping', 'killer-experiments', 'pugh-matrix', 'value-engineering',
   ];
@@ -70,17 +70,21 @@ test('the bicycle carrier case follows the same thirteen methods, concepts and s
   }
 });
 
-test('OMCF links the method library, objectives and demonstration in both languages', () => {
-  const id = 'omcf-classification';
+test('OCMF links the method library, objectives and demonstration in both languages', () => {
+  const id = 'ocmf-classification';
+  assert.equal(resolveRoute('/methods/omcf-classification').data.id, id);
   for (const language of ['en', 'sv']) {
     const { methods, objectives, diagrams, demo } = getLocale(language);
-    const [method] = searchMethods('OMCF', 'Understand needs', methods);
+    const [method] = searchMethods('OCMF', 'Understand needs', methods);
     assert.equal(method.id, id);
     assert.deepEqual(method.relatedMethods, ['needs-analysis', 'stakeholder-analysis', 'requirements-development', 'functional-analysis', 'morphological-matrix']);
     assert.ok(method.relatedMethods.every(related => methods.some(entry => entry.id === related)));
     const panels = diagrams[id].panels;
-    assert.equal(panels.map(panel => panel.code).join(''), 'OMCF');
+    assert.equal(panels.map(panel => panel.code).join(''), 'OCMF');
     assert.deepEqual(demo.steps[3].diagram.panels.map(panel => panel.label), panels.map(panel => panel.label));
+    assert.deepEqual(demo.steps[3].diagram.panels.map(panel => panel.code), panels.map(panel => panel.code));
+    assert.match(method.references[1], /978-1-118-32458-5.*42–43/);
+    assert.match(demo.steps[3].diagram.caption, /3\.1.*42/);
     assert.equal(diagrams[id].rows.length, 8);
     assert.equal(objectives.find(objective => objective.id === 'specify').start, id);
     assert.ok(objectives.find(objective => objective.id === 'understand').recommendations.some(entry => entry.method === id));

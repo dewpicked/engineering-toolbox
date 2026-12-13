@@ -18,7 +18,8 @@ export function resolveRoute(pathname) {
   if (path === '/demo') return { page: 'demo', title: 'Demo' };
   if (path === '/methods') return { page: 'library', title: 'Method Library' };
   if (path === '/objectives') return { page: 'objectives', title: 'I want to…' };
-  const method = methods.find(entry => path === '/methods/' + entry.id);
+  const methodPath = path === '/methods/omcf-classification' ? '/methods/ocmf-classification' : path;
+  const method = methods.find(entry => methodPath === '/methods/' + entry.id);
   if (method) return { page: 'method', title: method.title, data: method };
   const objective = objectives.find(entry => path === '/objectives/' + entry.id);
   if (objective) return { page: 'recommendations', title: objective.title, data: objective };
