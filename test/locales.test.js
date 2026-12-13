@@ -50,3 +50,22 @@ test('both demo paths connect to methods with localised guidance on when to skip
     assert.notEqual(method.whenNot, en.methods[index].whenNot, method.id);
   }
 });
+
+test('the bicycle carrier case follows the same twelve methods, concepts and scoring in both languages', () => {
+  const expected = [
+    'needs-analysis', 'stakeholder-analysis', 'user-scenarios', 'requirements-development',
+    'requirements-prioritisation', 'pairwise-comparison-chart', 'functional-analysis',
+    'morphological-matrix', 'assumption-mapping', 'killer-experiments', 'pugh-matrix', 'value-engineering',
+  ];
+  for (const language of ['en', 'sv']) {
+    const { steps } = getLocale(language).demo;
+    assert.deepEqual(steps.map(step => step.method), expected);
+    for (const step of steps) {
+      for (const field of ['situation', 'question', 'action', 'output', 'learning', 'next']) assert.ok(step[field]?.trim(), step.method + '.' + field);
+    }
+    assert.deepEqual(steps[7].concepts.map(concept => concept.variant), ['ramp', 'platform', 'tilt', 'modular']);
+    const rows = steps[10].diagram.rows;
+    const value = { '+': 1, '−': -1, '0': 0, '?': 0 };
+    assert.deepEqual(rows.slice(0, -1).reduce((totals, [, ...ratings]) => totals.map((total, i) => total + value[ratings[i]]), [0, 0, 0, 0]), rows.at(-1).slice(1).map(text => Number(text.replace('−', '-'))));
+  }
+});

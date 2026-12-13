@@ -1,155 +1,568 @@
 {
-  "title": "Från behov till koncept",
-  "caseTitle": "En fixtur för kontroll av bearbetade fästen",
-  "guidance": "Följ ett konstruktionsbeslut genom fem metoder. Gå vidare när du är redo.",
-  "linkDescription": "Följ ett fixturexempel från behov till koncept, en metod i taget.",
+  "title": "Bortom cykelhållaren",
+  "caseTitle": "Från behov till koncept",
+  "guidance": "Följ en dragkrokshållare från ett förslag om lastramp till ett preliminärt konceptbeslut.",
+  "linkDescription": "Följ utvecklingen av en elcykelhållare från ett lösningsförslag till ett konceptbeslut grundat på underlag.",
   "methodLabel": "Öppna metoden",
   "previous": "Föregående metod",
   "next": "Nästa metod",
   "restart": "Börja om",
   "stepCount": "Steg {current} av {total}",
+  "labels": {
+    "situation": "Situation",
+    "question": "Konstruktionsfråga",
+    "action": "Genomarbetat exempel",
+    "output": "Resultat",
+    "learning": "Lärdom",
+    "next": "Koppling vidare",
+    "exhibit": "Visa tabell eller diagram",
+    "concepts": "Alternativa koncept",
+    "principle": "Lösningsprincip",
+    "advantage": "Fördel",
+    "tradeoff": "Avvägning",
+    "open": "Öppen fråga",
+    "jump": "Gå till ett steg"
+  },
   "steps": [
     {
       "method": "needs-analysis",
-      "action": "Operatörerna lägger tid på att dra åt skruvar varje gång de sätter in ett fäste i kontrollfixturen.",
-      "output": "Behov: snabbare iläggning med bibehållen repeterbarhet och åtkomst för mätning.",
+      "situation": "Kunder uppger att moderna elcyklar är svåra att lasta. Produktchefen föreslår en dragkroksmonterad cykelhållare med integrerad lastramp.",
+      "question": "Vilket problem skulle en ramp lösa?",
+      "action": "Kunder beskriver tunga cyklar, obekväma lyft och svårigheter att lasta på egen hand. Begränsad styrka och ont om plats bakom bilen är tänkbara faktorer att undersöka. Rampen är ett lösningsförslag.",
+      "output": "Behov: personer med olika fysisk förmåga kan lasta en elcykel på egen hand på en vanlig parkeringsplats.",
+      "learning": "Skilj användarnas uppgifter från gruppens antaganden och föreslagna lösningar.",
+      "next": "Använd behovsformuleringen för att identifiera berörda personer och vem som kan pröva antagandena.",
       "diagram": {
         "type": "flow",
-        "title": "Vad behöver förändras?",
+        "title": "Från observation till behov",
         "tracks": [
           {
             "nodes": [
-              {
-                "title": "Observerat",
-                "detail": "Skruvar dras åt vid varje iläggning"
-              },
-              {
-                "title": "Förbättra",
-                "detail": "Korta iläggningstiden",
-                "emphasis": true
-              },
-              {
-                "title": "Bevara",
-                "detail": "Repeterbarhet och probåtkomst"
-              }
+              "Tung cykel och obekvämt lyft",
+              "Kontrollera styrka och utrymme",
+              "Självständig lastning på vanlig plats"
             ]
           }
         ],
-        "caption": "Mät tiden från att fästet placeras till att det är klart för kontroll."
+        "caption": "Håll lösningsprincipen öppen."
+      },
+      "art": {
+        "variant": "gap",
+        "label": "Befintlig dragkrokshållare med en elcykel bakom bilen och en markerad lyfthöjd"
+      }
+    },
+    {
+      "method": "stakeholder-analysis",
+      "situation": "Cykelägarna vill lasta själva, medan andra använder samma bil och bagageutrymme.",
+      "question": "Vems kriterier kan krocka?",
+      "action": "Ägare vill ha låg ansträngning. Andra bilanvändare vill komma åt bagaget. Återförsäljare vill kunna demonstrera hållaren, montörer behöver tydlig information om passform, produktion och montering vill ha repeterbara arbetsmoment och service vill kunna byta slitdelar. Säkerhets- och regelansvariga identifierar tillämpliga krav och verifieringsbehov.",
+      "output": "Intressentkarta: ägare och bilanvändare för lastning och åtkomst, montörer för passform, produktion och service för montage och reparation samt säkerhetsansvariga för verifiering.",
+      "learning": "Ett lasthjälpmedel kan hjälpa ägaren men göra hållaren tyngre att montera eller svårare att serva.",
+      "next": "Använd kartan för att välja scenarier och gå igenom dem med berörda personer.",
+      "diagram": {
+        "type": "table",
+        "title": "Vem bidrar med vad?",
+        "columns": [
+          "Roll",
+          "Prioritet eller underlag"
+        ],
+        "rows": [
+          [
+            "Ägare / andra bilanvändare",
+            "Självständig lastning / bagageåtkomst"
+          ],
+          [
+            "Återförsäljare / montörer",
+            "Demonstration / fordonspassform"
+          ],
+          [
+            "Montering / service",
+            "Repeterbart montage / utbytbara delar"
+          ],
+          [
+            "Säkerhets- och regelansvariga",
+            "Identifiera krav och verifiera fasthållning och stabilitet"
+          ]
+        ],
+        "caption": "Ett gemensamt behov kan ge olika framgångskriterier."
+      }
+    },
+    {
+      "method": "user-scenarios",
+      "situation": "Lastning är en del av resan. En hållare kan fungera vid trottoaren och ändå vara svår att använda i vardagen.",
+      "question": "Var uppstår hinder under hela användningen?",
+      "action": "Följ förvaring → montering på bil → lastning → fastsättning → körning → bagageåtkomst vid parkering → avlastning → demontering och förvaring. Gå igenom förloppet på ojämnt underlag, i regn och i trånga utrymmen med personer med olika styrka och räckvidd.",
+      "output": "Scenarier: ensam lastning på en kort plats, montering efter förvaring och bagageåtkomst när cyklarna sitter kvar.",
+      "learning": "En lång ramp kan minska kraften men ändå vara oanvändbar på en kort parkeringsplats.",
+      "next": "Härled mätbara gränser, önskvärda resultat och verifieringsförhållanden ur scenarierna.",
+      "diagram": {
+        "type": "flow",
+        "title": "Resans förlopp",
+        "tracks": [
+          {
+            "nodes": [
+              "Hämta och montera",
+              "Lasta och säkra",
+              "Kör och kom åt bagaget",
+              "Lasta av, demontera och förvara"
+            ]
+          }
+        ],
+        "caption": "Pröva samma förlopp i regn, på ojämnt underlag och på en trång plats."
+      },
+      "art": {
+        "variant": "scenario",
+        "label": "Sidovy av fordon, dragkrokshållare och elcykel"
+      }
+    },
+    {
+      "method": "requirements-development",
+      "situation": "Scenarierna visar att kraft, utrymme, passform, transport och förvaring är olika behov.",
+      "question": "Hur avgör vi om prestandan räcker?",
+      "action": "Tabellen visar preliminära konstruktionsmål. M är föreslaget obligatoriskt krav och T är önskvärt mål. Alla siffror är illustrativa och behöver valideras. Tillämpliga regelkrav behöver identifieras.",
+      "output": "Kravutkast med ID, motivering och verifieringsmetod. Lämna lasthjälpens arbetssätt öppet.",
+      "learning": "”Lasta elcykeln själv” är ett behov. ”Högst 80 N i det definierade provet” är ett preliminärt krav.",
+      "next": "Använd utkastet för att skilja obligatoriska krav från avvägningar före prioritering.",
+      "diagram": {
+        "type": "table",
+        "title": "Preliminära krav och verifiering",
+        "columns": [
+          "ID · typ",
+          "Illustrativt kriterium",
+          "Motivering · verifiering"
+        ],
+        "rows": [
+          [
+            "R1 · M",
+            "Högst 30 kg per cykel; transportera två",
+            "Tunga elcyklar på gemensam resa · väg representativa cyklar och prova kapaciteten."
+          ],
+          [
+            "R2 · M",
+            "Högsta aktiva hanteringskraft ≤80 N",
+            "Självständig lastning · mät kraft vid lastning och avlastning i det definierade scenariot."
+          ],
+          [
+            "R3 · M",
+            "Användning inom 0,90 m bakom bilen",
+            "Kort parkering · återskapa utrymmet och observera hela lastningen."
+          ],
+          [
+            "R4 · T",
+            "Lasta och säkra en cykel på ≤90 s",
+            "Enkel användning · ta tid med representativa användare efter introduktion."
+          ],
+          [
+            "R5 · T",
+            "Hållarens massa ≤18 kg",
+            "Hantering från förvaring · väg komplett hållare."
+          ],
+          [
+            "R6 · T",
+            "Förvaringsmått ≤800 × 500 × 300 mm",
+            "Förvaringsutrymme · mät det packade yttermåttet."
+          ],
+          [
+            "R7 · M",
+            "Passa fordon och cyklar på överenskommen lanseringslista",
+            "Kompatibilitet · kontrollera gränssnitt, frigångar och geometri på listan."
+          ],
+          [
+            "R8 · M",
+            "Hålla fast båda cyklarna enligt överenskommen transportlastprofil",
+            "Säker transport · prova fasthållningen när lastprofil och acceptanskriterier är definierade."
+          ],
+          [
+            "R9 · M",
+            "Fungera efter 1 000 lastcykler",
+            "Upprepad användning · cykelprova representativt montage och kontrollera funktion och fasthållning."
+          ],
+          [
+            "R10 · T",
+            "Direkt tillverkningskostnad ≤180 euro vid överenskommen volym",
+            "Affärsmässighet · gör en processbaserad uppskattning med offerter där de finns."
+          ]
+        ],
+        "caption": "Endast illustrativa antaganden och mål. Värdena visar inte regeluppfyllelse."
+      }
+    },
+    {
+      "method": "requirements-prioritisation",
+      "situation": "En hjälpmekanism kan förenkla lastning och samtidigt öka vikt, volym och kostnad.",
+      "question": "Vilka avvägningar är acceptabla?",
+      "action": "Behandla lastkapacitet, högsta lastkraft, arbetsutrymme, passform, fasthållning och hållbarhet som obligatoriska. Därutöver värderar montörer låg vikt, kompakt förvaring, bredare kompatibilitet och snabb montering. Ägare prioriterar hantering och arbetsutrymme. Produktion vill hålla nere kostnaden.",
+      "output": "Grindkrav och jämförelsekriterier: kraft, hantering, vikt, förvaring, komplexitet, kostnad, kompatibilitet utöver minimikraven och servicebarhet.",
+      "learning": "Om ett koncept faller på ett obligatoriskt krav krävs nytt underlag eller omarbetning innan preferenspoäng kan motivera ett val.",
+      "next": "Jämför tre önskvärda förbättringar parvis. Behåll monterings- och passformsfrågor för senare bedömning.",
+      "diagram": {
+        "type": "table",
+        "title": "Grindkrav eller avvägning?",
+        "columns": [
+          "Obligatoriskt före val",
+          "Optimera bland godkända alternativ"
+        ],
+        "rows": [
+          [
+            "Last, kraft, utrymme, passform, fasthållning, hållbarhet",
+            "Lägre kraft, vikt, volym och kostnad"
+          ],
+          [
+            "Verifiera passform för vald lista",
+            "Bredare passform och snabbare montering utöver miniminivån"
+          ]
+        ],
+        "caption": "Grupper kan prioritera olika och ändå enas om samma obligatoriska krav."
+      }
+    },
+    {
+      "method": "pairwise-comparison-chart",
+      "situation": "Ägare och monteringspersonal bedömer samma illustrativa förbättringar utöver minimikraven.",
+      "question": "Vilken förbättring väger tyngst i varje par?",
+      "action": "A är lägre lastkraft under gränsvärdet, B är mindre hopfälld volym och C är lägre tillverkningskostnad. Ge en poäng per vinst. Grupperna jämför samma tre par separat.",
+      "output": "Ägare rankar A > B > C. Montering rankar C > B > A. Diskutera skillnaderna innan ni väljer vikter.",
+      "learning": "Rangordningen visar vad som prioriteras. Den visar inte hur mycket viktigare en förbättring är.",
+      "next": "Behåll båda perspektiven till känslighetsanalysen. Beskriv först vad hållaren ska göra.",
+      "diagram": {
+        "type": "table",
+        "title": "Ifylld parvis jämförelsematris",
+        "columns": [
+          "Par",
+          "Ägare",
+          "Montering"
+        ],
+        "rows": [
+          [
+            "A mot B",
+            "A",
+            "B"
+          ],
+          [
+            "A mot C",
+            "A",
+            "C"
+          ],
+          [
+            "B mot C",
+            "B",
+            "C"
+          ],
+          [
+            "Vinster per kriterium",
+            "A: 2 · B: 1 · C: 0",
+            "A: 0 · B: 1 · C: 2"
+          ]
+        ],
+        "caption": "En poäng per vinst. Obligatoriska krav bedöms separat."
       }
     },
     {
       "method": "functional-analysis",
-      "action": "Dela upp behovet i tre uppgifter som fixturen ska klara.",
-      "output": "Ta med de tre funktionerna in i matrisen.",
+      "situation": "En ramp beskriver en lösningsprincip. Gruppen behöver en lösningsneutral systembild.",
+      "question": "Vad går in och ut ur systemet, och vilka funktioner behövs?",
+      "action": "Svarta lådan tar emot en cykel, användarens kraft och ett fordonsgränssnitt. Resultatet är en positionerad och fasthållen cykel, överförda laster och möjlighet att lasta av. Dela upp i ta emot, höja, positionera, hålla fast, överföra laster, ansluta till fordon, frigöra och möjliggöra förvaring.",
+      "output": "Funktionsstruktur med separata flöden för cykelhantering och lastöverföring till bilen.",
+      "learning": "”Höja cykeln” är en funktion. Ramp, hävarm och skruv är olika lösningsprinciper.",
+      "next": "Använd funktionerna som rader i den morfologiska matrisen.",
       "diagram": {
         "type": "flow",
-        "title": "Fixturens funktioner",
+        "title": "Funktionsuppdelning",
         "tracks": [
           {
             "nodes": [
-              {
-                "title": "Positionera",
-                "detail": "Ge fästet ett repeterbart läge"
-              },
-              {
-                "title": "Håll fast",
-                "detail": "Behåll läget under mätningen"
-              },
-              {
-                "title": "Ge åtkomst",
-                "detail": "Ge mätproben fri väg till mätytorna"
-              }
+              "Ta emot och höj",
+              "Positionera och håll fast",
+              "Frigör och möjliggör förvaring"
             ]
           }
         ],
-        "caption": "Varje funktion kan uppfyllas med flera lösningsprinciper."
+        "caption": "Hållaren ansluter till fordonet och överför laster medan den håller cykeln."
+      },
+      "art": {
+        "variant": "system",
+        "label": "Elcykel och hållare med markerat arbetsutrymme bakom bilen"
       }
     },
     {
       "method": "morphological-matrix",
-      "action": "Pröva olika lösningsprinciper för varje uppgift och kombinera dem till två koncept.",
-      "output": "Skissa båda kombinationerna för att se hur delarna passar ihop.",
+      "situation": "Flera lösningsprinciper kan uppfylla varje funktion.",
+      "question": "Vilka kombinationer bildar fyra sammanhängande koncept?",
+      "action": "Kombinera en princip per relevant funktion. Alla fyra behöver anslutning och lastväg till bilen. Kontrollera kollisioner, cykelgeometrier, stabilitet vid montering och hur cykeln frigörs innan en kombination bedöms genomförbar.",
+      "output": "Fyra koncept med olika arbetssätt för lastning och tillräcklig detaljnivå för att hitta osäkerheter.",
+      "learning": "En modulär hållare behöver också ett arbetssätt för att höja cykeln.",
+      "next": "Omvandla svagheterna i varje kombination till prövbara antaganden.",
       "diagram": {
         "type": "table",
-        "title": "Kombinera en princip per funktion",
+        "title": "Lösningsprinciper",
         "columns": [
           "Funktion",
-          "Koncept A",
-          "Koncept B"
+          "Möjliga principer"
         ],
         "rows": [
           [
-            "Positionera",
-            "Positioneringsstift",
-            "V-block"
+            "Höja cykeln",
+            "Manuellt lyft · ramp · hävarm · skruv · gasfjäderhjälp"
           ],
           [
-            "Håll fast",
-            "Spännklämma",
-            "Vakuumdyna"
+            "Positionera cykeln",
+            "Hjulstyrningar · justerbara skenor · självcentrerande stöd"
           ],
           [
-            "Ge åtkomst",
-            "Öppen sida",
-            "Upphöjda stöd"
+            "Hålla fast cykeln",
+            "Ramklämma · hjulfasthållning · justerbara remmar"
+          ],
+          [
+            "Möjliggöra kompakt förvaring",
+            "Fällbar struktur · teleskopstruktur · löstagbara moduler"
           ]
         ],
-        "caption": "Varje kolumn är en kombination att skissa."
+        "caption": "Kombinationerna nedan behöver fordonsanslutning och sammanhängande lastväg."
+      },
+      "concepts": [
+        {
+          "title": "A · Lastramp",
+          "principle": "Ramp + hjulstyrningar + ramklämma + fällbar ramp",
+          "advantage": "Få rörliga delar. Cykeln rullar på hjulen.",
+          "tradeoff": "Kräver plats bakom bilen; lutningen kan öka kraften.",
+          "open": "Kan användarna kontrollera cykeln på kortast användbara ramp?",
+          "variant": "ramp"
+        },
+        {
+          "title": "B · Lyftplattform med assistans",
+          "principle": "Gasfjäderassisterad hävarm + justerbara skenor + hjulfasthållning + fällbar plattform",
+          "advantage": "Låg instegshöjd och kortare ansats.",
+          "tradeoff": "Fler delar, ökad massa och mer servicearbete.",
+          "open": "Går assistansen att kontrollera för cyklar med olika massa?",
+          "variant": "platform"
+        },
+        {
+          "title": "C · Vinklingsbar hållare",
+          "principle": "Vippande hävarm + självcentrerande stöd + ramklämma + fällbar ram",
+          "advantage": "Mindre lyft vid insteget.",
+          "tradeoff": "Tyngdpunkten flyttas under lastning.",
+          "open": "Kan stöden vara stabila genom hela rörelsen?",
+          "variant": "tilt"
+        },
+        {
+          "title": "D · Modulär hållare",
+          "principle": "Löstagbara hjulmoduler + lokal lyfthävarm + hjulstyrningar + remmar",
+          "advantage": "Mindre delar att hantera och förvara.",
+          "tradeoff": "Flera anslutningar och fler handgrepp.",
+          "open": "Kan användaren lasta och låsa varje modul själv?",
+          "variant": "modular"
+        }
+      ]
+    },
+    {
+      "method": "assumption-mapping",
+      "situation": "Alla fyra koncept är skisser. Inget har visad kravuppfyllelse eller validerad prestanda.",
+      "question": "Vilka antaganden kan ändra beslutet och vilka har svagt stöd?",
+      "action": "Rangordna antaganden efter konsekvens och styrkan i underlaget. En måttsatt skiss kan visa möjligt rörelseutrymme i en modell. Kraft, stabilitet och passform behöver fortfarande prövas med olika cyklar och användare.",
+      "output": "Pröva först rampens utrymme, lyftplattformens kraftbehov, vippans stabilitet och den modulära lösningens lastkraft. Kontrollera geometri och passform för alla.",
+      "learning": "En fungerande princip i en skiss säger lite om hur användarna kan hantera den i praktiken.",
+      "next": "Gör antaganden med stor konsekvens och svagt stöd till enkla prov med underkännandekriterier.",
+      "diagram": {
+        "type": "table",
+        "title": "Antaganden att utmana",
+        "columns": [
+          "Koncept eller omfattning",
+          "Kritiskt antagande",
+          "Betydelse / belägg"
+        ],
+        "rows": [
+          [
+            "A",
+            "Användarna kan skjuta upp cykeln på en ramp som ryms på kort plats.",
+            "Stor / svaga"
+          ],
+          [
+            "B",
+            "Lyfthjälpen minskar kraften tillräckligt inom parkeringsutrymmet.",
+            "Stor / svaga"
+          ],
+          [
+            "C",
+            "Den vinklingsbara hållaren är stabil under lastning.",
+            "Stor / svaga"
+          ],
+          [
+            "D",
+            "Modulen går att hantera och dess hävarm minskar lastkraften.",
+            "Stor / svaga"
+          ],
+          [
+            "Alla",
+            "Cyklarna på lanseringslistan får plats och går att hålla fast.",
+            "Stor / ej verifierade"
+          ]
+        ],
+        "caption": "Betydelse avser följden om antagandet är felaktigt. Beläggen är svaga eller saknas i det illustrativa fallet."
       }
     },
     {
-      "method": "tjalve",
-      "title": "Konceptgenerering",
-      "action": "Skissa var stöden och klämman sitter, hur krafterna verkar och hur mätproben når fästet.",
-      "output": "Flytta spännklämman ur probens väg. Undersök om vakuumdynan kan positionera fästet repeterbart.",
+      "method": "killer-experiments",
+      "situation": "Gruppen kan lära mycket med enkla modeller och provriggar innan de tar fram detaljerade prototyper.",
+      "question": "Vilket resultat skulle få oss att avbryta eller ändra ett koncept?",
+      "action": "Använd en kontrollerad rigg, representativ ballast och simulerade parkeringsplatser. Mät högsta hanteringskraft och utrymme bakom bilen. Kontrollera stabilitet i relevanta lastlägen. Använd preliminära gränser på 80 N och 0,90 m. Tabellen visar endast simulerade demodata.",
+      "output": "Ta B vidare till jämförelse. A klarar inte den korta platsen, C behöver stabilitetsarbete och D behöver en enklare lastprincip. Resultaten är simulerade och transportkrav och passform återstår.",
+      "learning": "Ett tidigt lyckat prov svarar på den fråga som provet täcker. Fasthållning, hållbarhet och lämplighet för fler användare behöver verifieras separat.",
+      "next": "Sållningen kommer före Pugh-matrisen. Återbesök antagandena om användningssituationen ändras.",
       "diagram": {
-        "type": "fixture-layouts",
-        "title": "Skissa de två layouterna",
-        "layouts": [
-          {
-            "position": "pins",
-            "label": "A · Stift och spännklämma",
-            "detail": "Klämman ligger ovanför arbetsstycket i vyn, utanför probens väg."
-          },
-          {
-            "position": "vacuum",
-            "label": "B · V-block och vakuumdyna",
-            "detail": "Upphöjda stöd ger plats för proben. Kontrollera att fästet hamnar i samma läge varje gång."
-          }
+        "type": "table",
+        "title": "Simulerade demonstrationsresultat",
+        "columns": [
+          "Koncept / antagande",
+          "Uppställning och mätning",
+          "Preliminärt underkännande · följd"
         ],
-        "caption": "Principskisser uppifrån. I båda skisserna närmar sig proben från höger."
+        "rows": [
+          [
+            "A · kraft och utrymme",
+            "Ställbar ramp, kraftmätare och markeringar: 72 N, 1,50 m krävs.",
+            "Underkänn över 80 N eller 0,90 m · A kräver för mycket utrymme."
+          ],
+          [
+            "B · lyfthjälp",
+            "Lyftmodell samt kraft- och utrymmesmätning: 54 N, 0,85 m.",
+            "Underkänn över 80 N eller 0,90 m · verifiera B vidare."
+          ],
+          [
+            "C · stabilitet",
+            "Säkrad vippmodell i full skala, observera stöd vid lastning: ett stöd lyfter.",
+            "Underkänn nuvarande princip om ett stöd lyfter · arbeta om C."
+          ],
+          [
+            "D · lastkraft",
+            "En löstagbar modul med hävarm, kraftmätaren visar 112 N.",
+            "Underkänn över 80 N · ompröva D:s lasthjälp."
+          ]
+        ],
+        "caption": "Alla mätvärden och observationer är fiktiva. Följ upp med fler cykelgeometrier och användare med olika förmåga."
+      },
+      "art": {
+        "variant": "experiment",
+        "label": "Principskiss av elcykelhållare med ramp, lyftplattform, vippa eller löstagbar modul"
       }
     },
     {
       "method": "pugh-matrix",
-      "action": "Jämför koncepten med skruvfixturen. I det här exemplet visar ett bänkprov att vakuumkonceptet inte klarar repeterbarhetskravet.",
-      "output": "Bygg en prototyp med spännklämma. Verifiera iläggningstid, repeterbarhet och probåtkomst före konceptval.",
+      "situation": "Gruppen jämför mot en konventionell dragkrokshållare. Den simulerade sållningen tillför underlag som saknades i första jämförelsen.",
+      "question": "Vilket koncept ska få nästa utvecklingsinsats, och när skulle beslutet ändras?",
+      "action": "Sållningen mot obligatoriska krav kommer först. Endast B klarar den demonstrerade lastsållningen. A, C och D visas för att belysa avvägningar, men går inte vidare enligt de simulerade resultaten för kort parkering. Fasthållning, passform och hållbarhet är öppna för alla.",
+      "output": "Ta preliminärt B vidare för att verifiera hantering, fasthållning, passform och hållbarhet. Behåll A som alternativ om kravet på kort parkeringsplats ändras.",
+      "learning": "Känslighet: före parkeringsprovet får A och D +1 vardera på kända kriterier. Dubbel vikt på hantering ger A ledning med 2 mot 0. Dubbel vikt på förvaring ger D ledning med 2 mot 1. Redovisa osäkra kriterier separat. Om 1,50 m bakom bilen är acceptabelt behöver A jämföras igen med tanke på lägre komplexitet och kostnadsrisk.",
+      "next": "Använd det preliminära valet av B för att undersöka kostnad och komplexitet med bevarade lastkrav.",
       "diagram": {
         "type": "table",
-        "title": "Vad går vidare?",
+        "title": "Önskemål jämförda med konventionell hållare",
         "columns": [
-          "Koncept",
-          "Underlag och beslut"
+          "Kriterium",
+          "A",
+          "B",
+          "C",
+          "D"
         ],
         "rows": [
           [
-            "Skruvfixtur",
-            "Behåll som referens för repeterbarhet och iläggningstid."
+            "Lastkraft",
+            "+",
+            "+",
+            "+",
+            "0"
           ],
           [
-            "A · Spännklämma",
-            {
-              "text": "Bygg prototyp och mät iläggningstid, repeterbarhet och åtkomst.",
-              "selected": true
-            }
+            "Enkel hantering",
+            "+",
+            "+",
+            "0",
+            "−"
           ],
           [
-            "B · Vakuumdyna",
-            "Bänkprovet hamnade utanför repeterbarhetsgränsen."
+            "Hållarens vikt",
+            "−",
+            "−",
+            "0",
+            "+"
+          ],
+          [
+            "Förvaring",
+            "0",
+            "−",
+            "−",
+            "+"
+          ],
+          [
+            "Tillverkningskomplexitet",
+            "0",
+            "−",
+            "−",
+            "−"
+          ],
+          [
+            "Uppskattad kostnad",
+            "0",
+            "−",
+            "−",
+            "0"
+          ],
+          [
+            "Kompatibilitet",
+            "0",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "Servicebarhet",
+            "0",
+            "−",
+            "0",
+            "+"
+          ],
+          [
+            "Känd delsumma",
+            "+1",
+            "−3",
+            "−2",
+            "+1"
           ]
         ],
-        "caption": "Sålla bort det underkända konceptet innan ni jämför önskemål mot referensen."
+        "caption": "+ / 0 / − = bättre / lika / sämre än referensen; ? = oklart. Oviktade exempelpoäng utelämnar okända värden och åsidosätter aldrig obligatoriska krav."
+      }
+    },
+    {
+      "method": "value-engineering",
+      "situation": "B kräver mindre lastkraft i det simulerade fallet men tillför en länk, rörliga delar och möjlig viktökning.",
+      "question": "Hur kan vi bevara funktionerna med mindre resurser?",
+      "action": "Koppla delar och arbetsmoment till höjning, styrning, fasthållning eller lastöverföring. Undersök integrerade styrningar, standardiserad lyfthjälp, färre monteringsmoment, åtkomliga slitdelar och lättare struktur. Jämför material, uppskattad kostnad och serviceinsats på konceptnivå.",
+      "output": "Rampförslag → självständig lastning → krav → funktioner → fyra koncept → simulerat underlag → preliminär lyftplattform. Rampen är fortfarande ett alternativ om utrymmesantagandet ändras.",
+      "learning": "Metoderna synliggör avvägningarna och stödjer ingenjörens omdöme. Gruppen äger beslutet.",
+      "next": "Före detaljkonstruktion: validera kraft och utrymme med användare, kontrollera fordons- och cykelpassform, verifiera stabilitet, fasthållning och hållbarhet samt uppdatera kostnads- och monteringsbedömningen. Ompröva konceptet vid nya belägg.",
+      "diagram": {
+        "type": "table",
+        "title": "Förfina lyftplattformen",
+        "columns": [
+          "Nödvändig funktion",
+          "Förfining på konceptnivå",
+          "Kontroll"
+        ],
+        "rows": [
+          [
+            "Höja cykeln",
+            "Standardiserad lyfthjälp och färre unika länkdelar",
+            "Kraft, monteringstid och leverantörsbedömning"
+          ],
+          [
+            "Positionera och hålla fast",
+            "Integrera styrningar i stödet om toleranserna medger det",
+            "Passform, fasthållning och serviceåtkomst"
+          ],
+          [
+            "Överföra laster",
+            "Jämför bockad stålbalk med lättare profil",
+            "Vikt, styvhet, transport och utmattning"
+          ]
+        ],
+        "caption": "Håll arbetet på konceptnivå. Specificera delar och toleranser när kritisk prestanda är verifierad."
       }
     }
   ]

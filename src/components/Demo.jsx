@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { methodUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
-import FixtureLayouts from './FixtureLayouts.jsx';
+import BikeCarrierSketch from './BikeCarrierSketch.jsx';
 import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
 
@@ -12,9 +12,12 @@ export default function Demo() {
     return Number.isInteger(stepNumber) && stepNumber >= 1 && stepNumber <= demo.steps.length ? stepNumber - 1 : 0;
   });
 
+  const stepHeading = useRef(null);
+
   function selectStep(next) {
     setIndex(next);
     history.replaceState(null, '', '/demo?step=' + (next + 1));
+    stepHeading.current.focus();
   }
   const step = demo.steps[index];
   const method = methods.find(entry => entry.id === step.method);
@@ -34,18 +37,60 @@ export default function Demo() {
     <section className="demo-case" aria-labelledby="demo-case-title">
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>
       <article className="demo-slide" data-category={method.category} aria-labelledby="demo-slide-title">
+        <label className="demo-step-picker">
+          {demo.labels.jump}
+          <select value={index} onChange={event => selectStep(Number(event.target.value))}>
+            {demo.steps.map(({ method }, position) => <option value={position} key={method}>
+              {position + 1}. {methods.find(entry => entry.id === method).title}
+            </option>)}
+          </select>
+        </label>
         <div className="demo-method-heading">
           <div>
             <p className="eyebrow">{count}</p>
-            <h3 id="demo-slide-title" aria-live="polite" aria-atomic="true">{title}</h3>
+            <h3 id="demo-slide-title" ref={stepHeading} tabIndex={-1} aria-live="polite" aria-atomic="true">{title}</h3>
           </div>
           <span className="sketch-tile"><TechnicalSketch name={method.id} /></span>
         </div>
-        <p>{step.action}</p>
-        {step.diagram.type === 'fixture-layouts'
-          ? <FixtureLayouts diagram={step.diagram} />
-          : <MethodDiagram diagram={step.diagram} methodId={'demo-' + step.method} headingLevel="h4" />}
-        <p className="demo-output">{step.output}</p>
+        <div className="demo-explanation">
+          <div>
+            <h4>{demo.labels.situation}</h4>
+            <p>{step.situation}</p>
+            <h4>{demo.labels.question}</h4>
+            <p>{step.question}</p>
+          </div>
+          {step.art && <BikeCarrierSketch {...step.art} />}
+        </div>
+        <section className="demo-worked">
+          <h4>{demo.labels.action}</h4>
+          <p>{step.action}</p>
+          {step.diagram.type === 'table' ? <details className="demo-exhibit">
+            <summary>{step.diagram.title}</summary>
+            <MethodDiagram diagram={step.diagram} methodId={'demo-' + step.method} headingLevel="h5" />
+          </details> : <MethodDiagram diagram={step.diagram} methodId={'demo-' + step.method} headingLevel="h5" />}
+          {step.concepts && <section className="demo-concepts">
+            <h4>{demo.labels.concepts}</h4>
+            <div className="demo-concept-grid">
+              {step.concepts.map(concept => <section key={concept.variant} className="demo-concept">
+                <h5>{concept.title}</h5>
+                <BikeCarrierSketch variant={concept.variant} label={concept.title + ' · ' + concept.principle} />
+                <dl>
+                  {['principle','advantage','tradeoff','open'].map(key => <div key={key}>
+                    <dt>{demo.labels[key]}</dt><dd>{concept[key]}</dd>
+                  </div>)}
+                </dl>
+              </section>)}
+            </div>
+          </section>}
+        </section>
+        <div className="demo-output">
+          <h4>{demo.labels.output}</h4>
+          <p>{step.output}</p>
+        </div>
+        <div className="demo-takeaways">
+          <div><h4>{demo.labels.learning}</h4><p>{step.learning}</p></div>
+          <div><h4>{demo.labels.next}</h4><p>{step.next}</p></div>
+        </div>
       </article>
       <div className="demo-controls">
         <button type="button" className="button secondary" onClick={() => selectStep(index - 1)} disabled={index === 0}>

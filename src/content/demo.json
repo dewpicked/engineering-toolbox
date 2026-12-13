@@ -1,155 +1,568 @@
 {
-  "title": "From need to concept",
-  "caseTitle": "A fixture for inspecting machined brackets",
-  "guidance": "Follow one design decision through five methods. Advance when you’re ready.",
-  "linkDescription": "Follow a fixture example from need to concept, one method at a time.",
+  "title": "Beyond the Bike Rack",
+  "caseTitle": "From need to concept",
+  "guidance": "Follow a towbar bicycle carrier from a requested ramp to a provisional concept decision.",
+  "linkDescription": "Follow an e-bike carrier project from an initial solution proposal to an evidence-informed concept decision.",
   "methodLabel": "Open method",
   "previous": "Previous method",
   "next": "Next method",
   "restart": "Restart demo",
   "stepCount": "Step {current} of {total}",
+  "labels": {
+    "situation": "Situation",
+    "question": "Engineering question",
+    "action": "Worked example",
+    "output": "Engineering output",
+    "learning": "Key learning",
+    "next": "Next connection",
+    "exhibit": "Open the worked exhibit",
+    "concepts": "Alternative concepts",
+    "principle": "Working principle",
+    "advantage": "Advantage",
+    "tradeoff": "Trade-off",
+    "open": "Open question",
+    "jump": "Jump to a step"
+  },
   "steps": [
     {
       "method": "needs-analysis",
-      "action": "Operators spend time tightening screws each time they load a bracket into the inspection fixture.",
-      "output": "Need: faster bracket loading while preserving measurement repeatability and access.",
+      "situation": "Customers report difficulty loading modern e-bikes. The product manager asks for a towbar carrier with an integrated loading ramp.",
+      "question": "What problem would a ramp solve?",
+      "action": "The feedback describes heavy bikes, awkward lifting and difficulty loading alone. Limited strength and space behind a parked vehicle are plausible factors to check. The ramp is a proposed solution.",
+      "output": "Need: people with differing physical capabilities can load an e-bike independently in a typical parking space.",
+      "learning": "Capture what users report, what the team assumes and what someone has proposed as separate items.",
+      "next": "Use the need statement to identify who is affected and who can test the assumptions.",
       "diagram": {
         "type": "flow",
-        "title": "What needs to change?",
+        "title": "Observation to need",
         "tracks": [
           {
             "nodes": [
-              {
-                "title": "Observed",
-                "detail": "Tighten screws on every load"
-              },
-              {
-                "title": "Improve",
-                "detail": "Shorten loading time",
-                "emphasis": true
-              },
-              {
-                "title": "Preserve",
-                "detail": "Repeatability and probe access"
-              }
+              "Heavy bikes and awkward lifting",
+              "Check strength and available space",
+              "Independent loading in a typical bay"
             ]
           }
         ],
-        "caption": "Measure loading time from placing the bracket to having it ready for inspection."
+        "caption": "Keep the loading principle open."
+      },
+      "art": {
+        "variant": "gap",
+        "label": "Existing towbar carrier with an e-bike behind the vehicle and a vertical lifting gap"
+      }
+    },
+    {
+      "method": "stakeholder-analysis",
+      "situation": "Owners want to load alone, while others use the same car and luggage compartment.",
+      "question": "Whose success criteria could conflict?",
+      "action": "Owners want low effort. Other vehicle users want luggage access. Retailers want easy demonstrations, installers need clear fit guidance, manufacturing and assembly teams want repeatable build steps, and service personnel need replaceable wear parts. Safety and regulatory specialists identify applicable obligations and verification needs.",
+      "output": "Stakeholder map: owners and other vehicle users for loading and access, installers for fit, factory and service teams for assembly and repair, and safety specialists for verification.",
+      "learning": "A loading aid can help owners while making the carrier heavier for installers or harder to service.",
+      "next": "Use the stakeholder map to choose scenarios and walk through them with the people involved.",
+      "diagram": {
+        "type": "table",
+        "title": "Who contributes what?",
+        "columns": [
+          "Role",
+          "Priority or evidence"
+        ],
+        "rows": [
+          [
+            "Owners / other users",
+            "Independent loading / luggage access"
+          ],
+          [
+            "Retailers / installers",
+            "Demonstration / vehicle fit"
+          ],
+          [
+            "Assembly / service",
+            "Repeatable build / replaceable parts"
+          ],
+          [
+            "Safety and regulatory specialists",
+            "Identify obligations and verify retention and stability"
+          ]
+        ],
+        "caption": "A shared need can produce different success criteria."
+      }
+    },
+    {
+      "method": "user-scenarios",
+      "situation": "Loading is one part of a trip. A carrier can perform well at the kerb and still be difficult to live with.",
+      "question": "Where does the complete job break down?",
+      "action": "Follow retrieval from storage → fitting to vehicle → loading → securing → driving → luggage access while parked → unloading → removal and storage. Repeat the walkthrough on uneven ground, in rain and in a tight space, with people of differing strength and reach.",
+      "output": "Scenario set: solo loading in a short bay, attaching the carrier after storage, and parked luggage access with bikes fitted.",
+      "learning": "A long ramp might reduce force and still fail the short-bay scenario.",
+      "next": "Use these scenarios to define measurable limits, preferred outcomes and verification conditions.",
+      "diagram": {
+        "type": "flow",
+        "title": "Trip sequence",
+        "tracks": [
+          {
+            "nodes": [
+              "Retrieve and fit",
+              "Load and secure",
+              "Drive and access luggage",
+              "Unload, remove and store"
+            ]
+          }
+        ],
+        "caption": "Replay the same sequence in rain, on uneven ground and in a tight bay."
+      },
+      "art": {
+        "variant": "scenario",
+        "label": "Side elevation of the vehicle, towbar carrier and e-bike"
+      }
+    },
+    {
+      "method": "requirements-development",
+      "situation": "The scenarios identify force, space, fit, transport and storage as distinct demands.",
+      "question": "What would count as successful performance?",
+      "action": "The table gives provisional engineering targets. M is a proposed mandatory gate and T is a desirable target. All numbers are illustrative and require validation. Applicable obligations still need to be identified.",
+      "output": "Draft requirements with IDs, rationale and verification methods. Keep the loading-assistance mechanism open.",
+      "learning": "“Load an e-bike independently” is a need. “Keep handling force at or below 80 N in the defined trial” is a provisional requirement.",
+      "next": "Use the draft to separate gates from trade-offs before assigning priorities.",
+      "diagram": {
+        "type": "table",
+        "title": "Provisional requirements and verification",
+        "columns": [
+          "ID · type",
+          "Illustrative criterion",
+          "Rationale · verification"
+        ],
+        "rows": [
+          [
+            "R1 · M",
+            "Up to 30 kg per bike; carry two",
+            "Heavy e-bikes and a shared trip · weigh representative bikes and trial the stated capacity."
+          ],
+          [
+            "R2 · M",
+            "Peak active handling force ≤80 N",
+            "Independent loading · measure force during loading and unloading in the defined scenario."
+          ],
+          [
+            "R3 · M",
+            "Operate within 0.90 m behind the vehicle",
+            "Short bay · reconstruct the envelope and observe the full loading manoeuvre."
+          ],
+          [
+            "R4 · T",
+            "Load and secure one bike in ≤90 s",
+            "Ease of use · time representative users after familiarisation."
+          ],
+          [
+            "R5 · T",
+            "Carrier mass ≤18 kg",
+            "Handling from storage · weigh the complete carrier."
+          ],
+          [
+            "R6 · T",
+            "Stored dimensions ≤800 × 500 × 300 mm",
+            "Storage fit · measure the packed envelope."
+          ],
+          [
+            "R7 · M",
+            "Fit each vehicle and bike on the agreed launch list",
+            "Compatibility · check interfaces, clearances and geometry on the agreed list."
+          ],
+          [
+            "R8 · M",
+            "Retain both bikes under an agreed transport load profile",
+            "Transport protection · run retention tests once loads and acceptance criteria are defined."
+          ],
+          [
+            "R9 · M",
+            "Remain functional after 1,000 loading cycles",
+            "Repeated use · cycle a representative assembly and recheck operation and retention."
+          ],
+          [
+            "R10 · T",
+            "Direct manufacturing cost ≤€180 at the agreed volume",
+            "Commercial viability · use a process-based estimate with quoted inputs where available."
+          ]
+        ],
+        "caption": "Illustrative assumptions and targets only. These numbers do not establish compliance."
+      }
+    },
+    {
+      "method": "requirements-prioritisation",
+      "situation": "A powered or assisted mechanism might ease loading while making the carrier heavier, bulkier and more costly.",
+      "question": "Which trade-offs are acceptable?",
+      "action": "Keep payload, loading-force ceiling, bay clearance, approved fit, retention and durability as gates. Beyond them, installers value lower carrier mass, compact storage, wider compatibility and quicker installation. Owners give more weight to handling effort and usable space. Manufacturing wants to keep cost down.",
+      "output": "Gate list plus trade-off criteria: effort, usability, carrier mass, storage, manufacturing complexity, cost, compatibility beyond minimum fit and serviceability.",
+      "learning": "A concept that misses a gate needs evidence or a design change before a preference score can support its selection.",
+      "next": "Take three discretionary improvements into PCC and keep installation and fit visible in later evaluation.",
+      "diagram": {
+        "type": "table",
+        "title": "Gate or trade-off?",
+        "columns": [
+          "Mandatory before selection",
+          "Optimise among eligible concepts"
+        ],
+        "rows": [
+          [
+            "Payload, force, bay, fit, retention, durability",
+            "Lower effort, mass, storage volume and cost"
+          ],
+          [
+            "Verify fit on the agreed list",
+            "Broader fit and faster installation beyond the minimum"
+          ]
+        ],
+        "caption": "The groups can disagree on preferences while sharing the same mandatory gates."
+      }
+    },
+    {
+      "method": "pairwise-comparison-chart",
+      "situation": "Owners and assembly teams consider the same illustrative improvements against the same minimum gates.",
+      "question": "Which improvement matters more in each pair?",
+      "action": "A is lower handling effort below the ceiling, B is smaller folded storage volume and C is lower manufacturing cost. Score one point per win. Teams compare the same three pairs independently.",
+      "output": "Owners rank A > B > C; assembly ranks C > B > A. Discuss the disagreements before choosing weights for concept evaluation.",
+      "learning": "The rankings reveal priorities. They do not measure how much more important an improvement is.",
+      "next": "Keep both viewpoints for sensitivity analysis. Define what the carrier must do before selecting working principles.",
+      "diagram": {
+        "type": "table",
+        "title": "Completed pairwise chart",
+        "columns": [
+          "Pair",
+          "Owners",
+          "Assembly"
+        ],
+        "rows": [
+          [
+            "A vs B",
+            "A",
+            "B"
+          ],
+          [
+            "A vs C",
+            "A",
+            "C"
+          ],
+          [
+            "B vs C",
+            "B",
+            "C"
+          ],
+          [
+            "Wins by criterion",
+            "A: 2 · B: 1 · C: 0",
+            "A: 0 · B: 1 · C: 2"
+          ]
+        ],
+        "caption": "One point per win. Mandatory gates are assessed separately."
       }
     },
     {
       "method": "functional-analysis",
-      "action": "Break the need into three jobs the fixture must perform.",
-      "output": "Carry these three functions into the matrix.",
+      "situation": "A ramp describes a mechanism. The team needs a system description independent of mechanism.",
+      "question": "What flows enter and leave the carrier system, and what functions transform them?",
+      "action": "In the black box, a bicycle, user effort and vehicle interface enter the system. The outcomes are a positioned and retained bicycle, transmitted loads and a reversible loading process. Decompose that into receive, elevate, position, retain, transfer loads, connect to vehicle, release and enable storage.",
+      "output": "Function structure with separate bicycle-handling and vehicle load paths.",
+      "learning": "“Elevate bicycle” is a function. Ramp, lever and screw are different ways to deliver it.",
+      "next": "Use the function structure as rows for the morphological matrix.",
       "diagram": {
         "type": "flow",
-        "title": "Fixture functions",
+        "title": "Functional decomposition",
         "tracks": [
           {
             "nodes": [
-              {
-                "title": "Locate",
-                "detail": "Seat the bracket at a repeatable position"
-              },
-              {
-                "title": "Retain",
-                "detail": "Hold it in that position during measurement"
-              },
-              {
-                "title": "Provide access",
-                "detail": "Give the probe a clear path to the measured surfaces"
-              }
+              "Receive and elevate",
+              "Position and retain",
+              "Release and enable storage"
             ]
           }
         ],
-        "caption": "Each function can be solved by more than one working principle."
+        "caption": "The carrier connects to the vehicle and transfers loads while holding the bicycle."
+      },
+      "art": {
+        "variant": "system",
+        "label": "E-bike and carrier with rear working clearance marked"
       }
     },
     {
       "method": "morphological-matrix",
-      "action": "Try a different working principle for each job and combine them into two concepts.",
-      "output": "Sketch both combinations to check how the parts fit together.",
+      "situation": "Several working principles can satisfy each function.",
+      "question": "Which combinations make four coherent carrier concepts?",
+      "action": "Combine one principle per relevant function. All four options still need a vehicle connection and load path. Check interference, bike geometry, mounting stability and how you would release the bicycle before treating a combination as feasible.",
+      "output": "Four concepts with different loading principles and enough detail to identify their uncertainties.",
+      "learning": "A modular support without a way to elevate the bike leaves the main need unresolved.",
+      "next": "Translate weaknesses of each combination into testable assumptions.",
       "diagram": {
         "type": "table",
-        "title": "Combine one principle per function",
+        "title": "Working principles",
         "columns": [
           "Function",
-          "Concept A",
-          "Concept B"
+          "Candidate principles"
         ],
         "rows": [
           [
-            "Locate",
-            "Locating pins",
-            "V-block"
+            "Elevate bicycle",
+            "Manual lift · ramp · lever · screw · gas-spring assistance"
           ],
           [
-            "Retain",
-            "Toggle clamp",
-            "Vacuum pad"
+            "Position bicycle",
+            "Wheel guides · adjustable rails · self-centering supports"
           ],
           [
-            "Provide access",
-            "Open side",
-            "Raised supports"
+            "Retain bicycle",
+            "Frame clamp · wheel restraint · adjustable straps"
+          ],
+          [
+            "Enable compact storage",
+            "Folding · telescoping · detachable modules"
           ]
         ],
-        "caption": "Each column is one combination to sketch."
+        "caption": "The four combinations below add a vehicle interface and continuous load path."
+      },
+      "concepts": [
+        {
+          "title": "A · Loading ramp",
+          "principle": "Ramp + wheel guides + frame clamp + folding ramp",
+          "advantage": "Few moving parts, bike stays on its wheels.",
+          "tradeoff": "Needs rear clearance; slope can increase force.",
+          "open": "Can users control the bike on the shortest workable ramp?",
+          "variant": "ramp"
+        },
+        {
+          "title": "B · Assisted lifting platform",
+          "principle": "Gas-spring-assisted lever + adjustable rails + wheel restraint + folding platform",
+          "advantage": "Low entry height and shorter approach.",
+          "tradeoff": "Extra parts, mass and service work.",
+          "open": "Does assistance stay controllable across bike masses?",
+          "variant": "platform"
+        },
+        {
+          "title": "C · Tilting carrier",
+          "principle": "Tilting lever + self-centering supports + frame clamp + folding frame",
+          "advantage": "Smaller lift at the point of entry.",
+          "tradeoff": "Moving centre of mass during loading.",
+          "open": "Can the supports remain stable throughout the motion?",
+          "variant": "tilt"
+        },
+        {
+          "title": "D · Modular carrier",
+          "principle": "Detachable wheel modules + local lifting lever + wheel guides + straps",
+          "advantage": "Smaller pieces to handle and store.",
+          "tradeoff": "Multiple attachments and extra handling steps.",
+          "open": "Can users load and lock each module alone?",
+          "variant": "modular"
+        }
+      ]
+    },
+    {
+      "method": "assumption-mapping",
+      "situation": "The four concepts are sketches. No concept has demonstrated compliance or validated performance.",
+      "question": "Which assumptions could overturn a decision and which have weak evidence?",
+      "action": "Rank each assumption by consequence and strength of evidence. A measured drawing can establish available travel in a mock-up. Claims about force, stability and fit still need observation across bikes and users.",
+      "output": "Test the ramp’s footprint, assisted platform force, tilt stability and modular loading force first; check geometry and compatibility across all concepts.",
+      "learning": "A plausible mechanism provides little evidence about how real users can handle it.",
+      "next": "Turn high-impact, weakly supported assumptions into rejection tests.",
+      "diagram": {
+        "type": "table",
+        "title": "Assumptions to challenge",
+        "columns": [
+          "Concept or scope",
+          "Critical assumption",
+          "Importance / evidence"
+        ],
+        "rows": [
+          [
+            "A",
+            "Users can push the bicycle up a ramp that fits the short bay.",
+            "High / weak"
+          ],
+          [
+            "B",
+            "Mechanical assistance reduces effort enough within the bay.",
+            "High / weak"
+          ],
+          [
+            "C",
+            "The tilting carrier remains stable during loading.",
+            "High / weak"
+          ],
+          [
+            "D",
+            "The detachable module stays manageable and its loading lever reduces effort.",
+            "High / weak"
+          ],
+          [
+            "All",
+            "The selected launch geometries fit and can be retained.",
+            "High / unverified"
+          ]
+        ],
+        "caption": "Importance reflects the effect of being wrong. Evidence remains weak or absent in this illustrative case."
       }
     },
     {
-      "method": "tjalve",
-      "title": "Concept generation",
-      "action": "Sketch where the supports and clamp go, which way the forces act and how the probe reaches the bracket.",
-      "output": "Move the toggle clamp clear of the probe path. Check whether the vacuum pad can seat the bracket repeatably.",
+      "method": "killer-experiments",
+      "situation": "The team can learn with low-cost rigs and mock-ups before commissioning detailed prototypes.",
+      "question": "What finding would make us stop or revise a concept?",
+      "action": "Use a controlled rig, representative ballast and simulated parking bays. Record peak handling force and usable rear clearance, and check stability in representative loading positions. Use the provisional 80 N and 0.90 m limits. The table contains simulated demonstration data only.",
+      "output": "Advance B for concept comparison. A misses the short-bay gate, C needs stability work, and D needs a lower-effort loading principle. This is a simulated screen, with transport and fit gates still open.",
+      "learning": "A favourable early trial addresses the specific uncertainty tested. It leaves retention, durability and broad user suitability to verify.",
+      "next": "Apply the screen before using the Pugh Matrix, and revisit assumptions if the operating scenario changes.",
       "diagram": {
-        "type": "fixture-layouts",
-        "title": "Sketch the two layouts",
-        "layouts": [
-          {
-            "position": "pins",
-            "label": "A · Pins and toggle clamp",
-            "detail": "The clamp sits above the part in this view, clear of the probe path."
-          },
-          {
-            "position": "vacuum",
-            "label": "B · V-block and vacuum pad",
-            "detail": "Raised supports give probe clearance. Check whether the part seats consistently."
-          }
+        "type": "table",
+        "title": "Simulated demonstration results",
+        "columns": [
+          "Concept / assumption",
+          "Setup and measurement",
+          "Provisional rejection rule · consequence"
         ],
-        "caption": "Schematic top views. In both sketches the probe approaches from the right."
+        "rows": [
+          [
+            "A · force and space",
+            "Adjustable ramp; force gauge and bay markers: 72 N, 1.50 m required.",
+            "Reject short-bay use above 80 N or 0.90 m · A misses clearance."
+          ],
+          [
+            "B · assistance",
+            "Assisted platform mock-up; force and envelope: 54 N, 0.85 m.",
+            "Reject above 80 N or 0.90 m · advance B for further verification."
+          ],
+          [
+            "C · stability",
+            "Restrained full-scale tilt mock-up; observe supports during loading: one support lifts.",
+            "Reject the current principle if a support lifts · revise C."
+          ],
+          [
+            "D · loading effort",
+            "One detachable module with lever; gauge reads 112 N in the mock-up.",
+            "Reject above 80 N · revisit the loading aid for D."
+          ]
+        ],
+        "caption": "All figures and observations are fictional. Follow-up should include different user capabilities and bike geometries."
+      },
+      "art": {
+        "variant": "experiment",
+        "label": "Concept sketch of an e-bike carrier with ramp, assisted platform, tilt or detachable module"
       }
     },
     {
       "method": "pugh-matrix",
-      "action": "Compare both concepts with the screw-fastened fixture. In this example, a bench check ruled out the vacuum concept on repeatability.",
-      "output": "Prototype the toggle-clamp concept. Verify loading time, repeatability and probe access before selecting it.",
+      "situation": "The team compares concepts with a conventional towbar carrier. The simulated screen now supplies information missing from the first review.",
+      "question": "Which concept deserves the next development investment, and when would that choice change?",
+      "action": "Screen mandatory constraints first. B is the only concept to clear the demonstrated loading screen. A, C and D remain in the comparison to show their trade-offs, but are ineligible under the simulated short-bay results. Transport retention, compatibility and durability are open for every concept.",
+      "output": "Provisionally advance B to validate handling, retention, fit and durability. Keep A as an alternative if the short-bay need is revised.",
+      "learning": "Sensitivity: before the short-bay trial, A and D each score +1 on known preferences. Double ease of use and A leads 2 to 0; double storage instead and D leads 2 to 1. Treat unknowns separately. If 1.50 m clearance is acceptable, A re-enters and its simpler mechanism and lower cost risk warrant another comparison.",
+      "next": "Use the provisional B choice to investigate cost and complexity while keeping loading performance as a gate.",
       "diagram": {
         "type": "table",
-        "title": "What goes forward?",
+        "title": "Preference comparison against the conventional carrier",
         "columns": [
-          "Concept",
-          "Evidence and decision"
+          "Criterion",
+          "A",
+          "B",
+          "C",
+          "D"
         ],
         "rows": [
           [
-            "Screw fixture",
-            "Keep as the reference for repeatability and loading time."
+            "Loading effort",
+            "+",
+            "+",
+            "+",
+            "0"
           ],
           [
-            "A · Toggle clamp",
-            {
-              "text": "Prototype and measure loading time, repeatability and access.",
-              "selected": true
-            }
+            "Ease of use",
+            "+",
+            "+",
+            "0",
+            "−"
           ],
           [
-            "B · Vacuum pad",
-            "Bench check fell outside the repeatability limit."
+            "Carrier mass",
+            "−",
+            "−",
+            "0",
+            "+"
+          ],
+          [
+            "Storage",
+            "0",
+            "−",
+            "−",
+            "+"
+          ],
+          [
+            "Manufacturing complexity",
+            "0",
+            "−",
+            "−",
+            "−"
+          ],
+          [
+            "Estimated cost",
+            "0",
+            "−",
+            "−",
+            "0"
+          ],
+          [
+            "Compatibility",
+            "0",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "Serviceability",
+            "0",
+            "−",
+            "0",
+            "+"
+          ],
+          [
+            "Known subtotal",
+            "+1",
+            "−3",
+            "−2",
+            "+1"
           ]
         ],
-        "caption": "Screen the failed concept before comparing preferences against the reference."
+        "caption": "+ / 0 / − = better / similar / worse than reference; ? = unresolved. Unweighted illustrative totals exclude unknown cells and never override the gate screen."
+      }
+    },
+    {
+      "method": "value-engineering",
+      "situation": "B reduces loading effort in the simulated case but adds a linkage, moving parts and possible weight.",
+      "question": "How can the team preserve its functions with fewer resources?",
+      "action": "Map each part and operation to elevation, guidance, retention or transfer of load. Explore integrated guides, a standard assistance element, fewer assembly operations, accessible wear parts and a lighter structure. Compare materials, estimated cost and service effort at concept level.",
+      "output": "Original ramp brief → independent loading need → requirements → functions → four concepts → simulated evidence → provisional assisted platform. The ramp remains viable if the parking-space assumption changes.",
+      "learning": "The methods make trade-offs visible and support engineering judgement. They leave the choice with the team.",
+      "next": "Before detailed engineering, validate force and clearance with users, confirm vehicle and bike fit, verify stability, retention and durability, and update cost and assembly estimates. Revisit the concept if the evidence changes.",
+      "diagram": {
+        "type": "table",
+        "title": "Refine the provisional lift platform",
+        "columns": [
+          "Essential function",
+          "Concept-level refinement",
+          "Check"
+        ],
+        "rows": [
+          [
+            "Elevate bicycle",
+            "Standard assistance element and fewer unique linkage parts",
+            "Force, assembly time and supplier estimate"
+          ],
+          [
+            "Position and retain",
+            "Integrate guides with the support if tolerances allow",
+            "Fit, retention and service access"
+          ],
+          [
+            "Transfer loads",
+            "Compare a folded steel member with a lighter section",
+            "Mass, stiffness, transport and fatigue tests"
+          ]
+        ],
+        "caption": "Keep the work at concept level. Specify parts and tolerances after the critical performance is verified."
       }
     }
   ]

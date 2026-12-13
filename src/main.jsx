@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
 import Demo from './components/Demo.jsx';
+import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
 import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
@@ -100,8 +101,8 @@ function Home() {
       </a>
     </div>
     <a className="demo-entry" href="/demo" data-category="Define functions">
-      <span className="sketch-tile"><TechnicalSketch name="demo" /></span>
-      <span className="demo-entry-copy"><strong>{text.demo}</strong><span>{demo.linkDescription}</span></span>
+      <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch /></span>
+      <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
     <section id="about" className="about-section" aria-labelledby="about-title">

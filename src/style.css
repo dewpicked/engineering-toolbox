@@ -486,3 +486,36 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 @media (prefers-reduced-motion: reduce) {
   .entry, .method-card, .demo-entry { transition: none; }
 }
+
+.bike-carrier-sketch { display: block; width: min(100%, 250px); height: auto; color: var(--sketch-ink); }
+.demo-entry .demo-entry-sketch { width: 108px; height: 54px; }
+.demo-entry-sketch .bike-carrier-sketch { width: 98px; }
+.demo-explanation { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.demo-explanation > div { flex: 1 1 16rem; }
+.demo-explanation > .bike-carrier-sketch { flex: 0 1 220px; margin-inline: auto; }
+.demo-slide h4, .demo-slide h5, .demo-concept dt { font-weight: 700; }
+.demo-slide h4 { margin: .55rem 0 .25rem; }
+.demo-slide h5 { margin-bottom: .45rem; }
+.demo-worked, .demo-takeaways { margin-top: .9rem; }
+.demo-exhibit, .demo-concept {
+  margin-top: .75rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+}
+.demo-exhibit summary { min-height: 36px; cursor: pointer; color: var(--sketch-accent); font-weight: 700; }
+.demo-exhibit .method-diagram { margin-top: .45rem; padding: 0; border: 0; }
+.demo-exhibit .method-diagram h5 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.demo-concept-grid, .demo-takeaways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.demo-concept .bike-carrier-sketch { margin-inline: auto; }
+.demo-concept dl { display: grid; gap: .4rem; margin-top: .5rem; font-size: .85rem; }
+.demo-concept dd { color: var(--muted); line-height: 1.45; }
+.demo-slide .demo-output h4 { margin-top: 0; }
+@media (max-width: 620px) {
+  .demo-concept-grid, .demo-takeaways { grid-template-columns: minmax(0, 1fr); }
+  .demo-entry .demo-entry-sketch { width: 80px; }
+  .demo-entry-sketch .bike-carrier-sketch { width: 72px; }
+  .demo-exhibit .diagram-table th, .demo-exhibit .diagram-table td { min-width: 7rem; }
+}
+.demo-step-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-bottom: .75rem; font-size: .85rem; font-weight: 650; }
+.demo-step-picker select { min-width: 0; max-width: 100%; min-height: 42px; padding: 5px 8px; border: 1px solid var(--field-line); border-radius: var(--control-radius); background: var(--surface); }
