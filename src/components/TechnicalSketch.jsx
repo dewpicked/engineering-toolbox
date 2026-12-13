@@ -41,11 +41,14 @@ const accents = {
 };
 
 export default function TechnicalSketch({ name }) {
-  return <svg className="technical-sketch" viewBox="0 0 64 54" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <path d={sketches[name]} stroke="currentColor" />
-    <path className="sketch-accent" d={accents[name]} strokeWidth="2" />
+  return <svg className="technical-sketch" viewBox="0 0 128 54" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <g transform="translate(11 0) scale(1.65 1)">
+      <path d={sketches[name]} stroke="currentColor" />
+      <path className="sketch-accent" d={accents[name]} />
+
     {name === 'assumption-mapping' && <g fill="currentColor">
       <circle cx="27" cy="36" r="1.7" /><circle cx="42" cy="18" r="1.7" /><circle cx="49" cy="38" r="1.7" />
-    </g>}
+      </g>}
+    </g>
   </svg>;
 }

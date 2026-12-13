@@ -125,7 +125,7 @@ function Library() {
   }
 
   return <>
-    <header className="page-heading"><h1>{text.library}</h1></header>
+    <header className="page-heading library-heading"><h1>{text.library}</h1></header>
     <div className="library-views" role="group" aria-label={text.views}>
       <button type="button" aria-pressed={view === 'core'} onClick={() => updateFilters({ view: 'core' })}>{text.coreView}</button>
       <button type="button" aria-pressed={view === 'all'} onClick={() => updateFilters({ view: 'all' })}>{text.allView}</button>

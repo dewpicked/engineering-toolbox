@@ -352,3 +352,92 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
 @media (max-width: 620px) {
   .essentials { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
+
+/* A quiet drafting palette shared by the library, recommendations and method headings. */
+:root {
+  background: #f8f6f1;
+  --sketch-ink: #466476;
+  --sketch-accent: #38586e;
+  --sketch-paper: #edf2f5;
+}
+[data-category="Understand needs"] {
+  --sketch-ink: #416c64;
+  --sketch-accent: #2f6156;
+  --sketch-paper: #e8f1ed;
+}
+[data-category="Define functions"] {
+  --sketch-ink: #48667c;
+  --sketch-accent: #355a76;
+  --sketch-paper: #eaf0f5;
+}
+[data-category="Generate concepts"] {
+  --sketch-ink: #876630;
+  --sketch-accent: #75551b;
+  --sketch-paper: #f5eddc;
+}
+[data-category="Reduce uncertainty"] {
+  --sketch-ink: #885a4c;
+  --sketch-accent: #77463a;
+  --sketch-paper: #f5eae4;
+}
+[data-category="Evaluate and refine"] {
+  --sketch-ink: #6b5c82;
+  --sketch-accent: #5c4975;
+  --sketch-paper: #f0ebf5;
+}
+.sketch-tile {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 42px;
+  color: var(--sketch-ink);
+  background: var(--sketch-paper);
+  border-radius: 6px;
+}
+.technical-sketch { display: block; width: 64px; height: 32px; }
+.technical-sketch path { vector-effect: non-scaling-stroke; stroke-width: 1.15px; }
+.technical-sketch .sketch-accent { stroke: var(--sketch-accent); stroke-width: 1.45px; }
+.card-grid { gap: .75rem; }
+.method-card:not(.objective-card) {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dcdedb;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.method-card .method-illustration {
+  width: 100%;
+  height: 78px;
+  border-radius: 0;
+}
+.method-illustration .technical-sketch { width: min(144px, 85%); height: 60px; }
+.method-card-copy { padding: .65rem .85rem .75rem; }
+.method-card-copy :is(h2,h3) { font-size: 1.0625rem; line-height: 1.22; }
+.method-card-copy :is(h2,h3) span, .method-category { color: var(--sketch-accent); }
+.method-card-copy p { margin-top: .3rem; font-size: .875rem; line-height: 1.42; }
+.method-card-copy .method-category { margin-top: .25rem; font-size: .75rem; line-height: 1.3; }
+.method-heading .eyebrow { color: var(--sketch-accent); }
+.method-heading .sketch-tile { float: right; margin-left: .75rem; }
+.entry .sketch-tile { margin-bottom: .65rem; }
+.demo-entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem; }
+.demo-entry-copy { display: grid; gap: .15rem; }
+.demo-entry-copy strong, .demo-entry-arrow { color: var(--blue); }
+.demo-entry:hover strong { text-decoration: underline; }
+@media (hover: hover) {
+  .method-card:not(.objective-card):hover {
+    border-color: var(--sketch-ink);
+    box-shadow: 0 3px 9px #20252a12;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .method-card:not(.objective-card):hover { transform: translateY(-2px); }
+}
+
+.library-heading { margin-block: 0 .75rem; }
+.library-heading h1 { margin: 0; font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.library-heading ~ .search-panel { padding-block: .5rem; }
+.library-status { margin-bottom: .5rem; }
+@media (min-width: 851px) {
+  main.shell:has(.library-heading) { padding-top: 20px; }
+}
