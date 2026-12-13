@@ -30,9 +30,27 @@
     "copy": "Copy prompt",
     "copied": "Copied to clipboard.",
     "copyError": "Select the prompt text to copy it manually.",
-    "sections": {"purpose":"Purpose","when":"When to use","inputs":"Required input","steps":"Step-by-step instructions","example":"Practical engineering example","output":"Expected output","pitfalls":"Common pitfalls","prompt":"Microsoft Copilot prompt","references":"References"},
-    "diagram": {"why":"Why?","how":"How?","table":"scrollable table","highlighted":"Highlighted","actuator":"Actuator","jaw":"Jaw structure"},
-    "categories": {}
+    "sections": {
+      "purpose": "Purpose",
+      "when": "When to use",
+      "inputs": "Required input",
+      "steps": "Step-by-step instructions",
+      "example": "Practical engineering example",
+      "output": "Expected output",
+      "pitfalls": "Common pitfalls",
+      "prompt": "Microsoft Copilot prompt",
+      "references": "References"
+    },
+    "diagram": {
+      "why": "Why?",
+      "how": "How?",
+      "table": "scrollable table",
+      "highlighted": "Highlighted",
+      "actuator": "Actuator",
+      "jaw": "Jaw structure"
+    },
+    "categories": {},
+    "relatedMethod": "See also"
   },
   "sv": {
     "skip": "Hoppa till innehållet",
@@ -65,8 +83,32 @@
     "copy": "Kopiera instruktionen",
     "copied": "Kopierat till urklipp.",
     "copyError": "Markera texten och kopiera den manuellt.",
-    "sections": {"purpose":"Syfte","when":"När metoden passar","inputs":"Underlag som behövs","steps":"Gör så här","example":"Praktiskt konstruktionsexempel","output":"Förväntat resultat","pitfalls":"Vanliga fallgropar","prompt":"Instruktion för Microsoft Copilot","references":"Referenser"},
-    "diagram": {"why":"Varför?","how":"Hur?","table":"rullningsbar tabell","highlighted":"Markerad","actuator":"Manöverdon","jaw":"Käftstruktur"},
-    "categories": {"Understand needs":"Förstå behoven","Define functions":"Definiera funktioner","Generate concepts":"Ta fram koncept","Reduce uncertainty":"Minska osäkerhet","Evaluate and refine":"Utvärdera och förbättra"}
+    "sections": {
+      "purpose": "Syfte",
+      "when": "När metoden passar",
+      "inputs": "Underlag som behövs",
+      "steps": "Gör så här",
+      "example": "Praktiskt konstruktionsexempel",
+      "output": "Förväntat resultat",
+      "pitfalls": "Vanliga fallgropar",
+      "prompt": "Instruktion för Microsoft Copilot",
+      "references": "Referenser"
+    },
+    "diagram": {
+      "why": "Varför?",
+      "how": "Hur?",
+      "table": "rullningsbar tabell",
+      "highlighted": "Markerad",
+      "actuator": "Manöverdon",
+      "jaw": "Käftstruktur"
+    },
+    "categories": {
+      "Understand needs": "Förstå behoven",
+      "Define functions": "Definiera funktioner",
+      "Generate concepts": "Ta fram koncept",
+      "Reduce uncertainty": "Minska osäkerhet",
+      "Evaluate and refine": "Utvärdera och förbättra"
+    },
+    "relatedMethod": "Se även"
   }
 }

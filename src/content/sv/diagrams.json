@@ -282,36 +282,46 @@
     "caption": "Placera påståenden efter konsekvens och styrkan i beläggen. Börja med osäkra påståenden som kan ändra beslutet."
   },
   "pugh-matrix": {
-    "title": "Jämför lock mot ett referenskoncept",
+    "title": "Viktad jämförelse av lockkoncept",
     "type": "table",
     "columns": [
       "Kriterium",
+      "Vikt (poäng)",
       "Skruvat lock · referens",
-      "Verktygsfritt lock"
+      "Verktygsfritt lock",
+      "Viktat bidrag"
     ],
     "rows": [
       [
         "Servicetid",
+        "20",
         "0 · referens",
-        "+ · snabbare åtkomst"
+        "+ · snabbare åtkomst",
+        "+20"
       ],
       [
         "Motstånd mot oavsiktlig öppning",
+        "45",
         "0 · referens",
-        "− · spärren kan stötas till"
+        "− · spärren kan stötas till",
+        "−45"
       ],
       [
         "Yttermått",
+        "15",
         "0 · referens",
-        "0 · samma yttermått"
+        "0 · samma yttermått",
+        "0"
       ],
       [
         "Livslängd i cykler",
+        "20",
         "0 · referens",
-        "? · prov behövs"
+        "? · prov behövs",
+        "−20…+20"
       ]
     ],
-    "caption": "Plus betyder bättre, noll lika och minus sämre än referensen. Frågetecknet visar att underlag saknas."
+    "caption": "Vikterna summerar till 100. Multiplicera bedömningen med vikten. Det skruvade referenslocket får 0. Kända bidrag ger −25. Den oprövade livslängden ger ett möjligt totalintervall på −45 till −5."
   },
   "dfma": {
     "title": "Lösa distanser och formgjutna distansbossar",

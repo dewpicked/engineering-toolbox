@@ -245,6 +245,7 @@
       "Identify mandatory constraints and their authority before ranking preferences.",
       "Agree comparison criteria and a scoring scale with decision owners.",
       "Rank discretionary requirements and record dependencies and disputed scores.",
+      "For a weighted concept comparison, describe a credible low-to-high performance range for each criterion. Ask stakeholders which improvement across those ranges matters most, then allocate 100 points across the criteria. Document the reasons and agree weights before seeing the concept scores.",
       "Check sensitivity to the weights and document the decision rationale."
     ],
     "example": "A portable pump must fit the specified envelope. Beyond that constraint, the team ranks one-handed carrying higher than a further reduction in refill time.",
@@ -533,28 +534,36 @@
     "id": "pugh-matrix",
     "title": "Pugh Matrix",
     "category": "Evaluate and refine",
-    "purpose": "Compare concepts against a reference using agreed criteria and visible reasoning.",
+    "purpose": "Compare concepts against a reference using agreed criteria. Use the weighted variant when the criteria differ in importance.",
     "when": "When several concepts are defined well enough for relative comparison but precise estimates are unavailable.",
     "inputs": [
       "Comparable concept descriptions",
-      "Decision criteria and a credible reference concept"
+      "Decision criteria and a credible reference concept",
+      "Mandatory thresholds and, for the weighted variant, agreed criteria weights and their rationale"
     ],
     "steps": [
-      "Screen concepts against hard constraints.",
-      "Choose a credible datum and agree on the criteria.",
-      "Rate each viable concept better, same or worse than the datum per criterion, recording evidence and unknowns.",
-      "Review patterns, combine strengths and reassess with a different datum if the conclusion is sensitive."
+      "Screen concepts against mandatory thresholds before scoring. If compliance is unknown, record it as unverified and resolve it before selecting the concept.",
+      "Choose a credible reference concept (datum) and agree on the criteria and the performance difference that counts as better or worse.",
+      "For the weighted variant, agree weights before rating concepts. Ask stakeholders which improvements over a meaningful performance range matter most. Allocate 100 points among the criteria and record the rationale. Use Requirements Prioritisation to structure the discussion.",
+      "Rate each viable concept against the datum using +1 for better, 0 for comparable and −1 for worse. Record evidence and mark unknowns as ?.",
+      "For a weighted comparison, multiply each rating by its criterion weight and add the contributions. Show unknowns separately. If the range of possible ratings could change the decision, collect evidence before drawing a conclusion.",
+      "Check whether reasonable alternative weights change the ranking. If the result depends on the weights or datum, document the trade-off and consider testing or combining strengths."
     ],
-    "example": "A tool-free cover improves service time over the current screw-fastened cover but worsens accidental opening resistance. The team investigates a secondary retention feature.",
-    "output": "A comparison matrix with rationale, unresolved criteria and candidates for refinement.",
+    "example": "A tool-free cover is quicker to service but less resistant to accidental opening than the screw-fastened reference. Both meet the mandatory opening-resistance threshold, and the team gives extra resistance more weight than service time. The known weighted contributions add to −25 points. Cycle life is untested, so its possible contribution is −20 to +20 and the total could be −45 to −5. If service time gains 10 weight points at the expense of opening resistance, the range becomes −25 to +15. The team tests cycle life and investigates a secondary retention feature.",
+    "output": "A comparison matrix with reasons for the ratings and any weights, outstanding evidence and a sensitivity check where weights are used.",
     "pitfalls": [
       "Treating the tally as an automatic winner",
-      "Scoring unknown performance as equal"
+      "Scoring unknown performance as equal",
+      "Changing weights to favour a preferred concept",
+      "Counting substantially overlapping criteria twice",
+      "Allowing a high score to outweigh a failed mandatory requirement"
     ],
-    "prompt": "Build a Pugh matrix for [concepts] relative to [datum] using [criteria]. Explain each rating, distinguish unknowns from equal scores and suggest combinations worth exploring.",
+    "prompt": "Build a Pugh matrix for [concepts] relative to [datum]. Screen against [mandatory requirements], then use [criteria and agreed weights] to rate viable concepts. Explain each −1, 0 or +1 rating. Mark unknowns as ? and show how they affect the possible total. If weights are missing, propose a way to agree them before scoring. Check plausible alternative weights and flag any ranking changes.",
     "references": [
-      "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering, Addison-Wesley, 1991."
-    ]
+      "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering, Addison-Wesley, 1991.",
+      "NASA Systems Engineering Handbook, §6.8 Decision Analysis, for mandatory criteria and weighted trade-off matrices."
+    ],
+    "relatedMethod": "requirements-prioritisation"
   },
   {
     "id": "design-to-cost",

@@ -21,7 +21,8 @@ function CopyPrompt({ prompt }) {
 }
 
 export default function MethodDetail({ method }) {
-  const { text, diagrams } = useLocale();
+  const { text, diagrams, methods } = useLocale();
+  const related = methods.find(entry => entry.id === method.relatedMethod);
   const sections = Object.entries(text.sections);
   return <>
     <a className="back" href="/methods">← {text.library}</a>
@@ -42,6 +43,9 @@ export default function MethodDetail({ method }) {
             <h2>{title}</h2>
             {key === 'prompt' ? <CopyPrompt key={value} prompt={value} /> :
               Array.isArray(value) ? <List>{value.map(item => <li key={item}>{item}</li>)}</List> : <p>{value}</p>}
+            {key === 'steps' && related && <p className="related-method">
+              {text.relatedMethod} <a href={'/methods/' + related.id}>{related.title}</a>
+            </p>}
             {key === 'example' && diagrams[method.id] && <MethodDiagram diagram={diagrams[method.id]} methodId={method.id} />}
           </section>;
         })}

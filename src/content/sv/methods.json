@@ -197,6 +197,7 @@
       "Fastställ obligatoriska krav och vem som äger dem.",
       "Enas om jämförelsekriterier och skala.",
       "Rangordna önskemål och dokumentera beroenden och oenighet.",
+      "Inför en viktad konceptjämförelse, beskriv ett trovärdigt prestandaintervall för varje kriterium. Fråga intressenterna vilken förbättring från låg till hög nivå som betyder mest. Fördela 100 poäng mellan kriterierna, dokumentera skälen och enas innan ni ser konceptens poäng.",
       "Kontrollera känsligheten för vikterna och dokumentera beslutets grund."
     ],
     "example": "En portabel pump måste rymmas inom angivna mått. Bland önskemålen rankas enhandsbärande före snabbare påfyllning.",
@@ -429,25 +430,31 @@
   },
   "pugh-matrix": {
     "title": "Pugh-matris",
-    "purpose": "Jämför koncept mot en referens med gemensamma kriterier och spårbara motiveringar.",
+    "purpose": "Jämför koncept mot en referens med gemensamma kriterier. Använd den viktade varianten när kriterierna är olika viktiga.",
     "when": "När koncepten går att jämföra relativt men precisa uppskattningar saknas.",
     "inputs": [
       "Jämförbara konceptbeskrivningar",
-      "Kriterier och ett trovärdigt referenskoncept"
+      "Kriterier och ett trovärdigt referenskoncept",
+      "Obligatoriska gränsvärden och, för den viktade varianten, överenskomna kriterievikter med motivering"
     ],
     "steps": [
-      "Grovsortera mot absoluta krav.",
-      "Välj referens och enas om kriterier.",
-      "Bedöm bättre, lika eller sämre per kriterium. Notera belägg och okända resultat.",
-      "Granska mönstret, kombinera styrkor och pröva annan referens om slutsatsen är känslig."
+      "Sålla mot obligatoriska gränsvärden före poängsättning. Markera okänd kravuppfyllelse som ej verifierad och utred den innan konceptet väljs.",
+      "Välj ett trovärdigt referenskoncept. Enas om kriterierna och hur stor prestandaskillnad som räknas som bättre eller sämre.",
+      "I den viktade varianten enas ni om vikterna innan ni bedömer koncepten. Diskutera med intressenterna vilka förbättringar över ett relevant prestandaintervall som betyder mest. Fördela 100 poäng mellan kriterierna och dokumentera motiveringen. Använd Kravprioritering som stöd.",
+      "Bedöm varje genomförbart koncept mot referensen med +1 för bättre, 0 för likvärdigt och −1 för sämre. Notera belägg och markera okända värden med ?.",
+      "I den viktade varianten multiplicerar ni varje bedömning med kriteriets vikt och summerar bidragen. Redovisa okända värden separat. Om möjliga utfall för en okänd bedömning kan ändra beslutet behöver ni mer underlag.",
+      "Pröva om rimliga alternativa vikter ändrar rangordningen. Om slutsatsen är känslig för vikterna eller referensen, dokumentera avvägningen och överväg att testa eller kombinera styrkor."
     ],
-    "example": "Ett verktygsfritt servicelock förbättrar servicetiden men kan öppnas oavsiktligt lättare än ett skruvat lock. Gruppen undersöker en extra spärr.",
-    "output": "En jämförelsematris med motiveringar, osäkerheter och koncept att utveckla.",
+    "example": "Ett verktygsfritt lock går snabbare att serva men öppnas lättare oavsiktligt än det skruvade referenslocket. Båda klarar minimikravet på motstånd mot oavsiktlig öppning. Gruppen viktar extra motstånd högre än kort servicetid. Kända viktade bidrag summerar till −25 poäng. Cykellivslängden är oprövad, så bidraget kan ligga mellan −20 och +20. Totalen kan därmed bli −45 till −5. Om servicetid får 10 viktpoäng på bekostnad av öppningsmotståndet blir intervallet −25 till +15. Gruppen provar livslängden och undersöker en extra spärr.",
+    "output": "En jämförelsematris med motiverade bedömningar och eventuella vikter, öppna frågor och en känslighetsanalys när vikter används.",
     "pitfalls": [
       "Kora en vinnare enbart på poängsumman",
-      "Sätta okända resultat som lika"
+      "Sätta okända resultat som likvärdiga",
+      "Ändra vikter för att gynna ett favoritkoncept",
+      "Dubbelräkna kriterier som mäter samma sak",
+      "Låta en hög totalpoäng väga upp ett underkänt obligatoriskt krav"
     ],
-    "prompt": "Skapa en Pugh-matris för [koncept] mot [referens] med [kriterier]. Motivera varje betyg, skilj okända resultat från lika resultat och föreslå kombinationer att undersöka."
+    "prompt": "Skapa en Pugh-matris för [koncept] mot [referens]. Sålla mot [obligatoriska krav] och bedöm kvarvarande koncept med [kriterier och överenskomna vikter]. Motivera varje −1, 0 eller +1. Markera okända värden med ? och visa hur de påverkar möjlig totalpoäng. Om vikter saknas, föreslå hur gruppen kan enas om dem före bedömningen. Pröva alternativa vikter och markera ändrad rangordning."
   },
   "design-to-cost": {
     "title": "Konstruktion mot målkostnad",

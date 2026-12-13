@@ -139,16 +139,46 @@
     "caption": "Place each claim by the consequence of being wrong and the strength of the evidence. Start with claims that could change the decision and have little supporting evidence."
   },
   "pugh-matrix": {
-    "title": "Compare cover designs against a datum",
+    "title": "Weighted comparison of cover concepts",
     "type": "table",
-    "columns": ["Criterion", "Screw-fastened cover · datum", "Tool-free cover"],
-    "rows": [
-      ["Service time", "0 · reference", "+ · quicker access"],
-      ["Resistance to accidental opening", "0 · reference", "− · latch can be bumped"],
-      ["Envelope", "0 · reference", "0 · same envelope"],
-      ["Cycle life", "0 · reference", "? · test needed"]
+    "columns": [
+      "Criterion",
+      "Weight (points)",
+      "Screw-fastened cover · datum",
+      "Tool-free cover",
+      "Weighted contribution"
     ],
-    "caption": "Use + for better, 0 for same and − for worse relative to the datum. The question mark shows where the team still needs evidence."
+    "rows": [
+      [
+        "Service time",
+        "20",
+        "0 · reference",
+        "+ · quicker access",
+        "+20"
+      ],
+      [
+        "Resistance to accidental opening",
+        "45",
+        "0 · reference",
+        "− · latch can be bumped",
+        "−45"
+      ],
+      [
+        "Envelope",
+        "15",
+        "0 · reference",
+        "0 · same envelope",
+        "0"
+      ],
+      [
+        "Cycle life",
+        "20",
+        "0 · reference",
+        "? · test needed",
+        "−20…+20"
+      ]
+    ],
+    "caption": "Weights total 100. Multiply each rating by its weight. The screw-fastened reference scores 0. Known contributions total −25. The untested cycle-life rating gives a possible total of −45 to −5."
   },
   "dfma": {
     "title": "Loose spacers versus moulded bosses",
