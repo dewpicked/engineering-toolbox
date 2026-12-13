@@ -343,14 +343,6 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .method-category { display: block; margin-top: .25rem; font-size: .78rem; color: var(--blue); }
 .objective-grid { max-width: 46rem; border-top: 1px solid var(--line); }
 .recommendations + .recommendations { margin-top: 2rem; }
-.featured-method {
-  max-width: 40rem;
-  padding: 1rem 1.15rem;
-  border-left: 3px solid var(--blue);
-  border-bottom: 0;
-  background: var(--wash);
-}
-.featured-method h3 { font-size: 1.25rem; color: var(--blue); }
 
 .method-jumps {
   display: flex;
@@ -437,6 +429,20 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .method-card-copy :is(h2,h3) span, .method-category { color: var(--sketch-accent); }
 .method-card-copy p { margin-top: .3rem; font-size: .875rem; line-height: 1.42; }
 .method-card-copy .method-category { margin-top: .25rem; font-size: .75rem; line-height: 1.3; }
+.featured-method {
+  display: grid;
+  grid-template-columns: min(25%, 180px) minmax(0, 1fr);
+  max-width: 40rem;
+  min-height: 130px;
+}
+.featured-method .method-illustration { height: 100%; }
+.featured-method .method-card-copy { align-self: center; padding: 1rem clamp(.8rem, 2.5vw, 1.4rem); }
+.featured-method .method-card-copy h3 { font-size: 1.125rem; }
+@media (max-width: 620px) {
+  .featured-method { min-height: 108px; }
+  .featured-method .method-card-copy { padding-block: .8rem; }
+}
+
 .method-heading .eyebrow { color: var(--sketch-accent); }
 .method-heading .sketch-tile { float: right; margin-left: .75rem; }
 .entry .sketch-tile { margin-bottom: .65rem; }
