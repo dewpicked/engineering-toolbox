@@ -1,0 +1,51 @@
+// Each drawing uses the same drafting scale and the category ink of its host.
+const sketches = {
+  'needs-analysis': 'M8 16h26v27H8z M13 22h15m-15 6h12m-12 6h8 M43 15a9 9 0 1 1 0 18a9 9 0 0 1 0-18m6 16 9 10',
+  'stakeholder-analysis': 'M32 17a6 6 0 1 0 0 .1m-6 7h12l4 9H22z M13 34a4 4 0 1 0 0 .1m42 0a4 4 0 1 0 0 .1m-9 12h10M4 46h13m2-18 5-7m16 0 5 7m-28 11h29',
+  'user-scenarios': 'M6 38h52M11 38v-9h9v9m8 0V20h9v18m8 0V12h9v26M12 21l17-10 14-4m-6-2 6 2-3 5',
+  'requirements-development': 'M16 9h30v39H16z M22 20l2 2 4-5m-6 13 2 2 4-5m-6 13 2 2 4-5m4-17h8m-8 10h8m-8 10h8M9 10v37m-3-33 3-4 3 4m-6 29 3 4 3-4',
+  'requirements-prioritisation': 'M10 44h44M16 40V26h8v14m8 0V19h8v21m8 0V10h8v30M12 19l17-9m-6-1 6 1-2 5',
+  'pairwise-comparison-chart': 'M12 10h39v39H12z M25 10v39m13-39v39M12 23h39M12 36h39m1-24 0 0M15 13l6 6m7 7 6 6m7 7 6 6m-20-26 3 2 4-6m7 15 3 2 4-6',
+  'functional-analysis': 'M5 24h13v13H5zm23 0h13v13H28zm23 0h9v13h-9zM18 30h10m-4-3 4 3-4 3m17-3h10m-4-3 4 3-4 3M35 24V10h18v8m-3-4 3 4 3-4',
+  'black-box': 'M19 15h27v29H19z M4 29h15m-5-4 5 4-5 4m32-4h14m-5-4 5 4-5 4',
+  'transparent-box': 'M14 13h37v33H14z M3 29h17m4-5h7v10h-7zm12 0h7v10h-7zM31 29h5m7 0h18m-5-4 5 4-5 4m-36-8 4 4-4 4',
+  'fast-diagram': 'M6 23h12v13H6zm20 0h12v13H26zm20 0h12v13H46zM18 29h8m12 0h8M12 15h40m-5-4 5 4-5 4M52 44H12m5-4-5 4 5 4',
+  scamper: 'M12 17l20-8 19 8-19 8z M12 17v21l20 9 19-9V17M32 25v22M9 12a12 12 0 0 1 12-6m-6-3 6 3-4 4m39 24a13 13 0 0 1-10 13m6 2-6-2 3-5',
+  tjalve: 'M6 43h22m8 0h22M9 40V28h11v12m20 0V28h11v12M14 15h9v8h-9z M50 20h9v8h-9zm-32 4v4m32-4h-5m-10-12v32',
+  brainwriting: 'M7 16h15v19H7zm18 4h15v19H25zm18 4h15v19H43zM10 22h8m-8 5h6m12-1h8m-8 5h6m12-1h8m-8 5h6M16 43h25m-5-4 5 4-5 4',
+  'morphological-matrix': 'M8 10h48v38H8zM24 10v38m16-38v38M8 23h48M8 35h48M16 17l16 12 16 12',
+  'assumption-mapping': 'M10 9v38h46M33 10v37M10 28h46M21 19h0m6 17h0m15-18h0m7 20h0M18 19a3 3 0 1 0 6 0a3 3 0 0 0-6 0m-8-7 0-3 3 3',
+  'killer-experiments': 'M9 46h46M15 46V16h34v30m-17-30v9m-4-4 4 4 4-4M25 29h14v9H25zM21 28v12h22V28m-25-16h28m-24-5h20',
+  'pugh-matrix': 'M7 11h50v36H7z M24 11v36m16-36v36M7 23h50M7 35h50m21-6h8m-4-4v8m13-4h7m-25 12h9m11 0h7m-3-4v8',
+  'design-to-cost': 'M10 43h46M16 39V26h8v13m8 0V21h8v18m8 0V14h8v25M11 21h45m-46 0v-7m0 7 4-4',
+  'value-engineering': 'M32 13v31m-11 0h22M11 20l42-4M15 20l-8 17h16zM49 16l-8 17h16zM28 12h8',
+  dfma: 'M13 14l19-7 19 7-19 8zM13 14v5l19 8 19-8v-5M13 35l19-7 19 7-19 8zM13 35v5l19 8 19-8v-5M32 23v9m-4-4 4 4 4-4',
+  library: 'M11 11h32v29H11z M17 17h20m-20 6h15m-15 6h20m-20 6h10M43 17h10v29H20v-6 M8 8h10m-10 0v10m48 28h-9m9 0v-9',
+  objectives: 'M8 43h12V30h12V18h18 V8 M32 30h16v13h8M44 12l6-4 4 6m-3 25 5 4-5 4M8 39v8m8-21h8m4-12h8',
+  demo: 'M7 12h50v31H7z M25 20l15 8-15 8zM17 49h30m-23-6v6m16-6v6',
+};
+
+const accents = {
+  'needs-analysis': 'M13 22h15', 'stakeholder-analysis': 'M17 39h29',
+  'user-scenarios': 'M12 21l17-10 14-4', 'requirements-development': 'M22 20l2 2 4-5 M22 30l2 2 4-5',
+  'requirements-prioritisation': 'M48 40V10h8v30', 'pairwise-comparison-chart': 'M27 19l3 2 4-6m7 15 3 2 4-6',
+  'functional-analysis': 'M35 24V10h18v8', 'black-box': 'M22 19h21v21H22z',
+  'transparent-box': 'M24 24h7v10h-7zm12 0h7v10h-7z', 'fast-diagram': 'M12 15h40m-5-4 5 4-5 4',
+  scamper: 'M9 12a12 12 0 0 1 12-6m-6-3 6 3-4 4', tjalve: 'M14 15h9v8h-9z M50 20h9v8h-9z',
+  brainwriting: 'M16 43h25m-5-4 5 4-5 4', 'morphological-matrix': 'M16 17l16 12 16 12',
+  'assumption-mapping': 'M18 19a3 3 0 1 0 6 0a3 3 0 0 0-6 0', 'killer-experiments': 'M32 16v9m-4-4 4 4 4-4',
+  'pugh-matrix': 'M28 29h8m-4-4v8m13 8h7m-3-4v8', 'design-to-cost': 'M11 21h45',
+  'value-engineering': 'M11 20l42-4', dfma: 'M32 23v9m-4-4 4 4 4-4',
+  library: 'M8 8h10m-10 0v10m48 28h-9m9 0v-9',
+  objectives: 'M32 30h16v13h8m-5-4 5 4-5 4', demo: 'M25 20l15 8-15 8z',
+};
+
+export default function TechnicalSketch({ name }) {
+  return <svg className="technical-sketch" viewBox="0 0 64 54" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d={sketches[name]} stroke="currentColor" />
+    <path className="sketch-accent" d={accents[name]} strokeWidth="2" />
+    {name === 'assumption-mapping' && <g fill="currentColor">
+      <circle cx="27" cy="36" r="1.7" /><circle cx="42" cy="18" r="1.7" /><circle cx="49" cy="38" r="1.7" />
+    </g>}
+  </svg>;
+}

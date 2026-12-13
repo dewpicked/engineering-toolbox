@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, libraryFilters, libraryResults, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
 import Demo from './components/Demo.jsx';
+import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
@@ -87,19 +88,22 @@ function Home() {
       <Blueprint />
     </header>
     <div className="entry-grid">
-      <a className="entry" href="/methods">
+      <a className="entry" href="/methods" data-category="Understand needs">
+        <span className="sketch-tile"><TechnicalSketch name="library" /></span>
         <h2>{text.library}<span aria-hidden="true">→</span></h2>
         <p>{text.libraryCard}</p>
       </a>
-      <a className="entry" href="/objectives">
+      <a className="entry" href="/objectives" data-category="Generate concepts">
+        <span className="sketch-tile"><TechnicalSketch name="objectives" /></span>
         <h2>{text.objectives}<span aria-hidden="true">→</span></h2>
         <p>{text.objectivesCard}</p>
       </a>
     </div>
-    <div className="demo-entry">
-      <a href="/demo">{text.demo} <span aria-hidden="true">→</span></a>
-      <p>{demo.linkDescription}</p>
-    </div>
+    <a className="demo-entry" href="/demo" data-category="Define functions">
+      <span className="sketch-tile"><TechnicalSketch name="demo" /></span>
+      <span className="demo-entry-copy"><strong>{text.demo}</strong><span>{demo.linkDescription}</span></span>
+      <span className="demo-entry-arrow" aria-hidden="true">→</span>
+    </a>
     <section id="about" className="about-section" aria-labelledby="about-title">
       <h2 id="about-title" className="section-title">{about.title}</h2>
       {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
@@ -147,11 +151,11 @@ function Library() {
 }
 
 function Objectives() {
-  const { text, objectives } = useLocale();
+  const { text, objectives, methods } = useLocale();
   return <>
     <header className="page-heading"><h1>{text.objectives}</h1><p>{text.objectivesIntro}</p></header>
     <div className="objective-grid">
-      {objectives.map(objective => <a className="method-card" href={'/objectives/' + objective.id} key={objective.id}>
+      {objectives.map(objective => <a className="method-card objective-card" href={'/objectives/' + objective.id} key={objective.id} data-category={methods.find(method => method.id === objective.start)?.category}>
         <h2>{objective.title}<span aria-hidden="true">→</span></h2>
         <p>{objective.description}</p>
       </a>)}

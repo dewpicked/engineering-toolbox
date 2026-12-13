@@ -32,7 +32,7 @@ export default function Demo() {
     </header>
     <section className="demo-case" aria-labelledby="demo-case-title">
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>
-      <article className="demo-slide" aria-labelledby="demo-slide-title">
+      <article className="demo-slide" data-category={method.category} aria-labelledby="demo-slide-title">
         <p className="eyebrow">{count}</p>
         <h3 id="demo-slide-title" aria-live="polite" aria-atomic="true">{title}</h3>
         <p>{step.action}</p>

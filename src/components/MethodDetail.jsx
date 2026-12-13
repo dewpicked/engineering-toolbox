@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { methodContext, methodUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
+import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
 
 function MethodValue({ name, value }) {
@@ -59,7 +60,8 @@ export default function MethodDetail({ method }) {
 
   return <>
     <a className="back" href={from.href}>← {text[from.label]}</a>
-    <header className="page-heading method-heading">
+    <header className="page-heading method-heading" data-category={method.category}>
+      <span className="sketch-tile"><TechnicalSketch name={method.id} /></span>
       <span className="eyebrow">{text.categories[method.category] ?? method.category}</span>
       <h1>{method.title}</h1>
     </header>
