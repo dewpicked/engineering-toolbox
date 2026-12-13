@@ -30,7 +30,8 @@
       "Stanford Mussallem Center for Biodesign, The Biodesign Innovation Process, Identify phase.",
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
     ],
-    "whenNot": "If the need is already agreed and the task is to write acceptance criteria, use Requirements Development. If evidence about the problem is missing, collect it before treating any statement as validated."
+    "whenNot": "If the need is already agreed and the task is to write acceptance criteria, use Requirements Development. If evidence about the problem is missing, collect it before treating any statement as validated.",
+    "core": true
   },
   {
     "id": "stakeholder-analysis",
@@ -63,7 +64,8 @@
       "Stanford Mussallem Center for Biodesign, Innovation Fellowship Program Curriculum, needs finding and needs screening.",
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
     ],
-    "whenNot": "For a routine change with known responsibilities and no change in who is affected, confirm the relevant owners directly. To learn what people actually do, gather firsthand evidence from those affected."
+    "whenNot": "For a routine change with known responsibilities and no change in who is affected, confirm the relevant owners directly. To learn what people actually do, gather firsthand evidence from those affected.",
+    "core": true
   },
   {
     "id": "user-scenarios",
@@ -91,7 +93,8 @@
     "references": [
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
     ],
-    "whenNot": "If the decision concerns a component property such as stiffness and depends on a known load case, use measurement or engineering analysis. A scenario can help identify the load case."
+    "whenNot": "If the decision concerns a component property such as stiffness and depends on a known load case, use measurement or engineering analysis. A scenario can help identify the load case.",
+    "core": false
   },
   {
     "id": "requirements-development",
@@ -124,7 +127,8 @@
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements.",
       "NASA Systems Engineering Handbook, Appendix C: How to Write a Good Requirement."
     ],
-    "whenNot": "If the problem, users or desired outcome are still unclear, return to Needs Analysis. Use temporary targets for exploration and resolve them before approving the specification."
+    "whenNot": "If the problem, users or desired outcome are still unclear, return to Needs Analysis. Use temporary targets for exploration and resolve them before approving the specification.",
+    "core": true
   },
   {
     "id": "requirements-prioritisation",
@@ -154,7 +158,8 @@
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
     ],
     "relatedMethod": "pairwise-comparison-chart",
-    "whenNot": "If every item is mandatory, verify compliance and resolve any conflicts with the requirement owners. Ranking is useful for discretionary trade-offs, such as improvements beyond minimum requirements."
+    "whenNot": "If every item is mandatory, verify compliance and resolve any conflicts with the requirement owners. Ranking is useful for discretionary trade-offs, such as improvements beyond minimum requirements.",
+    "core": true
   },
   {
     "id": "pairwise-comparison-chart",
@@ -188,7 +193,8 @@
       "Minnesota Department of Health, Tools and Training: Prioritization Matrix, guidance on comparing criteria pairwise. The example uses a simple win tally."
     ],
     "relatedMethod": "requirements-prioritisation",
-    "whenNot": "Skip a full chart for a long, overlapping list. Merge duplicate criteria and shortlist first. If teams disagree about what a criterion means, agree on definitions and the decision scenario before comparing pairs."
+    "whenNot": "Skip a full chart for a long, overlapping list. Merge duplicate criteria and shortlist first. If teams disagree about what a criterion means, agree on definitions and the decision scenario before comparing pairs.",
+    "core": true
   },
   {
     "id": "functional-analysis",
@@ -216,7 +222,8 @@
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
     ],
-    "whenNot": "If the architecture is settled and the decision is a local sizing or tolerance problem, use the relevant calculation or test. Revisit the function structure when the change affects other functions or interfaces."
+    "whenNot": "If the architecture is settled and the decision is a local sizing or tolerance problem, use the relevant calculation or test. Revisit the function structure when the change affects other functions or interfaces.",
+    "core": true
   },
   {
     "id": "black-box",
@@ -244,7 +251,8 @@
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
     ],
-    "whenNot": "If the decision depends on an internal sequence, flow split or control interaction, move to a Transparent Box or a function structure."
+    "whenNot": "If the decision depends on an internal sequence, flow split or control interaction, move to a Transparent Box or a function structure.",
+    "core": false
   },
   {
     "id": "transparent-box",
@@ -272,7 +280,8 @@
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
     ],
-    "whenNot": "If the system boundary and external flows are disputed, establish the Black Box first. Detailed internal blocks can reinforce an unagreed boundary."
+    "whenNot": "If the system boundary and external flows are disputed, establish the Black Box first. Detailed internal blocks can reinforce an unagreed boundary.",
+    "core": false
   },
   {
     "id": "fast-diagram",
@@ -301,7 +310,8 @@
       "Lawrence D. Miles, Techniques of Value Analysis and Engineering, 3rd ed., function analysis.",
       "Thomas J. Snodgrass and Muthiah Kasi, Function Analysis: The Stepping Stones to Good Value."
     ],
-    "whenNot": "If the question is what happens first or how a flow moves through the system, use a scenario or function-flow representation. FAST expresses how and why functions support one another."
+    "whenNot": "If the question is what happens first or how a flow moves through the system, use a scenario or function-flow representation. FAST expresses how and why functions support one another.",
+    "core": false
   },
   {
     "id": "scamper",
@@ -329,7 +339,8 @@
     "references": [
       "Bob Eberle, SCAMPER: Games for Imagination Development."
     ],
-    "whenNot": "If there is no useful starting concept or the team needs a broad search across different architectures, begin with Functional Analysis and consider a Morphological Matrix."
+    "whenNot": "If there is no useful starting concept or the team needs a broad search across different architectures, begin with Functional Analysis and consider a Morphological Matrix.",
+    "core": false
   },
   {
     "id": "tjalve",
@@ -357,7 +368,8 @@
     "references": [
       "Eskild Tjalve, A Short Course in Industrial Design, Newnes-Butterworths, 1979."
     ],
-    "whenNot": "If the functions or working principles are still unresolved, establish them before exploring layouts. If the task is detailed dimensioning of a fixed layout, use engineering analysis."
+    "whenNot": "If the functions or working principles are still unresolved, establish them before exploring layouts. If the task is detailed dimensioning of a fixed layout, use engineering analysis.",
+    "core": false
   },
   {
     "id": "brainwriting",
@@ -385,7 +397,8 @@
     "references": [
       "Bernd Rohrbach, Kreativ nach Regeln: Methode 635, Absatzwirtschaft, 1969."
     ],
-    "whenNot": "If a decision depends on evaluating evidence, use a comparison or test method. Brainwriting is useful when the team still needs options to consider."
+    "whenNot": "If a decision depends on evaluating evidence, use a comparison or test method. Brainwriting is useful when the team still needs options to consider.",
+    "core": false
   },
   {
     "id": "morphological-matrix",
@@ -413,7 +426,8 @@
     "references": [
       "Gerhard Pahl et al., Engineering Design: A Systematic Approach, 3rd ed., conceptual design and function structures."
     ],
-    "whenNot": "If the subfunctions have only one viable working principle each, sketch the system directly. If they are tightly coupled, explore feasible bundles and interfaces before mixing principles across rows."
+    "whenNot": "If the subfunctions have only one viable working principle each, sketch the system directly. If they are tightly coupled, explore feasible bundles and interfaces before mixing principles across rows.",
+    "core": true
   },
   {
     "id": "assumption-mapping",
@@ -441,7 +455,8 @@
     "references": [
       "Eric Ries, The Lean Startup, Crown Business, 2011, leap-of-faith assumptions and validated learning."
     ],
-    "whenNot": "If a critical unknown and the evidence needed to resolve it are already clear, plan the test directly. Revisit the map if new uncertainties emerge."
+    "whenNot": "If a critical unknown and the evidence needed to resolve it are already clear, plan the test directly. Revisit the map if new uncertainties emerge.",
+    "core": true
   },
   {
     "id": "killer-experiments",
@@ -469,7 +484,8 @@
     "references": [
       "Douglas C. Montgomery, Design and Analysis of Experiments, Wiley."
     ],
-    "whenNot": "If the test cannot represent the suspected failure mechanism or the team lacks a meaningful rejection threshold, refine the hypothesis or test setup first."
+    "whenNot": "If the test cannot represent the suspected failure mechanism or the team lacks a meaningful rejection threshold, refine the hypothesis or test setup first.",
+    "core": true
   },
   {
     "id": "pugh-matrix",
@@ -505,7 +521,8 @@
       "NASA Systems Engineering Handbook, §6.8 Decision Analysis, for mandatory criteria and weighted trade-off matrices."
     ],
     "relatedMethod": "requirements-prioritisation",
-    "whenNot": "If the concepts do not yet have comparable descriptions or critical criteria lack evidence, clarify the concepts or test the unknowns first. Screen mandatory requirements separately."
+    "whenNot": "If the concepts do not yet have comparable descriptions or critical criteria lack evidence, clarify the concepts or test the unknowns first. Screen mandatory requirements separately.",
+    "core": true
   },
   {
     "id": "design-to-cost",
@@ -533,7 +550,8 @@
     "references": [
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
     ],
-    "whenNot": "If cost scope, production volume or required performance are unknown, establish a working baseline before setting detailed cost targets."
+    "whenNot": "If cost scope, production volume or required performance are unknown, establish a working baseline before setting detailed cost targets.",
+    "core": false
   },
   {
     "id": "value-engineering",
@@ -561,7 +579,8 @@
     "references": [
       "Lawrence D. Miles, Techniques of Value Analysis and Engineering, 3rd ed."
     ],
-    "whenNot": "If the required function or its acceptance criteria are unclear, clarify them first. Comparing savings is premature until the team knows what performance the alternatives must preserve."
+    "whenNot": "If the required function or its acceptance criteria are unclear, clarify them first. Comparing savings is premature until the team knows what performance the alternatives must preserve.",
+    "core": false
   },
   {
     "id": "dfma",
@@ -589,6 +608,7 @@
     "references": [
       "Geoffrey Boothroyd, Peter Dewhurst and Winston Knight, Product Design for Manufacture and Assembly, 3rd ed., CRC Press."
     ],
-    "whenNot": "If working principles are still wide open, use DFMA as a qualitative check. Wait with detailed comparisons until concepts have plausible parts, processes and assembly sequences."
+    "whenNot": "If working principles are still wide open, use DFMA as a qualitative check. Wait with detailed comparisons until concepts have plausible parts, processes and assembly sequences.",
+    "core": false
   }
 ]

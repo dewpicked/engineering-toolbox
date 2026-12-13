@@ -8,8 +8,8 @@
     }
   },
   "understand": {
-    "title": "Förstå användare och intressenter",
-    "description": "Avgränsa ett behov och hitta de perspektiv och belägg som kan hjälpa dig att validera det.",
+    "title": "Förstå vilka som berörs",
+    "description": "Se vilka som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslutet.",
     "reasons": {
       "needs-analysis": "Formulera ett lösningsneutralt behov utifrån problem, målgrupp och utfall.",
       "stakeholder-analysis": "Hitta dem som upplever, kan validera eller påverkar behovet.",
@@ -17,7 +17,7 @@
     }
   },
   "specify": {
-    "title": "Definiera vad produkten ska göra",
+    "title": "Definiera krav och funktioner",
     "description": "Översätt behov till funktioner och verifierbara krav.",
     "reasons": {
       "requirements-development": "Översätt behov till mätbara acceptanskriterier.",
@@ -40,7 +40,7 @@
     }
   },
   "de-risk": {
-    "title": "Minska en kritisk osäkerhet",
+    "title": "Pröva ett kritiskt antagande",
     "description": "Hitta och pröva antaganden som kan ändra beslutet.",
     "reasons": {
       "assumption-mapping": "Rangordna osäkra påståenden efter belägg och konsekvens.",

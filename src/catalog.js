@@ -31,3 +31,53 @@ export function recommendedMethods(objective, entries = methods) {
     reason,
   }));
 }
+
+export function libraryFilters(search) {
+  const params = new URLSearchParams(search);
+  const category = params.get('category');
+  return {
+    query: params.get('q') ?? '',
+    category: categories.includes(category) ? category : '',
+    view: params.get('view') === 'all' ? 'all' : 'core',
+  };
+}
+
+export function libraryUrl({ query, category, view }) {
+  const params = new URLSearchParams();
+  if (query.trim()) params.set('q', query);
+  if (category) params.set('category', category);
+  if (view === 'all') params.set('view', 'all');
+  return '/methods' + (params.size ? '?' + params : '');
+}
+
+export function libraryResults({ query, category, view }, entries, categoryLabels) {
+  const scope = view === 'all' || query.trim() ? entries : entries.filter(method => method.core);
+  return searchMethods(query, category, scope, categoryLabels);
+}
+
+export function methodUrl(id, from) {
+  const href = '/methods/' + id;
+  return from ? href + '?' + new URLSearchParams({ from }) : href;
+}
+
+export function methodContext(search) {
+  const from = new URLSearchParams(search).get('from');
+  if (from?.startsWith('/methods?') || from === '/methods') {
+    return { href: libraryUrl(libraryFilters(from.slice('/methods'.length))), label: 'backResults' };
+  }
+  if (objectives.some(objective => from === '/objectives/' + objective.id)) {
+    return { href: from, label: 'backRecommendations' };
+  }
+  if (from && /^\/demo\?step=[1-9]\d*$/.test(from)) {
+    return { href: from, label: 'backDemo' };
+  }
+  return { href: '/methods', label: 'library' };
+}
+
+export function objectiveMethods(objective, entries) {
+  const available = recommendedMethods(objective, entries);
+  return {
+    start: available.find(({ method }) => method.id === objective.start),
+    complementary: available.filter(({ method }) => method.id !== objective.start),
+  };
+}

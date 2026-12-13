@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { categories, resolveRoute, recommendedMethods, searchMethods } from './catalog.js';
+import { categories, libraryFilters, libraryResults, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
 import Demo from './components/Demo.jsx';
-import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
 import { LocaleContext, useLocale } from './LocaleContext.js';
@@ -10,7 +9,6 @@ import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
 
 const route = resolveRoute(location.pathname);
-
 
 function Mark() {
   return <span className="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>;
@@ -47,8 +45,8 @@ function App() {
       <div className="shell header-layout">
         <a className="brand" href="/"><Mark />Engineering Toolbox</a>
         <nav className="main-nav" aria-label={text.navigation}>
-          <a className={libraryActive ? 'active' : ''} aria-current={route.page === 'library' ? 'page' : undefined} href="/methods">{text.library}</a>
-          <a className={objectivesActive ? 'active' : ''} aria-current={route.page === 'objectives' ? 'page' : undefined} href="/objectives">{text.objectives}</a>
+          {route.page !== 'home' && <><a className={libraryActive ? 'active' : ''} aria-current={route.page === 'library' ? 'page' : undefined} href="/methods">{text.library}</a>
+          <a className={objectivesActive ? 'active' : ''} aria-current={route.page === 'objectives' ? 'page' : undefined} href="/objectives">{text.objectives}</a></>}
           <select className="language-select" aria-label={text.language} value={language} onChange={changeLanguage}>
             <option value="en" lang="en">English</option>
             <option value="sv" lang="sv">Svenska</option>
@@ -57,7 +55,7 @@ function App() {
       </div>
     </header>
     <main id="main" className="shell" tabIndex="-1"><Page /></main>
-    <footer className="site-footer"><div className="shell"><a className="brand" href="/"><Mark />Engineering Toolbox</a><a href="/#about">{text.about}</a></div></footer>
+    <footer className="site-footer"><div className="shell"><a href="/#about">{text.about}</a></div></footer>
   </LocaleContext.Provider>;
 }
 
@@ -75,37 +73,25 @@ function Page() {
 }
 
 function Home() {
-  const { text, methods, about, demo } = useLocale();
+  const { text, about, demo } = useLocale();
   useEffect(() => {
     if (location.hash === '#about') document.getElementById('about')?.scrollIntoView();
   }, []);
   return <>
-    <section className="hero">
-      <div className="hero-content">
-        <span className="eyebrow hero-label">{text.heroLabel}</span>
-        <h1>Engineering<br />Toolbox<span className="period">.</span></h1>
-        <p>{text.heroCopy}</p>
-        <a className="button" href="/methods">{text.explore} <span aria-hidden="true">↗</span></a>
-      </div>
-      <Blueprint />
-    </section>
-    <section className="mt-10 sm:mt-14" aria-labelledby="start">
-      <h2 id="start" className="section-title">{text.start}</h2>
-      <div className="entry-grid">
-        <a className="entry" href="/methods">
-          <span className="entry-icon library-icon" aria-hidden="true">▤</span>
-          <span className="entry-arrow" aria-hidden="true">↗</span>
-          <h3>{text.library}</h3>
-          <p>{text.libraryCard.replace('{count}', methods.length)}</p>
-        </a>
-        <a className="entry" href="/objectives">
-          <span className="entry-icon objective-icon" aria-hidden="true">◎</span>
-          <span className="entry-arrow" aria-hidden="true">↗</span>
-          <h3>{text.objectives}</h3>
-          <p>{text.objectivesCard}</p>
-        </a>
-      </div>
-    </section>
+    <header className="page-heading home-heading">
+      <h1>Engineering Toolbox</h1>
+      <p>{text.heroCopy}</p>
+    </header>
+    <div className="entry-grid">
+      <a className="entry" href="/methods">
+        <h2>{text.library}<span aria-hidden="true">→</span></h2>
+        <p>{text.libraryCard}</p>
+      </a>
+      <a className="entry" href="/objectives">
+        <h2>{text.objectives}<span aria-hidden="true">→</span></h2>
+        <p>{text.objectivesCard}</p>
+      </a>
+    </div>
     <div className="demo-entry">
       <a href="/demo">{text.demo} <span aria-hidden="true">→</span></a>
       <p>{demo.linkDescription}</p>
@@ -119,36 +105,40 @@ function Home() {
 
 function Library() {
   const { text, methods } = useLocale();
-  const params = new URLSearchParams(location.search);
-  const [query, setQuery] = useState(params.get('q') ?? '');
-  const [category, setCategory] = useState(categories.find(value => value === params.get('category')) ?? '');
-  const results = searchMethods(query, category, methods, text.categories);
+  const [filters, setFilters] = useState(() => libraryFilters(location.search));
+  const { query, category, view } = filters;
+  const results = libraryResults(filters, methods, text.categories);
+  const from = libraryUrl(filters);
 
-  function updateSearch(nextQuery, nextCategory) {
-    setQuery(nextQuery);
-    setCategory(nextCategory);
-    const next = new URLSearchParams();
-    if (nextQuery.trim()) next.set('q', nextQuery);
-    if (nextCategory) next.set('category', nextCategory);
-    history.replaceState(null, '', '/methods' + (next.size ? '?' + next : ''));
+  function updateFilters(values) {
+    const next = { ...filters, ...values };
+    setFilters(next);
+    history.replaceState(null, '', libraryUrl(next));
   }
 
   return <>
-    <header className="page-heading"><h1>{text.library}</h1><p>{text.libraryIntro}</p></header>
+    <header className="page-heading"><h1>{text.library}</h1></header>
+    <div className="library-views" role="group" aria-label={text.views}>
+      <button type="button" aria-pressed={view === 'core'} onClick={() => updateFilters({ view: 'core' })}>{text.coreView}</button>
+      <button type="button" aria-pressed={view === 'all'} onClick={() => updateFilters({ view: 'all' })}>{text.allView}</button>
+    </div>
     <div className="search-panel">
       <label className="search-label">{text.search}
-        <input type="search" value={query} onChange={event => updateSearch(event.target.value, category)} placeholder={text.searchHint} />
+        <input type="search" value={query} onChange={event => updateFilters({ query: event.target.value })} placeholder={text.searchHint} aria-describedby="search-scope" />
       </label>
       <label>{text.category}
-        <select value={category} onChange={event => updateSearch(query, event.target.value)}>
+        <select value={category} onChange={event => updateFilters({ category: event.target.value })}>
           <option value="">{text.allCategories}</option>
           {categories.map(value => <option key={value} value={value}>{text.categories[value] ?? value}</option>)}
         </select>
       </label>
     </div>
-    <p className="result-count" role="status">{results.length} {results.length === 1 ? text.method : text.methods}</p>
-    {results.length ? <div className="card-grid">{results.map(method => <MethodCard key={method.id} method={method} />)}</div> :
-      <div className="empty"><p>{text.noResults}</p><button className="button secondary" onClick={() => updateSearch('', '')}>{text.clearFilters}</button></div>}
+    <div className="library-status">
+      <p id="search-scope">{text.searchAll}</p>
+      <p role="status">{results.length} {results.length === 1 ? text.method : text.methods}</p>
+    </div>
+    {results.length ? <div className="card-grid">{results.map(method => <MethodCard key={method.id} method={method} from={from} heading="h2" />)}</div> :
+      <div className="empty"><p>{text.noResults}</p><button className="button secondary" onClick={() => updateFilters({ query: '', category: '' })}>{text.clearFilters}</button></div>}
   </>;
 }
 
@@ -156,9 +146,9 @@ function Objectives() {
   const { text, objectives } = useLocale();
   return <>
     <header className="page-heading"><h1>{text.objectives}</h1><p>{text.objectivesIntro}</p></header>
-    <div className="card-grid objective-grid">
+    <div className="objective-grid">
       {objectives.map(objective => <a className="method-card" href={'/objectives/' + objective.id} key={objective.id}>
-        <h2>{objective.title}<span aria-hidden="true">↗</span></h2>
+        <h2>{objective.title}<span aria-hidden="true">→</span></h2>
         <p>{objective.description}</p>
       </a>)}
     </div>
@@ -167,13 +157,21 @@ function Objectives() {
 
 function Recommendations({ objective }) {
   const { text, methods } = useLocale();
+  const { start, complementary } = objectiveMethods(objective, methods);
+  const from = '/objectives/' + objective.id;
   return <>
     <a className="back" href="/objectives">← {text.allObjectives}</a>
     <header className="page-heading"><h1>{objective.title}</h1><p>{objective.description}</p></header>
-    <h2 className="section-title">{text.recommended}</h2>
-    <div className="card-grid">
-      {recommendedMethods(objective, methods).map(({ method, reason }) => <MethodCard key={method.id} method={method} reason={reason} />)}
-    </div>
+    <section className="recommendations" aria-labelledby="start-method">
+      <h2 id="start-method" className="section-title">{text.startMethod}</h2>
+      <MethodCard {...start} from={from} featured />
+    </section>
+    {complementary.length > 0 && <section className="recommendations" aria-labelledby="complementary-methods">
+      <h2 id="complementary-methods" className="section-title">{text.complement}</h2>
+      <div className="card-grid">
+        {complementary.map(entry => <MethodCard key={entry.method.id} {...entry} from={from} />)}
+      </div>
+    </section>}
   </>;
 }
 

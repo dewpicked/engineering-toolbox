@@ -1,11 +1,20 @@
 import { useState } from 'react';
+import { methodUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
 import FixtureLayouts from './FixtureLayouts.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
 
 export default function Demo() {
   const { text, demo, methods } = useLocale();
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    const stepNumber = Number(new URLSearchParams(location.search).get('step'));
+    return Number.isInteger(stepNumber) && stepNumber >= 1 && stepNumber <= demo.steps.length ? stepNumber - 1 : 0;
+  });
+
+  function selectStep(next) {
+    setIndex(next);
+    history.replaceState(null, '', '/demo?step=' + (next + 1));
+  }
   const step = demo.steps[index];
   const method = methods.find(entry => entry.id === step.method);
   const title = step.title ?? method.title;
@@ -33,14 +42,14 @@ export default function Demo() {
         <p className="demo-output">{step.output}</p>
       </article>
       <div className="demo-controls">
-        <button type="button" className="button secondary" onClick={() => setIndex(index - 1)} disabled={index === 0}>
+        <button type="button" className="button secondary" onClick={() => selectStep(index - 1)} disabled={index === 0}>
           <span aria-hidden="true">←</span> {demo.previous}
         </button>
-        <button type="button" className="button" onClick={() => setIndex(last ? 0 : index + 1)}>
+        <button type="button" className="button" onClick={() => selectStep(last ? 0 : index + 1)}>
           {last ? demo.restart : demo.next} <span aria-hidden="true">{last ? '↺' : '→'}</span>
         </button>
       </div>
-      <a className="demo-method-link" href={'/methods/' + method.id}>{demo.methodLabel} · {method.title}</a>
+      <a className="demo-method-link" href={methodUrl(method.id, '/demo?step=' + (index + 1))}>{demo.methodLabel} · {method.title}</a>
     </section>
   </>;
 }

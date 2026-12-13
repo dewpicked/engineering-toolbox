@@ -12,12 +12,13 @@
         "method": "needs-analysis",
         "reason": "Use the evidence you have to draft a focused need statement and identify what still needs checking."
       }
-    ]
+    ],
+    "start": "stakeholder-analysis"
   },
   {
     "id": "understand",
-    "title": "Understand users and stakeholders",
-    "description": "Frame an unmet need and identify whose perspective or evidence can help you validate it.",
+    "title": "Understand who is affected",
+    "description": "Identify who experiences the problem, who can provide evidence and who influences the decision.",
     "recommendations": [
       {
         "method": "needs-analysis",
@@ -31,11 +32,12 @@
         "method": "user-scenarios",
         "reason": "Reveal demands through realistic use situations."
       }
-    ]
+    ],
+    "start": "stakeholder-analysis"
   },
   {
     "id": "specify",
-    "title": "Define what the product must do",
+    "title": "Define requirements and functions",
     "description": "Translate needs into functions and verifiable requirements.",
     "recommendations": [
       {
@@ -66,7 +68,8 @@
         "method": "fast-diagram",
         "reason": "Check the logic linking basic and supporting functions."
       }
-    ]
+    ],
+    "start": "requirements-development"
   },
   {
     "id": "generate",
@@ -89,11 +92,12 @@
         "method": "brainwriting",
         "reason": "Collect and develop contributions from the whole group."
       }
-    ]
+    ],
+    "start": "morphological-matrix"
   },
   {
     "id": "de-risk",
-    "title": "Reduce a critical uncertainty",
+    "title": "Test a critical assumption",
     "description": "Find and test the assumptions that could change a decision.",
     "recommendations": [
       {
@@ -104,7 +108,8 @@
         "method": "killer-experiments",
         "reason": "Test a claim that could rule out a concept."
       }
-    ]
+    ],
+    "start": "assumption-mapping"
   },
   {
     "id": "choose",
@@ -123,7 +128,8 @@
         "method": "killer-experiments",
         "reason": "Gather evidence when one uncertainty dominates the decision."
       }
-    ]
+    ],
+    "start": "pugh-matrix"
   },
   {
     "id": "optimise",
@@ -142,6 +148,7 @@
         "method": "dfma",
         "reason": "Simplify part manufacture and assembly."
       }
-    ]
+    ],
+    "start": "design-to-cost"
   }
 ]
