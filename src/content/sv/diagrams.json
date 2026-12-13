@@ -1,23 +1,4 @@
 {
-  "workflow-mapping": {
-    "title": "Nuläge för omställning av doseringspump",
-    "type": "flow",
-    "tracks": [
-      {
-        "label": "Observerat förlopp",
-        "nodes": [
-          "Linjen stoppas för omställning",
-          "Operatören kontrollerar primningen",
-          {
-            "title": "Information om pumpstatus lämnas över",
-            "branch": "Vid oklar pumpstatus gör mottagaren om kontrollen"
-          },
-          "Produktionen frisläpps"
-        ]
-      }
-    ],
-    "caption": "Jämför fall med och utan överlämning. Notera vilken signal som saknades, när kontrollen upprepades och vilka som berördes av förseningen."
-  },
   "needs-analysis": {
     "title": "Tre delar i en behovsformulering",
     "type": "table",

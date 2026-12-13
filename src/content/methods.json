@@ -64,34 +64,6 @@
     ]
   },
   {
-    "id": "workflow-mapping",
-    "title": "Workflow Mapping",
-    "purpose": "Map the current task across people and systems to locate friction, handoffs, repeated work and gaps in information.",
-    "when": "When a problem crosses several roles, shows up as delay or rework, or is reported differently at different points in the process.",
-    "inputs": [
-      "A clear starting event and finish condition",
-      "Observed steps, stakeholder accounts and any relevant process records"
-    ],
-    "steps": [
-      "Pick one representative case and define its start and finish. Draft the sequence as it happened.",
-      "Name who acts at each step, the cue or input they receive and what they hand over. Show checks, waits, loops and alternate paths where they occur.",
-      "Mark friction points with the people affected, the observable consequence and the evidence behind the mark.",
-      "Review the map with participants from different roles. Add variants or mark disputed steps, then turn the most consequential points into candidate needs."
-    ],
-    "example": "Map a dosing-pump changeover from line stop to production release. The operator runs the priming check, hands readiness information to the next operator and, in some cases, the receiving operator repeats the check. Compare with a same-operator changeover to see what the handoff actually changes.",
-    "output": "A current-state map with roles, decision points, handoffs, exceptions and evidence-backed candidate needs.",
-    "pitfalls": [
-      "Copying the formal procedure without comparing it with actual practice",
-      "Collapsing different operating conditions into one idealised path",
-      "Assuming every wait or repeated check can be removed"
-    ],
-    "prompt": "Using [anonymised observations and accounts], draft a current-state workflow from [start] to [finish]. Show steps, roles, handoffs, decisions and loops. Attach the evidence to each friction point and flag conflicting accounts or uncertain steps before proposing candidate needs.",
-    "references": [
-      "Government Digital Service, GOV.UK Service Manual, Researching user experiences."
-    ],
-    "category": "Understand needs"
-  },
-  {
     "id": "operational-data-review",
     "title": "Operational Data Review",
     "purpose": "Use existing records to estimate how often a candidate problem occurs, which contexts it affects and what consequences are measurable.",

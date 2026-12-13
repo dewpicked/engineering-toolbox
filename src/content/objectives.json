@@ -5,10 +5,6 @@
     "description": "Gather firsthand evidence, identify where people struggle and check how often the problem matters.",
     "recommendations": [
       {
-        "method": "workflow-mapping",
-        "reason": "Locate friction that spans steps, handoffs or several roles."
-      },
-      {
         "method": "operational-data-review",
         "reason": "Check the frequency and consequences of a suspected problem using existing records."
       },

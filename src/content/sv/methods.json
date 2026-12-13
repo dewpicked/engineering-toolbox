@@ -49,29 +49,6 @@
     ],
     "prompt": "Utgå från [behov, arbetsflöde och anonymiserat underlag]. Kartlägg vem som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslut. Föreslå en neutral fråga och nästa uppföljning för varje grupp."
   },
-  "workflow-mapping": {
-    "title": "Kartläggning av arbetsflöde",
-    "purpose": "Visa hur arbetet faktiskt utförs och var överlämningar, väntan eller omarbete uppstår.",
-    "when": "När ett problem berör flera roller eller visar sig som förseningar och upprepade kontroller.",
-    "inputs": [
-      "Tydlig start och målpunkt",
-      "Observationer, intervjuer och tillgängliga processdata"
-    ],
-    "steps": [
-      "Rita förloppet för ett konkret fall från start till slut.",
-      "Ange ansvarig roll, indata och vad som lämnas vidare för varje steg. Markera väntan, beslut och omtag.",
-      "Märk ut hinder, berörda roller, följder och belägg.",
-      "Granska kartan med deltagarna. Lägg till varianter och formulera behovskandidater."
-    ],
-    "example": "Kartlägg pumpomställningen från linjestopp till frisläppning. Efter att en operatör kontrollerat primningen överlämnas status. Mottagaren kan behöva göra om kontrollen. Jämför med förloppet när samma person sköter hela omställningen.",
-    "output": "En nulägeskarta med roller, överlämningar, avvikelser och underbyggda behovskandidater.",
-    "pitfalls": [
-      "Utgå enbart från den formella instruktionen",
-      "Dölja verkliga varianter",
-      "Utgå från att varje kontroll kan tas bort"
-    ],
-    "prompt": "Rita ett nulägesflöde från [start] till [slut] utifrån [anonymiserade anteckningar]. Visa roller, överlämningar, beslut och omtag. Koppla hinder till belägg och markera omtvistade steg."
-  },
   "operational-data-review": {
     "title": "Analys av driftdata",
     "purpose": "Bedöm ett möjligt problems frekvens, sammanhang och mätbara konsekvenser med befintliga data.",
