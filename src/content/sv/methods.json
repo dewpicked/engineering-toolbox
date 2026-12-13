@@ -49,52 +49,6 @@
     ],
     "prompt": "Utgå från [behov, arbetsflöde och anonymiserat underlag]. Kartlägg vem som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslut. Föreslå en neutral fråga och nästa uppföljning för varje grupp."
   },
-  "contextual-observation": {
-    "title": "Observation i arbetsmiljön",
-    "purpose": "Upptäck behov genom att se hur människor arbetar med sin vanliga utrustning och under verkliga förhållanden.",
-    "when": "När instruktioner eller intervjuer lämnar frågor om vad som faktiskt händer där arbetet utförs.",
-    "inputs": [
-      "En avgränsad uppgift och godkänd tillgång",
-      "Mall för situation, beteende och observerbar följd"
-    ],
-    "steps": [
-      "Välj om möjligt både typiska och avvikande tillfällen. Kom överens om säker placering och dokumentation.",
-      "Följ uppgiften utan att ingripa. Notera agerande, signaler, avbrott och egna lösningar.",
-      "Ställ neutrala frågor vid lämpliga pauser och håll tolkningen skild från observationen.",
-      "Jämför tillfällena och formulera behovskandidater och återstående frågor."
-    ],
-    "example": "Vid tre pumpomställningar noterar du när linjeoperatörer upprepar flödeskontrollen. Om en omkontroll följer efter ett skiftbyte, dokumentera ordningsföljden och fråga vad som utlöste kontrollen.",
-    "output": "En observationslogg med sammanhang, iakttagelser, behovskandidater och uppföljningsfrågor.",
-    "pitfalls": [
-      "Störa arbetet",
-      "Skriva en antagen orsak som ett faktum",
-      "Generalisera från ett enda skift"
-    ],
-    "prompt": "Granska [anonymiserade fältanteckningar]. Skilj iakttagelser från tolkningar. Föreslå behovskandidater och nästa observation. Hänvisa till beläggen och markera osäkra slutsatser."
-  },
-  "stakeholder-interviews": {
-    "title": "Intressentintervjuer",
-    "purpose": "Undersök när ett problem uppstår, vilka följder det får och hur olika roller upplever det.",
-    "when": "När arbetet är svårt att observera direkt eller när berörda personer ger olika förklaringar.",
-    "inputs": [
-      "Undersökningsfrågor och deltagare med olika roller",
-      "Intervjuguide och överenskommen dokumentation"
-    ],
-    "steps": [
-      "Rekrytera personer med olika erfarenhet av situationen.",
-      "Be deltagaren beskriva ett nyligen inträffat fall, steg för steg.",
-      "Fråga efter ett tillfälle då arbetet gick bra och vad som skilde sig.",
-      "Jämför berättelserna och avgör vad som behöver styrkas med observationer eller data."
-    ],
-    "example": "Låt en operatör, en underhållstekniker och en kvalitetsingenjör beskriva samma pumpomställning. Operatören minns omkontrollen, underhåll registrerade inget fel och kvalitet kan förklara vilken information som krävdes före frisläppning.",
-    "output": "Dokumenterade händelser, perspektiv, undantag och uppgifter att kontrollera.",
-    "pitfalls": [
-      "Ställa ledande frågor om en idé",
-      "Förväxla hur ofta problemet nämns med faktisk frekvens",
-      "Släta över motstridiga uppgifter"
-    ],
-    "prompt": "Skriv en neutral intervjuguide utifrån [undersökningsfråga och roller]. Be om ett verkligt fall och ett motexempel. Föreslå följdfrågor om arbetssätt, konsekvenser och hur uppgifterna kan kontrolleras."
-  },
   "workflow-mapping": {
     "title": "Kartläggning av arbetsflöde",
     "purpose": "Visa hur arbetet faktiskt utförs och var överlämningar, väntan eller omarbete uppstår.",

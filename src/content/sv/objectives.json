@@ -3,8 +3,6 @@
     "title": "Hitta ouppfyllda behov",
     "description": "Samla förstahandsunderlag, hitta hinder i arbetet och undersök hur ofta problemet får konsekvenser.",
     "reasons": {
-      "contextual-observation": "Se hur arbetet utförs för att upptäcka hinder och workarounds.",
-      "stakeholder-interviews": "Undersök aktuella händelser och jämför olika personers erfarenheter.",
       "workflow-mapping": "Hitta problem som spänner över steg, roller eller överlämningar.",
       "operational-data-review": "Kontrollera frekvens och konsekvenser i befintliga data.",
       "stakeholder-analysis": "Identifiera vilka perspektiv som saknas och vem som kan bidra med belägg.",

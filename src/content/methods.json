@@ -64,64 +64,6 @@
     ]
   },
   {
-    "id": "contextual-observation",
-    "title": "Contextual Observation",
-    "purpose": "Discover unmet needs by watching people perform real tasks with their usual equipment, constraints and workarounds.",
-    "when": "When written procedures or interviews leave questions about what actually happens at the point of use.",
-    "inputs": [
-      "A task or setting to observe and access agreed with the people involved",
-      "A way to capture the task, trigger, behaviour, conditions and observable consequence"
-    ],
-    "steps": [
-      "Pick contrasting sessions where possible, such as a routine changeover and one with unusual equipment or staffing. Agree where you can observe safely and what you can record.",
-      "Let the task unfold. Capture what people do, what cues they use, interruptions and workarounds. Keep interpretations separate from observations.",
-      "Ask short, neutral follow-up questions at a suitable pause. Check what prompted an action and what happens under other conditions.",
-      "Compare sessions for recurrence and exceptions. Record candidate problems, affected groups and the evidence you still need."
-    ],
-    "example": "During three dosing-pump changeovers, note when operators repeat priming checks and what they do just before each check. In one session the operator repeats the check after a handoff. Record the sequence and ask what prompted the recheck before attributing it to the pump or the handoff.",
-    "output": "An observation log with task context, directly observed behaviour, candidate unmet needs and questions for follow-up.",
-    "pitfalls": [
-      "Interrupting work at the point you want to understand",
-      "Recording an inferred cause as an observed fact",
-      "Treating one shift as representative of all operating conditions"
-    ],
-    "prompt": "Review [anonymised field notes]. Separate observed behaviour and consequences from interpretations. Identify candidate unmet needs, contrasting cases and what to observe next. Refer to the relevant note for each finding and flag anything the notes cannot establish.",
-    "references": [
-      "Government Digital Service, GOV.UK Service Manual, Contextual research and observation.",
-      "Stanford Mussallem Center for Biodesign, The Biodesign Innovation Process, Identify phase."
-    ],
-    "category": "Understand needs"
-  },
-  {
-    "id": "stakeholder-interviews",
-    "title": "Stakeholder Interviews",
-    "purpose": "Use accounts of real events to understand what people experience, why it matters to them and when it occurs.",
-    "when": "When a problem is difficult to observe directly or stakeholders give different explanations for the same outcome.",
-    "inputs": [
-      "Research questions and a range of stakeholders who experience or influence the task",
-      "A short interview guide and an agreed way to take notes"
-    ],
-    "steps": [
-      "Use the stakeholder map to recruit people with different roles and exposure to the problem.",
-      "Ask each person to walk through a recent specific event. Probe what happened, what they did next and what the consequence was.",
-      "Ask about a contrasting event when the task went well. Explore what differed and how they knew the outcome was acceptable.",
-      "Compare accounts across roles. Record direct experience, second-hand claims and disagreements, and identify what observation or records could corroborate each claim."
-    ],
-    "example": "Ask a line operator, a maintenance technician and a quality engineer to describe the same recent pump changeover. The operator recalls repeated checks after a handoff, maintenance reports no fault and quality describes the release evidence it needed. Treat those accounts as clues to different parts of the workflow.",
-    "output": "A synthesis of concrete incidents, stakeholder perspectives, exceptions and claims to verify.",
-    "pitfalls": [
-      "Asking for opinions about a proposed feature before discussing the task",
-      "Treating interview frequency as the real-world frequency of a problem",
-      "Averaging conflicting accounts instead of checking why they differ"
-    ],
-    "prompt": "Use [research question and stakeholder roles] to draft a neutral interview guide. Ask for a recent real event, a contrasting case, workarounds and observable consequences. Suggest probes for each role and ways to corroborate claims. Avoid pitching solutions or asking leading questions.",
-    "references": [
-      "Government Digital Service, GOV.UK Service Manual, Using in-depth interviews.",
-      "Stanford Mussallem Center for Biodesign, Innovation Fellowship Program Curriculum, needs finding and needs screening."
-    ],
-    "category": "Understand needs"
-  },
-  {
     "id": "workflow-mapping",
     "title": "Workflow Mapping",
     "purpose": "Map the current task across people and systems to locate friction, handoffs, repeated work and gaps in information.",
