@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, libraryFilters, libraryResults, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
 import Demo from './components/Demo.jsx';
+import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
 import { LocaleContext, useLocale } from './LocaleContext.js';
@@ -79,8 +80,11 @@ function Home() {
   }, []);
   return <>
     <header className="page-heading home-heading">
-      <h1>Engineering Toolbox</h1>
-      <p>{text.heroCopy}</p>
+      <div className="home-heading-copy">
+        <h1>Engineering Toolbox</h1>
+        <p>{text.heroCopy}</p>
+      </div>
+      <Blueprint />
     </header>
     <div className="entry-grid">
       <a className="entry" href="/methods">

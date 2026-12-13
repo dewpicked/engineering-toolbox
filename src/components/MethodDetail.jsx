@@ -12,7 +12,6 @@ function MethodValue({ name, value }) {
 function CopyPrompt({ prompt }) {
   const { text } = useLocale();
   const [message, setMessage] = useState('');
-  const preview = useRef(null);
   const placeholders = [...new Set(prompt.match(/\[[^\]]+\]/g) ?? [])];
 
   async function copy() {
@@ -20,7 +19,6 @@ function CopyPrompt({ prompt }) {
       await navigator.clipboard.writeText(prompt);
       setMessage(text.copied);
     } catch {
-      preview.current.open = true;
       setMessage(text.copyError);
     }
   }
@@ -30,16 +28,11 @@ function CopyPrompt({ prompt }) {
       <h2>{text.sections.prompt}</h2>
       <button type="button" className="button" onClick={copy}>{text.copy}</button>
     </div>
-    <details className="disclosure" ref={preview}>
-      <summary>{text.promptPreview}</summary>
-      <div className="disclosure-content">
-        {placeholders.length > 0 && <>
-          <p><strong>{text.promptInputs}</strong></p>
-          <ul>{placeholders.map(value => <li key={value}>{value.slice(1, -1)}</li>)}</ul>
-        </>}
-        <p className="prompt-text">{prompt}</p>
-      </div>
-    </details>
+    {placeholders.length > 0 && <>
+      <p><strong>{text.promptInputs}</strong></p>
+      <ul>{placeholders.map(value => <li key={value}>{value.slice(1, -1)}</li>)}</ul>
+    </>}
+    <p className="prompt-text">{prompt}</p>
     <p className="copy-status" role="status">{message}</p>
   </section>;
 }
@@ -51,14 +44,12 @@ export default function MethodDetail({ method }) {
   const diagram = diagrams[method.id];
   const article = useRef(null);
   const essentials = ['purpose', 'when', 'whenNot', 'output', 'inputs', 'steps'];
-  const more = ['example', 'pitfalls', 'references'];
+  const more = ['example', 'pitfalls', 'prompt', 'references'];
 
   useEffect(() => {
     function showAnchor() {
       const section = document.getElementById(location.hash.slice(1));
       if (!section || !article.current?.contains(section)) return;
-      if (section instanceof HTMLDetailsElement) section.open = true;
-      if (section.id === 'prompt') section.querySelector('details').open = true;
       section.scrollIntoView();
     }
     showAnchor();
@@ -87,15 +78,14 @@ export default function MethodDetail({ method }) {
       {related && <p className="related-method">
         {text.relatedMethod} <a href={methodUrl(related.id, from.label === 'library' ? undefined : from.href)}>{related.title} <span aria-hidden="true">→</span></a>
       </p>}
-      <CopyPrompt key={method.prompt} prompt={method.prompt} />
       <div className="method-extras">
-        {more.filter(key => method[key]).map(key => <details className="disclosure" id={key} key={key}>
-          <summary>{text.sections[key]}</summary>
-          <div className="disclosure-content">
+        {more.filter(key => method[key]).map(key => key === 'prompt'
+          ? <CopyPrompt key={method.prompt} prompt={method.prompt} />
+          : <section id={key} key={key}>
+            <h2>{text.sections[key]}</h2>
             <MethodValue name={key} value={method[key]} />
             {key === 'example' && diagram && <MethodDiagram diagram={diagram} methodId={method.id} />}
-          </div>
-        </details>)}
+          </section>)}
       </div>
     </article>
   </>;
