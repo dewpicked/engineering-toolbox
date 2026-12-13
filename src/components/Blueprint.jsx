@@ -19,11 +19,11 @@ export default function Blueprint() {
     const corners = [[-103, -65], [103, -65], [103, 65], [-103, 65]];
     const bolts = [[-80, -45], [80, -45], [80, 45], [-80, 45]];
     context.setLineDash([4, 5]);
-    for (const [x, y] of [...bolts, [0, 0]]) line([[x, y, -80], [x, y, 117]], '#78917d');
-    line([[-140, 0, -55], [145, 0, -55]], '#78917d');
+    for (const [x, y] of [...bolts, [0, 0]]) line([[x, y, -80], [x, y, 117]], '#7997ad');
+    line([[-140, 0, -55], [145, 0, -55]], '#7997ad');
     context.setLineDash([]);
     for (const [z, thickness, radius] of [[-60, 16, 34], [4, 24, 45], [82, 11, 34]]) {
-      const color = z === 4 ? '#38634b' : '#587861';
+      const color = z === 4 ? '#005b85' : '#386d8d';
       const outline = height => corners.map(([x, y]) => [x, y, height]);
       line(outline(z), color, true);
       line(outline(z - thickness).slice(1), color);
