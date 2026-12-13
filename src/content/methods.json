@@ -64,34 +64,6 @@
     ]
   },
   {
-    "id": "operational-data-review",
-    "title": "Operational Data Review",
-    "purpose": "Use existing records to estimate how often a candidate problem occurs, which contexts it affects and what consequences are measurable.",
-    "when": "When an observation or interview suggests a problem and logs, service records or measurements can help establish its scale.",
-    "inputs": [
-      "A candidate problem and a proposed indicator with a unit and denominator",
-      "Relevant records with known coverage, period and recording practices"
-    ],
-    "steps": [
-      "Define the event, period, affected population and comparison group before counting. Decide what would count as a direct observation versus a proxy.",
-      "Check sources for gaps, duplicates, inconsistent codes and differences in who records events. Document any exclusions.",
-      "Count events against meaningful exposure, such as events per changeover, and compare relevant shifts or setups. Report the sample size and show variation as well as a typical value.",
-      "Compare the pattern with observations and interviews. Identify plausible alternative explanations and state what the records support and what remains uncertain."
-    ],
-    "example": "Review changeover timestamps and maintenance logs to see where delays cluster. Report how many changeovers were logged per shift. If timestamps capture total downtime but omit repeated priming checks, use them to describe delay and collect observations to test the suspected cause.",
-    "output": "An evidence summary with event definitions, denominators, comparisons, data limitations and implications for the candidate need.",
-    "pitfalls": [
-      "Comparing raw event counts for shifts with different numbers of changeovers",
-      "Assuming an unrecorded event did not occur",
-      "Treating delay as proof that one suspected cause is responsible"
-    ],
-    "prompt": "Given [candidate problem, data definitions and anonymised summaries], propose indicators, denominators and comparisons. Identify missingness, recording bias and competing explanations. Distinguish direct measures from proxies and suggest a focused follow-up to corroborate the findings.",
-    "references": [
-      "Department for Environment, Food & Rural Affairs, Digital Service Manual, Research methods, guidance on support ticket and service desk data."
-    ],
-    "category": "Understand needs"
-  },
-  {
     "id": "user-scenarios",
     "title": "User Scenarios",
     "category": "Understand needs",

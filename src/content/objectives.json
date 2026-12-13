@@ -5,10 +5,6 @@
     "description": "Gather firsthand evidence, identify where people struggle and check how often the problem matters.",
     "recommendations": [
       {
-        "method": "operational-data-review",
-        "reason": "Check the frequency and consequences of a suspected problem using existing records."
-      },
-      {
         "method": "stakeholder-analysis",
         "reason": "Identify whose perspective is missing and who can provide evidence."
       },

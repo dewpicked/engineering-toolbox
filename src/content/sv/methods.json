@@ -49,29 +49,6 @@
     ],
     "prompt": "Utgå från [behov, arbetsflöde och anonymiserat underlag]. Kartlägg vem som upplever problemet, vem som kan bidra med belägg och vem som påverkar beslut. Föreslå en neutral fråga och nästa uppföljning för varje grupp."
   },
-  "operational-data-review": {
-    "title": "Analys av driftdata",
-    "purpose": "Bedöm ett möjligt problems frekvens, sammanhang och mätbara konsekvenser med befintliga data.",
-    "when": "När observationer eller intervjuer pekar på ett problem vars omfattning behöver uppskattas.",
-    "inputs": [
-      "En behovskandidat och indikator med enhet och nämnare",
-      "Kända datakällor, tidsperiod och registreringsrutiner"
-    ],
-    "steps": [
-      "Definiera händelse, tidsperiod, målgrupp och jämförelse. Skilj direkta mått från indirekta indikatorer.",
-      "Kontrollera täckning, luckor, dubbletter och skillnader i registreringen.",
-      "Jämför exempelvis händelser per omställning och redovisa antal fall och variation.",
-      "Jämför med andra belägg. Beskriv alternativa förklaringar och kvarvarande osäkerhet."
-    ],
-    "example": "Jämför omställningstider med underhållsloggar för pumpen. Om loggen visar total stopptid men saknar omkontroller styrker den förekomst av förseningar. Samla observationer för att undersöka den misstänkta orsaken.",
-    "output": "En underlagssammanställning med definitioner, nämnare, jämförelser och databegränsningar.",
-    "pitfalls": [
-      "Jämföra råa antal för olika exponeringsnivåer",
-      "Tolka utebliven registrering som utebliven händelse",
-      "Förväxla samband med orsak"
-    ],
-    "prompt": "Föreslå indikatorer, nämnare och jämförelser utifrån [problem och anonymiserade data]. Markera bortfall, registreringsbias och alternativa förklaringar. Föreslå en uppföljning för att styrka fynden."
-  },
   "user-scenarios": {
     "title": "Användarscenarier",
     "purpose": "Beskriv hur en person når ett mål i sitt sammanhang för att upptäcka krav på konstruktionen.",

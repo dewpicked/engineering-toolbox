@@ -3,7 +3,6 @@
     "title": "Hitta ouppfyllda behov",
     "description": "Samla förstahandsunderlag, hitta hinder i arbetet och undersök hur ofta problemet får konsekvenser.",
     "reasons": {
-      "operational-data-review": "Kontrollera frekvens och konsekvenser i befintliga data.",
       "stakeholder-analysis": "Identifiera vilka perspektiv som saknas och vem som kan bidra med belägg.",
       "needs-analysis": "Formulera behovet från underlaget och identifiera vad som återstår att kontrollera."
     }
