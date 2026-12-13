@@ -102,19 +102,24 @@
     ],
     "steps": [
       "Trace each requirement to a need or governing constraint.",
-      "Write one obligation per statement with a measurable limit and applicable conditions.",
+      "Write one obligation per statement. Name the product or component and state the performance or condition it shall achieve. Include a measurable limit, units and the conditions that apply.",
+      "Make acceptance criteria self-contained. Use competitor benchmarks to justify a fixed target for your product. Keep the benchmark, model and measurement details in the rationale.",
+      "Prefer positive wording that describes a successful outcome. Define what passing means in observable terms. If an explicit prohibition is needed, specify the forbidden event and how to verify its absence.",
       "Assign a verification method and capture unresolved thresholds as decisions.",
       "Review for feasibility, ambiguity, conflicts and coverage before baselining."
     ],
-    "example": "The enclosure shall limit mass to 2.4 kg in its fully assembled configuration, including fasteners. Verify by weighing the assembly on a calibrated balance.",
+    "example": "Size: “The enclosure shall have an overall width of 180 mm or less when fully assembled, including fasteners.” Measure across its widest points. If a competitor measurement informed 180 mm, record the benchmark in the rationale. Load: “The installed bracket shall remain structurally intact during and after a 10 N downward load applied at the free end for 60 s.” Verify by applying the load and inspecting for visible cracks or separation. Both values are illustrative.",
     "output": "A requirement set with identifiers, sources, limits, rationale and verification methods.",
     "pitfalls": [
       "Using terms such as lightweight without a limit",
-      "Mixing several obligations in one requirement"
+      "Mixing several obligations in one requirement",
+      "Using a moving comparison such as “smaller than competitors” as the acceptance criterion",
+      "Using “shall not break under 10 N” without defining direction, load location, duration or how to judge failure"
     ],
-    "prompt": "Rewrite [needs and constraints] as atomic, verifiable requirements. Include source, operating condition, acceptance criterion and verification method. Flag any limits that require a decision.",
+    "prompt": "Rewrite [needs and constraints] as single, verifiable requirements. State the expected outcome positively where practical. Include the subject, metric, limit, units, applicable conditions and verification method. Move competitor comparisons to the rationale and flag missing limits or pass criteria for decision. Preserve any necessary explicit prohibitions.",
     "references": [
-      "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
+      "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements.",
+      "NASA Systems Engineering Handbook, Appendix C: How to Write a Good Requirement."
     ]
   },
   {

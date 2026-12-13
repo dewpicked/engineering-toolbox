@@ -81,17 +81,21 @@
     ],
     "steps": [
       "Spåra varje krav till dess behov eller styrande begränsning.",
-      "Skriv ett åtagande per krav med mätbar gräns och villkor.",
+      "Skriv ett åtagande per krav. Ange vilken produkt eller komponent kravet gäller och vad den ska uppnå. Ta med mätbar gräns, enhet och tillämpliga villkor.",
+      "Gör acceptanskriteriet självständigt. Använd konkurrentjämförelser för att motivera ett fast gränsvärde för den egna produkten. Spara jämförelsen, modelluppgifterna och mätvillkoren i kravets motivering.",
+      "Formulera helst kravet positivt genom att beskriva godkänt utfall. Gör det möjligt att observera och bedöma utfallet. Om ett uttryckligt förbud behövs, definiera den förbjudna händelsen och hur ni verifierar att den uteblir.",
       "Ange verifieringsmetod och markera olösta gränsvärden.",
       "Granska genomförbarhet, tydlighet, konflikter och täckning."
     ],
-    "example": "Kapslingen ska väga högst 2,4 kg komplett med fästelement. Verifiera genom att väga monteringen på kalibrerad våg.",
+    "example": "Storlek: ”Kapslingen ska ha en total bredd på högst 180 mm när den är komplett monterad, inklusive fästelement.” Mät mellan de yttersta punkterna. Om en konkurrentmätning ligger bakom gränsvärdet, dokumentera den i motiveringen. Last: ”Det monterade fästet ska förbli strukturellt intakt under och efter en nedåtriktad kraft på 10 N som appliceras i den fria änden i 60 s.” Verifiera genom att applicera lasten och kontrollera om synliga sprickor eller separation uppstår. Värdena är exempel.",
     "output": "Krav med ID, källor, gränser, motivering och verifieringsmetoder.",
     "pitfalls": [
       "Använda ord som lätt utan mätbart värde",
-      "Blanda flera åtaganden i samma krav"
+      "Blanda flera åtaganden i samma krav",
+      "Använda en föränderlig jämförelse som ”mindre än konkurrenterna” som acceptanskriterium",
+      "Skriva ”får inte gå sönder under 10 N” utan att ange riktning, lastpunkt, varaktighet eller hur ett fel bedöms"
     ],
-    "prompt": "Skriv verifierbara krav från [behov och begränsningar]. Ange källa, villkor, acceptanskriterium och verifieringsmetod. Markera gränsvärden som kräver beslut."
+    "prompt": "Skriv om [behov och begränsningar] till enskilda, verifierbara krav. Beskriv önskat utfall positivt där det är lämpligt. Ange objekt, mätstorhet, gränsvärde, enhet, villkor och verifieringsmetod. Lägg konkurrentjämförelser i motiveringen och markera värden eller acceptanskriterier som behöver beslutas. Behåll nödvändiga uttryckliga förbud."
   },
   "requirements-prioritisation": {
     "title": "Kravprioritering",
