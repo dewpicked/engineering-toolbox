@@ -12,28 +12,145 @@
     {
       "method": "needs-analysis",
       "action": "Operatörerna lägger tid på att dra åt skruvar varje gång de sätter in ett fäste i kontrollfixturen.",
-      "output": "Behov: snabbare iläggning med bibehållen repeterbarhet och åtkomst för mätning."
+      "output": "Behov: snabbare iläggning med bibehållen repeterbarhet och åtkomst för mätning.",
+      "diagram": {
+        "type": "flow",
+        "title": "Vad behöver förändras?",
+        "tracks": [
+          {
+            "nodes": [
+              {
+                "title": "Observerat",
+                "detail": "Skruvar dras åt vid varje iläggning"
+              },
+              {
+                "title": "Förbättra",
+                "detail": "Korta iläggningstiden",
+                "emphasis": true
+              },
+              {
+                "title": "Bevara",
+                "detail": "Repeterbarhet och probåtkomst"
+              }
+            ]
+          }
+        ],
+        "caption": "Mät tiden från att fästet placeras till att det är klart för kontroll."
+      }
     },
     {
       "method": "functional-analysis",
       "action": "Dela upp behovet i tre uppgifter som fixturen ska klara.",
-      "output": "Positionera fästet → håll det stadigt → ge mätproben åtkomst."
+      "output": "Ta med de tre funktionerna in i matrisen.",
+      "diagram": {
+        "type": "flow",
+        "title": "Fixturens funktioner",
+        "tracks": [
+          {
+            "nodes": [
+              {
+                "title": "Positionera",
+                "detail": "Ge fästet ett repeterbart läge"
+              },
+              {
+                "title": "Håll fast",
+                "detail": "Behåll läget under mätningen"
+              },
+              {
+                "title": "Ge åtkomst",
+                "detail": "Ge mätproben fri väg till mätytorna"
+              }
+            ]
+          }
+        ],
+        "caption": "Varje funktion kan uppfyllas med flera lösningsprinciper."
+      }
     },
     {
       "method": "morphological-matrix",
       "action": "Pröva olika lösningsprinciper för varje uppgift och kombinera dem till två koncept.",
-      "output": "A: positioneringsstift, spännklämma och öppen sida. B: V-block, vakuumdyna och upphöjda stöd."
+      "output": "Skissa båda kombinationerna för att se hur delarna passar ihop.",
+      "diagram": {
+        "type": "table",
+        "title": "Kombinera en princip per funktion",
+        "columns": [
+          "Funktion",
+          "Koncept A",
+          "Koncept B"
+        ],
+        "rows": [
+          [
+            "Positionera",
+            "Positioneringsstift",
+            "V-block"
+          ],
+          [
+            "Håll fast",
+            "Spännklämma",
+            "Vakuumdyna"
+          ],
+          [
+            "Ge åtkomst",
+            "Öppen sida",
+            "Upphöjda stöd"
+          ]
+        ],
+        "caption": "Varje kolumn är en kombination att skissa."
+      }
     },
     {
       "method": "tjalve",
       "title": "Konceptgenerering",
       "action": "Skissa var stöden och klämman sitter, hur krafterna verkar och hur mätproben når fästet.",
-      "output": "Flytta spännklämman ur probens väg. Undersök om vakuumdynan kan positionera fästet repeterbart."
+      "output": "Flytta spännklämman ur probens väg. Undersök om vakuumdynan kan positionera fästet repeterbart.",
+      "diagram": {
+        "type": "fixture-layouts",
+        "title": "Skissa de två layouterna",
+        "layouts": [
+          {
+            "position": "pins",
+            "label": "A · Stift och spännklämma",
+            "detail": "Klämman ligger ovanför arbetsstycket i vyn, utanför probens väg."
+          },
+          {
+            "position": "vacuum",
+            "label": "B · V-block och vakuumdyna",
+            "detail": "Upphöjda stöd ger plats för proben. Kontrollera att fästet hamnar i samma läge varje gång."
+          }
+        ],
+        "caption": "Principskisser uppifrån. I båda skisserna närmar sig proben från höger."
+      }
     },
     {
       "method": "pugh-matrix",
       "action": "Jämför koncepten med skruvfixturen. I det här exemplet visar ett bänkprov att vakuumkonceptet inte klarar repeterbarhetskravet.",
-      "output": "Bygg en prototyp med spännklämma. Verifiera iläggningstid, repeterbarhet och probåtkomst före konceptval."
+      "output": "Bygg en prototyp med spännklämma. Verifiera iläggningstid, repeterbarhet och probåtkomst före konceptval.",
+      "diagram": {
+        "type": "table",
+        "title": "Vad går vidare?",
+        "columns": [
+          "Koncept",
+          "Underlag och beslut"
+        ],
+        "rows": [
+          [
+            "Skruvfixtur",
+            "Behåll som referens för repeterbarhet och iläggningstid."
+          ],
+          [
+            "A · Spännklämma",
+            {
+              "text": "Bygg prototyp och mät iläggningstid, repeterbarhet och åtkomst.",
+              "selected": true
+            }
+          ],
+          [
+            "B · Vakuumdyna",
+            "Bänkprovet hamnade utanför repeterbarhetsgränsen."
+          ]
+        ],
+        "caption": "Sålla bort det underkända konceptet innan ni jämför önskemål mot referensen."
+      }
     }
   ]
 }

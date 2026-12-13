@@ -12,28 +12,145 @@
     {
       "method": "needs-analysis",
       "action": "Operators spend time tightening screws each time they load a bracket into the inspection fixture.",
-      "output": "Need: faster bracket loading while preserving measurement repeatability and access."
+      "output": "Need: faster bracket loading while preserving measurement repeatability and access.",
+      "diagram": {
+        "type": "flow",
+        "title": "What needs to change?",
+        "tracks": [
+          {
+            "nodes": [
+              {
+                "title": "Observed",
+                "detail": "Tighten screws on every load"
+              },
+              {
+                "title": "Improve",
+                "detail": "Shorten loading time",
+                "emphasis": true
+              },
+              {
+                "title": "Preserve",
+                "detail": "Repeatability and probe access"
+              }
+            ]
+          }
+        ],
+        "caption": "Measure loading time from placing the bracket to having it ready for inspection."
+      }
     },
     {
       "method": "functional-analysis",
       "action": "Break the need into three jobs the fixture must perform.",
-      "output": "Locate the bracket → hold it steady → provide probe access."
+      "output": "Carry these three functions into the matrix.",
+      "diagram": {
+        "type": "flow",
+        "title": "Fixture functions",
+        "tracks": [
+          {
+            "nodes": [
+              {
+                "title": "Locate",
+                "detail": "Seat the bracket at a repeatable position"
+              },
+              {
+                "title": "Retain",
+                "detail": "Hold it in that position during measurement"
+              },
+              {
+                "title": "Provide access",
+                "detail": "Give the probe a clear path to the measured surfaces"
+              }
+            ]
+          }
+        ],
+        "caption": "Each function can be solved by more than one working principle."
+      }
     },
     {
       "method": "morphological-matrix",
       "action": "Try a different working principle for each job and combine them into two concepts.",
-      "output": "A: locating pins, toggle clamp and open side. B: V-block, vacuum pad and raised supports."
+      "output": "Sketch both combinations to check how the parts fit together.",
+      "diagram": {
+        "type": "table",
+        "title": "Combine one principle per function",
+        "columns": [
+          "Function",
+          "Concept A",
+          "Concept B"
+        ],
+        "rows": [
+          [
+            "Locate",
+            "Locating pins",
+            "V-block"
+          ],
+          [
+            "Retain",
+            "Toggle clamp",
+            "Vacuum pad"
+          ],
+          [
+            "Provide access",
+            "Open side",
+            "Raised supports"
+          ]
+        ],
+        "caption": "Each column is one combination to sketch."
+      }
     },
     {
       "method": "tjalve",
       "title": "Concept generation",
       "action": "Sketch where the supports and clamp go, which way the forces act and how the probe reaches the bracket.",
-      "output": "Move the toggle clamp clear of the probe path. Check whether the vacuum pad can seat the bracket repeatably."
+      "output": "Move the toggle clamp clear of the probe path. Check whether the vacuum pad can seat the bracket repeatably.",
+      "diagram": {
+        "type": "fixture-layouts",
+        "title": "Sketch the two layouts",
+        "layouts": [
+          {
+            "position": "pins",
+            "label": "A · Pins and toggle clamp",
+            "detail": "The clamp sits above the part in this view, clear of the probe path."
+          },
+          {
+            "position": "vacuum",
+            "label": "B · V-block and vacuum pad",
+            "detail": "Raised supports give probe clearance. Check whether the part seats consistently."
+          }
+        ],
+        "caption": "Schematic top views. In both sketches the probe approaches from the right."
+      }
     },
     {
       "method": "pugh-matrix",
       "action": "Compare both concepts with the screw-fastened fixture. In this example, a bench check ruled out the vacuum concept on repeatability.",
-      "output": "Prototype the toggle-clamp concept. Verify loading time, repeatability and probe access before selecting it."
+      "output": "Prototype the toggle-clamp concept. Verify loading time, repeatability and probe access before selecting it.",
+      "diagram": {
+        "type": "table",
+        "title": "What goes forward?",
+        "columns": [
+          "Concept",
+          "Evidence and decision"
+        ],
+        "rows": [
+          [
+            "Screw fixture",
+            "Keep as the reference for repeatability and loading time."
+          ],
+          [
+            "A · Toggle clamp",
+            {
+              "text": "Prototype and measure loading time, repeatability and access.",
+              "selected": true
+            }
+          ],
+          [
+            "B · Vacuum pad",
+            "Bench check fell outside the repeatability limit."
+          ]
+        ],
+        "caption": "Screen the failed concept before comparing preferences against the reference."
+      }
     }
   ]
 }

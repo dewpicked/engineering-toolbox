@@ -61,10 +61,10 @@ function ClampLayouts({ layouts }) {
   </div>;
 }
 
-export default function MethodDiagram({ diagram, methodId }) {
+export default function MethodDiagram({ diagram, methodId, headingLevel: Heading = 'h3' }) {
   const titleId = methodId + '-diagram';
   return <figure className="method-diagram" aria-labelledby={titleId}>
-    <h3 id={titleId}>{diagram.title}</h3>
+    <Heading id={titleId}>{diagram.title}</Heading>
     {diagram.type === 'table' ? <DiagramTable {...diagram} /> :
       diagram.type === 'layouts' ? <ClampLayouts layouts={diagram.layouts} /> :
         <Flow tracks={diagram.tracks} direction={diagram.direction} boundary={diagram.type === 'box'} />}

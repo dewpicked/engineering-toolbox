@@ -113,7 +113,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
   border-radius: 4px;
   background: #fff;
 }
-.method-diagram h3 {
+.method-diagram :is(h3, h4) {
   margin-bottom: 12px;
   font-size: 1rem;
   font-weight: 750;
@@ -245,3 +245,38 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
 @media (max-width: 400px) {
   .demo-controls .button { flex: 1 1 auto; gap: 7px; padding-inline: 9px; }
 }
+
+.demo-slide .diagram-stage { align-content: stretch; }
+.demo-slide .diagram-table th, .demo-slide .diagram-table td { min-width: 0; overflow-wrap: anywhere; }
+.fixture-layout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.fixture-layout {
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #eef5fa;
+  font-size: .82rem;
+}
+.fixture-layout strong { display: block; min-height: 2.5em; }
+.fixture-layout p { margin-top: .25rem; font-size: .78rem; }
+.fixture-plan { position: relative; max-width: 190px; height: 6.25rem; margin-inline: auto; }
+.fixture-plan span { position: absolute; }
+.fixture-base { inset: 20% 14% 12% 4%; border: 1px solid #7997ad; border-radius: 5px; background: #fff; }
+.fixture-workpiece { inset: 36% 32% 26% 27%; border: 2px solid #005b85; border-radius: 3px; background: #d7ecf7; }
+.fixture-plan-pins .fixture-locator {
+  top: 42%; left: 21%; width: .48rem; height: .48rem;
+  border-radius: 50%; background: #005b85;
+  box-shadow: 0 .85rem 0 #005b85;
+}
+.fixture-plan-pins .fixture-hold {
+  top: 16%; left: 43%; width: 14%; height: 20%;
+  border: 1px solid #a95026; border-radius: 2px; background: #f7c4a8;
+}
+.fixture-plan-vacuum .fixture-locator {
+  top: 40%; left: 21%; width: 16%; height: 34%;
+  border: solid #005b85; border-width: 0 0 2px 2px; transform: rotate(45deg);
+}
+.fixture-plan-vacuum .fixture-hold {
+  top: 44%; left: 40%; width: 19%; height: 22%;
+  border: 1px solid #a95026; border-radius: 50%; background: #f7c4a8;
+}
+.fixture-probe { top: 33%; right: 3%; color: #005b85; font-size: 1.65rem; font-weight: 700; }

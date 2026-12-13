@@ -40,6 +40,10 @@ test('both demo paths connect to methods with localised guidance on when to skip
     for (const step of locale.demo.steps) {
       assert.ok(locale.methods.some(method => method.id === step.method), step.method);
       assert.ok(step.action && step.output);
+      assert.ok(step.diagram?.title && step.diagram.caption, step.method);
+      if (step.diagram.type === "table") {
+        assert.ok(step.diagram.rows.every(row => row.length === step.diagram.columns.length), step.method);
+      }
     }
   }
   for (const [index, method] of sv.methods.entries()) {

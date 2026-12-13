@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useLocale } from '../LocaleContext.js';
+import FixtureLayouts from './FixtureLayouts.jsx';
+import MethodDiagram from './MethodDiagram.jsx';
 
 export default function Demo() {
   const { text, demo, methods } = useLocale();
@@ -25,6 +27,9 @@ export default function Demo() {
         <p className="eyebrow">{count}</p>
         <h3 id="demo-slide-title" aria-live="polite" aria-atomic="true">{title}</h3>
         <p>{step.action}</p>
+        {step.diagram.type === 'fixture-layouts'
+          ? <FixtureLayouts diagram={step.diagram} />
+          : <MethodDiagram diagram={step.diagram} methodId={'demo-' + step.method} headingLevel="h4" />}
         <p className="demo-output">{step.output}</p>
       </article>
       <div className="demo-controls">
