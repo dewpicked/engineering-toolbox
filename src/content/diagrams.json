@@ -1,13 +1,36 @@
 {
+  "needs-analysis": {
+    "title": "Three parts of a need statement",
+    "type": "table",
+    "columns": [
+      "Part",
+      "Dosing pump changeover example"
+    ],
+    "rows": [
+      [
+        "Problem",
+        "Operators are unsure when priming is complete."
+      ],
+      [
+        "Population and context",
+        "Line operators during dosing pump changeover."
+      ],
+      [
+        "Desired outcome",
+        "Fewer repeated checks and shorter time to resume production."
+      ]
+    ],
+    "caption": "Each row answers a different question. Use observations to justify the problem and scope, and choose an outcome the team can check."
+  },
   "stakeholder-analysis": {
     "title": "Influence and impact map",
     "type": "table",
     "columns": ["Impact on stakeholder", "Lower decision influence", "Higher decision influence"],
     "rows": [
-      ["Higher impact", "Operators · observe priming tasks", "Quality engineers · agree contamination criteria"],
-      ["Lower impact", "Training team · share operating changes", "Procurement · consult on supplier constraints"]
+      ["Higher impact", "Line operators · observe repeated checks", "Production leads · compare changeover records"],
+      ["Lower impact", "Maintenance · check fault histories", "Quality engineers · confirm release criteria"]
     ],
-    "caption": "Illustrative map for the dosing pump. Use the two dimensions to plan engagement and confirm who owns each decision."
+    "caption": "Illustrative map for the dosing pump changeover. Confirm how each group is affected and who actually owns each decision."
   },
   "user-scenarios": {
     "title": "Feeder jam recovery",

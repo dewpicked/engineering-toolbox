@@ -2,15 +2,15 @@
   {
     "id": "understand",
     "title": "Understand users and stakeholders",
-    "description": "Clarify who the product serves and what they need.",
+    "description": "Frame an unmet need and identify whose perspective or evidence can help you validate it.",
     "recommendations": [
       {
         "method": "needs-analysis",
-        "reason": "Turn observations and requests into evidence-backed needs."
+        "reason": "Draft a solution-independent need statement around a problem, population and outcome."
       },
       {
         "method": "stakeholder-analysis",
-        "reason": "Identify who should inform or approve decisions."
+        "reason": "Find who experiences the need, who can validate it and who influences the decision."
       },
       {
         "method": "user-scenarios",

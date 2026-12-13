@@ -3,26 +3,31 @@
     "id": "needs-analysis",
     "title": "Needs Analysis",
     "category": "Understand needs",
-    "purpose": "Turn evidence about how people use a product into solution-independent needs.",
-    "when": "When the brief is vague or users are asking for specific features before the problem is understood.",
+    "purpose": "Turn observations into a focused, solution-independent need statement using the problem, affected population and desired outcome.",
+    "when": "When an observation, complaint or feature request points to an unmet need that merits investigation. This approach adapts the Identify phase of Stanford Biodesign to product engineering.",
     "inputs": [
-      "User observations and interview notes",
-      "Product boundary and intended users"
+      "First-hand observations or interview notes with the task, setting and workaround",
+      "An initial description of the affected group and existing alternatives",
+      "Evidence of frequency and consequence, or a plan to collect it"
     ],
     "steps": [
-      "Observe representative tasks and capture direct quotes or workarounds.",
-      "Interpret each observation as a positive statement of what the product enables.",
-      "Group related needs, preserve evidence and validate the wording with users.",
-      "Flag unsupported needs for follow-up and agree which needs matter most."
+      "Record what happened, to whom and under what conditions. Capture workarounds and observable consequences. Mark interpretations as hypotheses.",
+      "Define the problem and the population. Describe the obstacle and specify who encounters it in what setting.",
+      "Name the outcome that should improve. Use an observable effect such as fewer repeated checks or shorter time to confirm readiness. Record baseline and target values only when supported.",
+      "Draft a statement using “A way to address [problem] for [population and context] so that [desired outcome].” Check whether multiple kinds of solutions could satisfy it.",
+      "Test the statement with affected people and others who witness or own the outcome. Look for cases where the problem does not occur. Refine the scope and record evidence gaps."
     ],
-    "example": "A technician props open a battery cover with a screwdriver. Record “The technician can keep the service opening clear while using both hands” and trace it to the observation.",
-    "output": "A hierarchy of validated needs with evidence, relative importance and open questions.",
+    "example": "During dosing pump changeover, operators repeat priming checks because they are unsure when the pump is ready. Draft need statement: “A way to resolve uncertainty about dosing pump readiness for line operators during changeover so they can reduce repeated checks and resume production sooner.” Confirm how often checks are repeated and how much time they add before setting a target.",
+    "output": "A draft or validated need statement with its source observations, affected population, outcome indicators and open questions.",
     "pitfalls": [
-      "Recording a requested feature as a need",
-      "Treating frequent comments as proof of importance"
+      "Naming a solution such as an indicator light in the statement",
+      "Defining the population so broadly that the operating context disappears",
+      "Using a vague outcome such as “better usability” without an observable effect",
+      "Treating one observation, or an invented numerical target, as validated evidence"
     ],
-    "prompt": "Group my observations into solution-independent needs. For each, cite the source observation, identify uncertain interpretations and suggest a validation question. Evidence: [paste anonymised notes].",
+    "prompt": "Using [anonymised observations], extract the problem, affected population and context, and desired outcome. Write a solution-independent need statement. Cite the observation behind each claim, flag gaps or conflicting evidence, and suggest outcome indicators and neutral validation questions. Do not invent baseline values or targets.",
     "references": [
+      "Stanford Mussallem Center for Biodesign, The Biodesign Innovation Process, Identify phase.",
       "Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang, Product Design and Development, 7th ed., chapters on customer needs, specifications and concept development."
     ]
   },
@@ -30,26 +35,31 @@
     "id": "stakeholder-analysis",
     "title": "Stakeholder Analysis",
     "category": "Understand needs",
-    "purpose": "Identify who affects the design, who is affected and whose input is needed for decisions.",
-    "when": "When responsibilities, approval rights or effects across the product life cycle are unclear.",
+    "purpose": "Identify who experiences an unmet need, who can validate it and who influences decisions about addressing it.",
+    "when": "Use while exploring a need to uncover missing perspectives, conflicting success criteria and dependencies across the product life cycle.",
     "inputs": [
-      "Product and life-cycle boundary",
-      "Known users, operators and decision makers"
+      "Draft need statement or observed problem, including the setting",
+      "Current workflow and the people involved in it",
+      "Known decision and approval roles, with uncertainties marked"
     ],
     "steps": [
-      "List stakeholders across manufacture, installation, operation, service and disposal.",
-      "Record interests, concerns, influence and exposure to consequences.",
-      "Identify decision owners and develop an engagement plan for each group.",
-      "Validate the map with stakeholders and revisit it when scope changes."
+      "Follow the current workflow and list the people directly and indirectly affected, including users, beneficiaries, maintainers, buyers and approval roles where relevant.",
+      "Record each group’s stake in the outcome, the consequences they bear and the decisions they influence. One group can fill several roles.",
+      "Identify who can provide first-hand evidence, who can check frequency or consequence, and who sets constraints. Include highly affected groups with little decision authority.",
+      "Plan observations and neutral interviews. Ask for recent examples, exceptions, current alternatives and how each group recognises a good outcome.",
+      "Compare accounts, flag conflicts and update the need statement or its scope where the evidence warrants it."
     ],
-    "example": "For a dosing pump, operators value clear priming feedback, service staff need seal access and quality engineers own contamination acceptance criteria.",
-    "output": "A stakeholder map with interests, decision authority and agreed engagement actions.",
+    "example": "For the dosing pump changeover, observe line operators to see when priming checks are repeated, ask production leads about changeover records, ask maintenance which faults can resemble incomplete priming, and ask quality engineering what evidence is required before release.",
+    "output": "A stakeholder map with each group’s stake, influence, evidence to collect and next engagement action. Record disagreements and the resulting changes to the need statement.",
     "pitfalls": [
-      "Confusing authority with exposure to risk",
-      "Omitting installers, maintainers or downstream users"
+      "Interviewing approvers while overlooking people who experience the problem",
+      "Equating decision authority with exposure to consequences",
+      "Asking whether people like a proposed feature before understanding their current workflow",
+      "Combining conflicting stakeholder criteria into an apparent consensus"
     ],
-    "prompt": "Map stakeholders for [product and context]. Identify their interests, potential impact, decision rights and a suitable engagement action. Mark unknown ownership explicitly.",
+    "prompt": "Given [draft need statement, workflow and anonymised evidence], map who experiences the problem, who is affected indirectly, who can provide evidence and who influences or owns decisions. For each group, list its stake, a neutral interview question and the next validation action. Mark unknowns and conflicting criteria.",
     "references": [
+      "Stanford Mussallem Center for Biodesign, Innovation Fellowship Program Curriculum, needs finding and needs screening.",
       "NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev. 2, sections on stakeholder expectations and technical requirements."
     ]
   },
