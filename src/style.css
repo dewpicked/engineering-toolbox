@@ -184,3 +184,11 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.06; font-weight: 700;
   .diagram-flow:has(.diagram-branch) .diagram-arrow { align-self: stretch; min-height: 0; }
   .diagram-branch { margin-inline-start: 24px; }
 }
+
+.about-section {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  scroll-margin-top: 1.5rem;
+}
+.about-section p { max-width: 68ch; color: var(--muted); line-height: 1.65; }
+.about-section p + p { margin-top: .75rem; }
+.site-footer a[href="/#about"]:hover { text-decoration: underline; }

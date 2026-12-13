@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, methods, objectives, resolveRoute, recommendedMethods, searchMethods } from './catalog.js';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
+import about from './content/about.json';
 import './style.css';
 
 const route = resolveRoute(location.pathname);
@@ -28,7 +29,7 @@ function App() {
       </div>
     </header>
     <main id="main" className="shell" tabIndex="-1"><Page /></main>
-    <footer className="site-footer"><div className="shell"><a className="brand" href="/"><Mark />Engineering Toolbox</a><span>Product development methods</span></div></footer>
+    <footer className="site-footer"><div className="shell"><a className="brand" href="/"><Mark />Engineering Toolbox</a><a href="/#about">About</a></div></footer>
   </>;
 }
 
@@ -44,6 +45,9 @@ function Page() {
 }
 
 function Home() {
+  useEffect(() => {
+    if (location.hash === '#about') document.getElementById('about')?.scrollIntoView();
+  }, []);
   return <>
     <section className="hero">
       <div className="hero-content">
@@ -70,6 +74,10 @@ function Home() {
           <p>Choose an objective and see which methods fit, with a reason for each recommendation.</p>
         </a>
       </div>
+    </section>
+    <section id="about" className="about-section" aria-labelledby="about-title">
+      <h2 id="about-title" className="section-title">{about.title}</h2>
+      {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </section>
   </>;
 }
