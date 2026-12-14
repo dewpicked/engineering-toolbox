@@ -1,22 +1,21 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import pdfMake from 'pdfmake/build/pdfmake.js';
 import fonts from 'pdfmake/build/vfs_fonts.js';
-import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
+import TrainingCarrier from './pdf/TrainingCarrier.jsx';
+import mono from './pdf/SourceCodePro-Regular.ttf?inline';
 import Oscar from './components/Oscar.jsx';
 import PrincipleDiagram from './components/PrincipleDiagram.jsx';
-import { buildOscarPresentation, oscarPdfFilename } from './presentation.js';
+import { buildOscarPresentation, oscarPdfFilename, trainingMono } from './presentation.js';
 
 pdfMake.addVirtualFileSystem(fonts);
+pdfMake.addVirtualFileSystem({ [trainingMono]: mono.split(',')[1] });
+pdfMake.addFonts({ TrainingMono: { normal: trainingMono } });
 
 const art = {
-  oscar: pose => renderToStaticMarkup(<Oscar pose={pose} />),
-  principle: figure => renderToStaticMarkup(<PrincipleDiagram kind={figure.kind} labels={figure.labels} />),
-  bike(variant, colors) {
-    return renderToStaticMarkup(<BikeCarrierSketch variant={variant} />)
-      .replaceAll('currentColor', colors.ink)
-      .replaceAll('var(--sketch-accent)', colors.accent)
-      .replaceAll('var(--sketch-paper)', colors.paper)
-      .replaceAll('var(--surface)', '#ffffff');
+  oscar: pose => renderToStaticMarkup(<Oscar pose={pose} presentation />),
+  principle: figure => renderToStaticMarkup(<PrincipleDiagram kind={figure.kind} labels={figure.labels} presentation />),
+  bike(variant, colors, labels) {
+    return renderToStaticMarkup(<TrainingCarrier variant={variant} colors={colors} labels={labels} />);
   },
 };
 

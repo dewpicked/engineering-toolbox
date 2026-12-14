@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import pdfMake from 'pdfmake/build/pdfmake.js';
 import fonts from 'pdfmake/build/vfs_fonts.js';
 import { getLocale } from '../src/locales.js';
-import { buildOscarPresentation, oscarPageSize, oscarPdfFilename, oscarTrainingSlides } from '../src/presentation.js';
+import { buildOscarPresentation, oscarPageSize, oscarPdfFilename, oscarTrainingSlides, trainingMono } from '../src/presentation.js';
 
 pdfMake.addVirtualFileSystem(fonts);
+pdfMake.addVirtualFileSystem({ [trainingMono]: readFileSync(new URL('../src/pdf/SourceCodePro-Regular.ttf', import.meta.url)).toString('base64') });
+pdfMake.addFonts({ TrainingMono: { normal: trainingMono } });
 
 // Keep the production aspect ratios so the pagination test covers the same layout.
 const art = {
   oscar: () => '<svg viewBox="0 0 180 202"><path d="M5 5h20v20z"/></svg>',
-  bike: () => '<svg viewBox="0 0 250 112"><path d="M5 5h20v20z"/></svg>',
+  bike: () => '<svg viewBox="10 43 500 194"><path d="M20 70h20v20z"/></svg>',
   principle: figure => {
     const size = figure.kind.startsWith('timeline-') ? '464 187' : figure.kind === 'tradeoff' ? '480 266' : '360 128';
     return `<svg viewBox="0 0 ${size}"><path d="M5 5h20v20z"/></svg>`;

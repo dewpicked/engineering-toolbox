@@ -24,14 +24,18 @@ function Mug() {
   </g>;
 }
 
-export default function Oscar({ pose = 'welcome', size = 'chapter' }) {
+export default function Oscar({ pose = 'welcome', size = 'chapter', presentation = false }) {
   const { tilt, eyes, mouth } = expressions[pose];
   const writing = pose === 'sketch';
   return <svg className={'oscar-portrait oscar-' + size} viewBox="0 0 180 202" aria-hidden="true" focusable="false">
-    <g stroke="#293e3e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M24 173c-16-26-12-52 2-75 9-15-2-42 14-61 16-21 56-23 84-10 34 15 45 38 38 63-7 27 9 52-4 78-15 32-112 41-134 5Z" fill="#eee7d7" stroke="none" />
+    <g stroke="#293e3e" strokeWidth={presentation ? '2.1' : '2.4'} strokeLinecap="round" strokeLinejoin="round">
+      {presentation ? <g>
+        <circle cx="92" cy="106" r="73" fill="#eee7d7" stroke="none" />
+        <path d="M14 163h13m-6-6v12m133-119h14m-7-7v14" fill="none" stroke="#afaa97" strokeWidth="1" />
+      </g> : <path d="M24 173c-16-26-12-52 2-75 9-15-2-42 14-61 16-21 56-23 84-10 34 15 45 38 38 63-7 27 9 52-4 78-15 32-112 41-134 5Z" fill="#eee7d7" stroke="none" />}
       <path d="M33 189v-17q0-30 29-37l19-5h22l20 5q27 7 28 28l-5 26Z" fill="#638685" />
       <path d="M77 130v-16h28v17l-13 13z" fill="#eac0a0" />
+      {presentation && <path d="M39 174q11 6 22 4m82-7q-8 7-17 8m-61-8h14v11H65z" fill="none" stroke="#426566" strokeWidth="1.25" />}
       <path d="m76 129 16 15-13 9-12-18m38-6-13 15 13 9 10-17m-23 16v36m-42-34-4 27m87-29 5 29" fill="none" />
       <g transform={`rotate(${tilt} 91 96)`}>
         <path d="M58 67c-7-8-13-3-13 7 0 8 8 12 12 10m64-17c8-8 15-3 15 7-1 8-7 11-13 10" fill="#eac0a0" />

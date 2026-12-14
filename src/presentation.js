@@ -2,12 +2,14 @@ import english from './content/training.json' with { type: 'json' };
 import swedish from './content/sv/training.json' with { type: 'json' };
 
 export const oscarPageSize = { width: 1280, height: 720 };
+export const trainingMono = 'SourceCodePro-Regular.ttf';
 
 const brand = 'Engineering Toolbox';
 const page = '#f7f6f1';
 const ink = '#233238';
 const muted = '#526067';
 const petrol = '#245563';
+const line = '#c9cfca';
 const margin = 64;
 const width = oscarPageSize.width - margin * 2;
 
@@ -28,7 +30,7 @@ function chapterSlides(step, copy, labels) {
   const { diagram, method, story } = step;
   const exhibit = (title, extra = {}) => ({ type: 'exhibit', title, diagram, ...extra });
   const result = () => exhibit(story.headline, { lead: copy.tool, takeaway: copy.discovery, bike: step.art?.variant });
-  const exercise = () => ({ type: 'discussion', title: copy.exerciseTitle, body: copy.exercise, context: copy.challenge, pose: story.pose });
+  const exercise = () => ({ type: 'discussion', title: copy.exerciseTitle, body: copy.exercise, context: copy.challenge, pose: story.pose ?? 'think' });
 
   switch (method) {
     case 'stakeholder-analysis':
@@ -136,7 +138,7 @@ function text(value, fontSize, options = {}) {
 }
 
 function heading(value, color = petrol, fontSize = 38) {
-  return text(value, fontSize, { bold: true, color, margin: [0, 0, 0, 20] });
+  return text(value, fontSize, { bold: true, color, lineHeight: 1, margin: [0, 0, 0, 16] });
 }
 
 function rule(color, bottom = 25) {
@@ -152,13 +154,14 @@ function illustration(svg, fit, options = {}) {
 
 function technicalTable({ columns, rows }, colors, methodId) {
   const isPugh = methodId === 'pugh-matrix';
+  const isRequirements = methodId === 'requirements-development';
+  const isAssumptionMap = methodId === 'assumption-mapping';
   const widths = {
     'requirements-development': [92, 317, '*'],
     'killer-experiments': [210, '*', 345],
     'pugh-matrix': ['*', 138, 138, 138, 138],
     'pairwise-comparison-chart': [260, '*', '*'],
-    'morphological-matrix': [300, '*'],
-    'assumption-mapping': [190, '*', 267],
+    'assumption-mapping': [185, '*', 250],
     'value-engineering': [250, '*', 330],
   };
   return {
@@ -170,75 +173,132 @@ function technicalTable({ columns, rows }, colors, methodId) {
       widths: widths[methodId] ?? columns.map(() => '*'),
       body: [
         columns.map((title, c) => ({
-          text: title, bold: true, fillColor: colors.paper,
+          text: title, bold: !isPugh || c === 0, color: colors.accent,
+          font: isPugh && c > 0 ? 'TrainingMono' : 'Roboto',
           alignment: isPugh && c > 0 ? 'center' : 'left',
         })),
         ...rows.map((row, i) => row.map((entry, c) => {
           const value = typeof entry === 'string' ? entry : entry.text;
           const rating = isPugh && c > 0;
           const total = isPugh && i === rows.length - 1;
+          const mono = rating || (isRequirements && c === 0) || (isAssumptionMap && c === 0 && value.length === 1);
+          const evidence = isAssumptionMap && c === 2;
           return {
             text: value.replace(/(\d) (N|mm|m|kg|s)\b/g, '$1\u00a0$2'),
-            bold: c === 0 || total,
+            font: mono ? 'TrainingMono' : 'Roboto',
+            bold: !mono && (c === 0 || total),
             alignment: rating ? 'center' : 'left',
-            fillColor: total ? colors.paper : i % 2 ? '#f0f2ed' : '#ffffff',
-            color: rating && value === '−' ? '#77463a' : rating && value === '+' ? '#2f6156' : ink,
+            fillColor: total || evidence ? colors.paper : undefined,
+            color: rating && value === '−' ? '#77463a' : rating && value === '+' ? '#2f6156' : evidence ? colors.accent : ink,
           };
         })),
       ],
     },
     layout: {
-      hLineWidth: i => i === 1 ? 1 : 0,
-      hLineColor: () => colors.accent,
+      hLineWidth: i => i === 0 ? 0 : i === 1 ? 1.15 : .55,
+      hLineColor: i => i === 1 ? colors.accent : line,
       vLineWidth: () => 0,
-      paddingLeft: () => 12,
-      paddingRight: () => 12,
+      paddingLeft: i => i === 0 ? 0 : 13,
+      paddingRight: () => 13,
       paddingTop: () => 7,
       paddingBottom: () => 7,
     },
   };
 }
 
+function morphologyTable({ columns, rows }, colors) {
+  const options = rows.map(([functionName, principles]) => [functionName, ...principles.split(' · ')]);
+  const count = Math.max(...options.map(row => row.length));
+  return {
+    fontSize: 20,
+    table: {
+      headerRows: 1,
+      dontBreakRows: true,
+      widths: [228, ...Array(count - 1).fill('*')],
+      body: [
+        [
+          { text: columns[0], bold: true, color: colors.accent },
+          { text: columns[1], colSpan: count - 1, bold: true, color: colors.accent },
+          ...Array.from({ length: count - 2 }, () => ({})),
+        ],
+        ...options.map(([functionName, ...principles]) => [
+          { text: functionName, bold: true },
+          ...Array.from({ length: count - 1 }, (_, index) => ({ text: principles[index] ?? '' })),
+        ]),
+      ],
+    },
+    layout: {
+      hLineWidth: index => index === 0 ? 0 : index === 1 ? 1.15 : .55,
+      hLineColor: index => index === 1 ? colors.accent : line,
+      vLineWidth: index => index === 1 ? 1 : index > 1 && index < count ? .55 : 0,
+      vLineColor: () => line,
+      paddingLeft: index => index === 0 ? 0 : 12,
+      paddingRight: () => 10,
+      paddingTop: () => 13,
+      paddingBottom: () => 13,
+    },
+  };
+}
+
 function technicalExhibit(slide) {
   const { diagram, colors, methodId } = slide;
+  if (methodId === 'morphological-matrix') return [morphologyTable(diagram, colors)];
   if (diagram.type === 'table') return [technicalTable(diagram, colors, methodId)];
   if (diagram.type === 'classification') {
-    return diagram.panels.map(({ code, label, detail }) => ({
-      columns: [
-        { width: 62, text: code, fontSize: 29, bold: true, color: colors.accent },
-        { width: 185, text: label, fontSize: 23, bold: true },
-        { width: '*', text: detail, fontSize: 22 },
-      ],
-      margin: [0, 0, 0, 12],
-    }));
-  }
-  return diagram.tracks.flatMap(({ nodes }) => nodes.map((node, index) => ({
-    table: { widths: [46, '*'], body: [[
-      { text: String(index + 1), fontSize: 23, bold: true, color: colors.accent, fillColor: colors.paper },
-      {
-        text: typeof node === 'string' ? node : node.title,
-        fontSize: 22, bold: true, fillColor: index % 2 ? '#f0f2ed' : '#ffffff',
+    return [{
+      table: { widths: [66, 192, '*'], dontBreakRows: true,
+        body: diagram.panels.map(({ code, label, detail }) => [
+          text(code, 27, { font: 'TrainingMono', color: colors.accent }),
+          text(label, 23, { bold: true }),
+          text(detail, 22),
+        ]),
       },
-    ]] },
-    layout: {
-      hLineWidth: () => 0,
-      vLineWidth: () => 0,
-      paddingLeft: () => 12,
-      paddingRight: () => 12,
-      paddingTop: () => 9,
-      paddingBottom: () => 9,
+      layout: {
+        hLineWidth: i => i === 0 ? 1 : .55,
+        hLineColor: i => i === 0 ? colors.accent : line,
+        vLineWidth: () => 0,
+        paddingLeft: () => 0,
+        paddingRight: () => 13,
+        paddingTop: () => 9,
+        paddingBottom: () => 9,
+      },
+    }];
+  }
+  return diagram.tracks.map(({ nodes }) => ({
+    table: { widths: [40, '*'], dontBreakRows: true,
+      body: nodes.map((node, index) => [
+        text(String(index + 1).padStart(2, '0'), 18, { font: 'TrainingMono', color: colors.accent }),
+        text(typeof node === 'string' ? node : node.title, 22, { bold: true }),
+      ]),
     },
-    margin: [0, 0, 0, 3],
-  })));
+    layout: {
+      hLineWidth: i => i === 0 ? 1 : .55,
+      hLineColor: i => i === 0 ? colors.accent : line,
+      vLineWidth: i => i === 1 ? .75 : 0,
+      vLineColor: () => line,
+      paddingLeft: i => i === 0 ? 0 : 14,
+      paddingRight: () => 12,
+      paddingTop: () => 13,
+      paddingBottom: () => 13,
+    },
+    margin: [0, 0, 0, 5],
+  }));
 }
 
 function standardSlide(slide, content, label) {
   const { colors, chapter, phaseName, method, title } = slide;
   return [
-    text([phaseName, chapter, ...(title === method ? [] : [method])].join('   /   '), 18, { color: colors.accent, bold: true, margin: [0, 0, 0, 9] }),
-    ...(label ? [text(label, 22, { color: muted, margin: [0, 0, 0, 7] })] : []),
-    heading(title),
-    rule(colors.accent),
+    {
+      columns: [
+        text([phaseName, chapter, ...(title === method ? [] : [method])].join('  /  '), 15,
+          { color: colors.accent, bold: true, characterSpacing: .45 }),
+        ...(label ? [text(label, 16, { width: 'auto', color: muted, alignment: 'right' })] : []),
+      ],
+      columnGap: 18,
+      margin: [0, 0, 0, 19],
+    },
+    heading(title, petrol, 41),
+    rule(line, 22),
     ...content,
   ];
 }
@@ -247,31 +307,35 @@ function twoColumns(stack, art, columns = { left: '*', right: 235, gap: 64 }) {
   return { columns: [{ width: columns.left, stack }, { width: columns.right, stack: art }], columnGap: columns.gap };
 }
 
-function renderSlide(slide, { labels, demo, art }) {
+function renderSlide(slide, { labels, sketch, demo, art }) {
   const { colors, type, title, body } = slide;
   const oscar = (pose, fit) => illustration(art.oscar(pose), fit, { alignment: 'center' });
-  const bike = (variant, fit) => illustration(art.bike(variant, colors), fit, { alignment: 'center' });
+  const bike = (variant, fit) => illustration(art.bike(variant, colors, sketch), fit, { alignment: 'center' });
   const takeaway = value => [
-    heading(labels.discovery, colors.accent, 23),
-    text(value, 22),
+    text(labels.discovery, 19, { bold: true, color: colors.accent, margin: [0, 0, 0, 6] }),
+    text(value, 22, { color: petrol }),
   ];
-  const caption = diagram => text(diagram.caption, 17, { color: muted, margin: [0, 9, 0, 0] });
+  const caption = diagram => text(diagram.caption, 17, { color: muted, margin: [0, 10, 0, 0] });
   const paragraph = (value, bottom = 17) => text(value, 23, { margin: [0, 0, 0, bottom] });
 
   switch (type) {
     case 'cover':
       return [
-        text(brand.toUpperCase(), 19, { bold: true, color: colors.accent, margin: [0, 20, 0, 22] }),
-        heading(title, petrol, 41),
-        heading(slide.subtitle, ink, 28),
-        rule(colors.accent),
+        text(brand.toUpperCase(), 16, { bold: true, color: colors.accent, characterSpacing: 1.8, margin: [0, 0, 0, 30] }),
+        heading(title, petrol, 59),
+        rule(line, 22),
         twoColumns([
+          heading(slide.subtitle, ink, 30),
           paragraph(demo.intro.setup),
           text(demo.intro.brief, 24, { color: petrol, bold: true, margin: [0, 0, 0, 17] }),
           paragraph(demo.intro.pause),
-        ], [oscar('welcome', [174, 193]), bike('scenario', [255, 115])], { left: '*', right: 280, gap: 48 }),
-        text(Object.values(demo.phases).join('     /     '), 19, {
-          color: colors.accent, bold: true, margin: [0, 18, 0, 0],
+        ], [
+          { ...oscar('welcome', [165, 185]), margin: [0, 0, 0, 8] },
+          bike('scenario', [480, 186]),
+        ], { left: '*', right: 467, gap: 55 }),
+        { ...rule(line, 12), margin: [0, 14, 0, 12] },
+        text(Object.values(demo.phases).join('   /   '), 16, {
+          color: colors.accent, characterSpacing: .45, bold: true,
         }),
       ];
     case 'discussion':
@@ -279,11 +343,11 @@ function renderSlide(slide, { labels, demo, art }) {
         twoColumns([
           heading(labels.challenge, colors.accent, 24),
           paragraph(slide.context),
+          ...(slide.pose ? [{ ...oscar(slide.pose, [156, 175]), alignment: 'left', margin: [0, 14, 0, 0] }] : []),
         ], [
-          heading(labels.exercise, colors.accent, 24),
-          text(body, 24, { color: petrol, bold: true }),
-          ...(slide.pose ? [{ ...oscar(slide.pose, [99, 110]), margin: [0, 25, 0, 0] }] : []),
-        ], { left: '*', right: 540, gap: 68 }),
+          heading(labels.exercise, colors.accent, 21),
+          text(body, 32, { color: petrol, bold: true, lineHeight: 1.1 }),
+        ], { left: '*', right: 545, gap: 76 }),
       ]);
     case 'exhibit': {
       const exhibit = technicalExhibit(slide);
@@ -292,11 +356,11 @@ function renderSlide(slide, { labels, demo, art }) {
           twoColumns([
             paragraph(slide.lead, 24),
             ...takeaway(slide.takeaway),
-            { ...bike(slide.bike, [259, 115]), margin: [0, 20, 0, 0] },
+            { ...bike(slide.bike, [490, 187]), alignment: 'left', margin: [0, 12, 0, 0] },
           ], [
             heading(slide.diagram.title, colors.accent, 24),
             ...exhibit, caption(slide.diagram),
-          ], { left: '*', right: 540, gap: 55 }),
+          ], { left: '*', right: 505, gap: 55 }),
         ]);
       }
       return standardSlide(slide, [
@@ -308,19 +372,25 @@ function renderSlide(slide, { labels, demo, art }) {
     }
     case 'concepts':
       return standardSlide(slide, [{
-        columns: slide.concepts.map(concept => ({ stack: [
-          heading(concept.title, colors.accent, 27),
-          bike(concept.variant, [376, 164]),
-          text(concept.principle, 22, { margin: [0, 12, 0, 11] }),
-          text(concept.advantage + ' ' + concept.tradeoff, 21, { margin: [0, 0, 0, 9] }),
-          text(concept.open, 22, { color: muted, italics: true }),
-        ] })),
-        columnGap: 55,
+        columns: slide.concepts.map(concept => {
+          const [code, name] = concept.title.split(' · ');
+          return { stack: [
+            { ...heading(name, colors.accent, 26), text: [
+              text(code, 24, { font: 'TrainingMono', bold: false }),
+              '  ·  ', name,
+            ] },
+            bike(concept.variant, [538, 213]),
+            text(concept.principle, 20, { bold: true, margin: [0, 15, 0, 10] }),
+            text(concept.advantage + ' ' + concept.tradeoff, 21, { margin: [0, 0, 0, 10] }),
+            text(concept.open, 20, { color: muted, italics: true }),
+          ] };
+        }),
+        columnGap: 54,
       }], demo.labels.concepts);
     case 'setup':
       return standardSlide(slide, [
         twoColumns([paragraph(slide.context), heading(labels.tool, colors.accent, 24), paragraph(body)],
-          [bike(slide.bike, [330, 151])], { left: '*', right: 380, gap: 45 }),
+          [{ ...bike(slide.bike, [610, 245]), margin: [0, 24, 0, 0] }], { left: '*', right: 610, gap: 41 }),
       ]);
     case 'decision':
       return standardSlide(slide, [
@@ -328,26 +398,27 @@ function renderSlide(slide, { labels, demo, art }) {
           heading(labels.decisionTitle, colors.accent, 24),
           paragraph(body),
           paragraph(slide.rationale),
-          oscar('results', [120, 132]),
+          { ...oscar('results', [142, 160]), alignment: 'left' },
         ], [
           heading(labels.sensitivity, colors.accent, 24),
           paragraph(slide.context),
         ], { left: '*', right: 600, gap: 58 }),
       ]);
     case 'notebook':
-      return standardSlide(slide, [{
-        columns: Object.entries(slide.notebook).map(([key, note]) => ({ stack: [
-          heading(demo.labels[key], colors.accent, 23),
-          text(note, 23),
-        ] })),
-        columnGap: 36,
-      }], demo.labels.notebook);
+      return standardSlide(slide, [
+        twoColumns(Object.entries(slide.notebook).flatMap(([key, note]) => [
+          text(demo.labels[key], 20, { bold: true, color: colors.accent, margin: [0, 0, 0, 5] }),
+          paragraph(note, 21),
+        ]), [
+          oscar(slide.methodId === 'functional-analysis' ? 'sketch' : 'results', [165, 185]),
+        ], { left: '*', right: 300, gap: 65 }),
+      ], demo.labels.notebook);
     case 'principle-compare':
       return standardSlide(slide, [{
         columns: slide.figures.map(figure => ({ stack: [
           heading(figure.title, colors.accent, 27),
-          illustration(art.principle(figure), slide.figureFit ?? [490, 170]),
-          { ...paragraph(figure.caption), margin: [0, 15, 0, 0] },
+          illustration(art.principle(figure), slide.figureFit ?? [515, 185], { margin: [0, 8, 0, 0] }),
+          { ...paragraph(figure.caption), margin: [0, 18, 0, 0] },
         ] })),
         columnGap: 55,
       }], slide.principle);
@@ -378,18 +449,22 @@ function renderSlide(slide, { labels, demo, art }) {
         ], [
           heading(slide.commitTitle, colors.accent, 25),
           paragraph(body),
-          bike('platform', [245, 110]),
+          bike('platform', [475, 184]),
         ], { left: '*', right: 505, gap: 52 }),
       ], slide.principle);
     case 'reflection':
       return [
-        heading(title), rule(colors.accent),
+        text(brand.toUpperCase(), 15, { bold: true, color: colors.accent, characterSpacing: 1.3, margin: [0, 0, 0, 20] }),
+        heading(title, petrol, 44), rule(line, 23),
         twoColumns([
           paragraph(labels.reflectionSummary),
           heading(labels.remaining, colors.accent, 24),
           paragraph(slide.verify),
           text(body, 24, { bold: true, italics: true, color: petrol }),
-        ], [oscar('reflect', [149, 166]), bike('platform', [232, 107])]),
+        ], [
+          { ...oscar('reflect', [175, 197]), margin: [0, 0, 0, 10] },
+          bike('platform', [455, 178]),
+        ], { left: '*', right: 444, gap: 60 }),
       ];
     default:
       throw new Error('Unknown training slide: ' + type);
@@ -398,27 +473,31 @@ function renderSlide(slide, { labels, demo, art }) {
 
 export function buildOscarPresentation(locale, art) {
   const { demo, language } = locale;
-  const { labels } = language === 'sv' ? swedish : english;
+  const { labels, sketch } = language === 'sv' ? swedish : english;
   const slides = oscarTrainingSlides(locale);
   return {
     pageSize: oscarPageSize,
-    pageMargins: [margin, 42, margin, 48],
+    pageMargins: [margin, 48, margin, 64],
     defaultStyle: { font: 'Roboto', color: ink, lineHeight: 1.07 },
     info: { title: demo.title + ' – ' + demo.caseTitle, author: brand, language },
-    background: { canvas: [
+    background: current => ({ canvas: [
       { type: 'rect', x: 0, y: 0, w: 1280, h: 720, color: page },
-      { type: 'rect', x: 0, y: 0, w: 1280, h: 8, color: petrol },
-    ] },
+      { type: 'rect', x: margin, y: 30, w: 40, h: 3, color: slides[current - 1]?.colors.accent ?? petrol },
+    ] }),
     footer: (current, total) => ({
-      margin: [margin, 6, margin, 0],
-      columns: [
-        text(brand, 14, { color: muted }),
-        text(current + ' / ' + total, 14, { alignment: 'right', color: muted }),
+      margin: [margin, 12, margin, 0],
+      stack: [
+        rule(line, 7),
+        { columns: [
+          text(brand, 13, { color: muted }),
+          text(String(current).padStart(2, '0') + ' / ' + total, 13,
+            { font: 'TrainingMono', alignment: 'right', color: muted }),
+        ] },
       ],
     }),
     content: slides.map((slide, i) => ({
       ...(i > 0 ? { pageBreak: 'before' } : {}),
-      stack: renderSlide(slide, { labels, demo, art }),
+      stack: renderSlide(slide, { labels, sketch, demo, art }),
     })),
   };
 }

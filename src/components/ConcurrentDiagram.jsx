@@ -15,8 +15,9 @@ function TimeAxis({ label, y }) {
   </g>;
 }
 
-export function ActivityTimeline({ concurrent, labels }) {
+export function ActivityTimeline({ concurrent, labels, presentation }) {
   return <g fontSize="16" fill={petrol}>
+    {presentation && <path d="M145 7v124m75-124v124m75-124v124m75-124v124m80-124v124" fill="none" stroke="#dee2e0" strokeDasharray="3 4" />}
     {ranges[concurrent ? 'concurrent' : 'sequential'].map(([start, end], i) => {
       const y = 16 + i * 27;
       return <g key={i}>

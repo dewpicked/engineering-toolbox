@@ -23,6 +23,16 @@
     "decisionTitle": "A direction for the next round",
     "reflectionSummary": "Oscar went from a ramp request to a loading need, provisional requirements and four carrier concepts. The simulated trials support advancing B, the assisted platform, for further verification."
   },
+  "sketch": {
+    "force": "Loading force",
+    "clearance": "Clearance behind vehicle",
+    "hinge": "Ramp hinge",
+    "spring": "Gas spring",
+    "pivot": "Pivot",
+    "module": "Detachable module",
+    "lift": "Lift",
+    "loadPath": "Load path to vehicle"
+  },
   "chapters": {
     "needs-analysis": {
       "tool": "Turn observations into a need statement that names the people, their obstacle and the outcome worth improving.",

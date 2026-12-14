@@ -23,6 +23,16 @@
     "decisionTitle": "En riktning för nästa omgång",
     "reflectionSummary": "Oscar gick från rampönskemål till lastbehov, preliminära krav och fyra hållarkoncept. De simulerade proven ger skäl att gå vidare med B, den assisterade lyftplattformen, för verifiering."
   },
+  "sketch": {
+    "force": "Lastkraft",
+    "clearance": "Utrymme bakom bilen",
+    "hinge": "Rampens gångjärn",
+    "spring": "Gasfjäder",
+    "pivot": "Vridpunkt",
+    "module": "Löstagbar modul",
+    "lift": "Lyft",
+    "loadPath": "Lastväg till bilen"
+  },
   "chapters": {
     "needs-analysis": {
       "tool": "Gör om observationer till en behovsformulering som anger vem som berörs, vad som hindrar dem och vilket resultat de vill uppnå.",
