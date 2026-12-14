@@ -1,0 +1,123 @@
+{
+  "title": "Design Principles",
+  "heading": "Good engineering starts with good thinking.",
+  "intro": "Engineering methods help us perform specific tasks. Design principles help us approach engineering challenges, manage uncertainty and make better decisions.",
+  "home": "Set-Based Design — Explore before you commit.",
+  "back": "Back to Design Principles",
+  "backArticle": "Back to the design principle",
+  "articles": [
+    {
+      "id": "set-based-design",
+      "title": "Set-Based Design",
+      "subtitle": "Explore broadly. Converge through knowledge.",
+      "summary": "Keep promising options open and narrow the design space as the evidence improves.",
+      "readingTime": "6 min read",
+      "introTitle": "Why do we choose too early?",
+      "intro": [
+        "A clever mechanism can make a vague brief feel concrete. Soon there is a CAD model, a packaging study and a parts list. When a clearance problem appears, the team changes the bracket. When the bracket gets heavier, the team changes the hinge. Each fix can be reasonable on its own while the original choice of mechanism goes unexamined.",
+        "Early commitment can turn an unknown into an expensive iteration. It also makes an attractive sketch harder to abandon once other teams have built around it. Set-Based Design keeps several plausible ways of meeting the need open while engineers investigate the constraints and trade-offs that could change the choice."
+      ],
+      "sections": [
+        {
+          "id": "comparison",
+          "title": "Point-Based and Set-Based Design",
+          "paragraphs": [
+            "With Point-Based Design, a team selects a promising concept, refines it and iterates toward a workable design. This can be efficient when the problem is familiar, interfaces are stable and the main uncertainties are well understood. If the selected point fails, the team changes it and checks the new point.",
+            "With Set-Based Design, the team explores solution families and ranges of design parameters in parallel. It rules out portions of the design space as evidence improves. Different disciplines can work within agreed ranges while the exact geometry remains open. This is most valuable when the trade-offs are consequential and changing direction late would cost time or money."
+          ],
+          "figures": [
+            { "kind": "point", "title": "Point-Based Design", "labels": ["Select", "Revise", "Verify"], "caption": "Start with one candidate and adjust it as tests or analysis uncover problems." },
+            { "kind": "set", "title": "Set-Based Design", "labels": ["Explore", "Narrow", "Commit"], "caption": "Start with several ranges and narrow them as evidence rules out options." }
+          ]
+        },
+        {
+          "id": "three-principles",
+          "title": "Three principles of Set-Based Concurrent Engineering",
+          "paragraphs": [
+            "Sobek, Ward and Liker describe three practices in their study of Toyota. The examples below apply those principles to the Engineering Toolbox bicycle-carrier case."
+          ],
+          "topics": [
+            { "title": "1. Map the design space", "paragraph": "Identify plausible solution families, the parameters you can vary and the limits that matter. For a ramp, track its slope, working length and folded envelope. For a lifting platform, track travel, the range of assistance and the loads at the towbar. Record where there is evidence and where the boundary is still a guess." },
+            { "title": "2. Integrate by intersection", "paragraph": "Look for overlap between what different parts of the system can accept. For example, a packaging team can share the maximum folded envelope while a mechanism team shares the minimum space needed for a hinge and its sweep. The shared range is worth pursuing. If the ranges do not overlap, change an assumption, a subsystem or a concept before fixing dimensions." },
+            { "title": "3. Establish feasibility before commitment", "paragraph": "Use the cheapest credible analysis or experiment to find where an option stops working. A mock-up can screen whether a particular loading arrangement fits a short bay. Passing that trial establishes feasibility only for the conditions it covers. Keep the remaining options open until the evidence is strong enough for the decision you need to make." }
+          ]
+        },
+        {
+          "id": "ranges",
+          "title": "More than parallel concepts",
+          "paragraphs": [
+            "A team can sketch four concepts and still behave as if it has four fixed points. In set-based work, each concept is a family with parameters that can move. A ramp can be shorter or longer, and a platform can have a range of assistance levels. The team learns which regions are feasible, which fail and which still need evidence.",
+            "Share the boundary and its conditions across disciplines. A packaging engineer can work with an allowable interval for the folded mechanism while the mechanism team investigates a range of pivot positions. Keep the trade-off that matters visible. More assistance can lower the force a person supplies and increase the mass the person must carry when fitting the rack."
+          ],
+          "figures": [
+            { "kind": "overlap", "title": "Integrate by intersection", "labels": ["Packaging", "Mechanism", "Shared range"], "caption": "Each team shares a range for the same parameter. The overlap is a starting point for integration, subject to the other constraints." }
+          ]
+        },
+        {
+          "id": "trade-offs",
+          "title": "Trade-off curves and feasible regions",
+          "paragraphs": [
+            "A trade-off curve shows how a change that helps one criterion can hurt another. A longer ramp can reduce push force at the same loading height and ask for more room behind the car. Put the available clearance on one axis and the peak active handling force on the other. The feasible portion is where the same configuration meets both limits.",
+            "The example below varies the horizontal run of a ramp and assumes a fixed loading height and comparable bike and surface conditions. Horizontal run is used here as the rear space required by the ramp alone. Actual testing has to account for the person, the vehicle, the bike and the complete loading movement. The curve is hypothetical. The two thresholds are the provisional R2 and R3 gates from Oscar’s example."
+          ],
+          "figures": [
+            { "kind": "tradeoff", "title": "Hypothetical ramp trade-off", "labels": ["Required rear space (m)", "Peak handling force (N)", "R2: 80 N", "R3: 0.90 m", "Illustrative fit"], "caption": "The figure shades the region at or below 80 N and 0.90 m. Only the highlighted part of the hypothetical curve lies within both limits. No plotted value comes from Oscar’s trials." }
+          ]
+        },
+        {
+          "id": "oscar",
+          "title": "From open options to a provisional decision",
+          "paragraphs": [
+            "Oscar starts with the need to load independently, leaving the working principle open. His morphological matrix produces four concept families: A, the loading ramp, B, the assisted lifting platform, C, the tilting carrier, and D, the modular carrier. Within each family he could vary dimensions or working principles. The demonstration screens particular configurations and does not map every member of each family.",
+            "The simulated trials narrow the options for the short-bay case. A recorded 72 N but needed 1.50 m. B recorded 54 N and needed 0.85 m, clearing the two illustrated loading gates. One support lifted on C’s mock-up, and D recorded 112 N. Those results rule out the tested versions of A, C and D for the current screen. They leave transport retention, compatibility and durability open for B.",
+            "Oscar advances B for further verification. That is a provisional commitment for the next round of work. If 1.50 m clearance proves acceptable, A can come back into consideration. Record why a set was narrowed, under what conditions and what evidence would justify reopening it."
+          ]
+        },
+        {
+          "id": "when-useful",
+          "title": "When the extra exploration pays off",
+          "paragraphs": [
+            "Use the approach when the solution space is poorly understood, several working principles are available or important requirements are in tension. It is also valuable when subsystems constrain one another, technical uncertainty is high or a late change to interfaces or tooling would be expensive.",
+            "Maintaining alternatives costs engineering time. Spend it where the answer could change a decision, and give more attention to the most informative tests than to polishing every alternative equally. For a familiar, low-risk update, a single candidate and a targeted verification may be enough.",
+            "A review should ask what the team has learned, which ranges have narrowed and which assumption to test next. Keeping options open without a learning plan delays a decision without improving it."
+          ]
+        }
+      ],
+      "methodsTitle": "Supporting methods",
+      "methods": [
+        { "id": "ocmf-classification", "reason": "Separate a proposed means from the objectives, constraints and functions it is meant to address." },
+        { "id": "requirements-development", "reason": "Express the boundaries of acceptable performance and define how to verify them." },
+        { "id": "functional-analysis", "reason": "Describe what the system must do before selecting working principles." },
+        { "id": "morphological-matrix", "reason": "Combine working principles to create several coherent concept families." },
+        { "id": "tjalve", "reason": "Explore variations in physical arrangement and embodiment within a family." },
+        { "id": "assumption-mapping", "reason": "Identify which gaps in feasibility evidence could change the decision." },
+        { "id": "killer-experiments", "reason": "Test the assumptions that could rule out a configuration or force a revision." },
+        { "id": "pugh-matrix", "reason": "Compare surviving options against a reference after applying the feasibility gates." }
+      ],
+      "relatedMethods": ["morphological-matrix", "assumption-mapping", "killer-experiments"],
+      "referenceTitle": "References",
+      "references": [
+        { "authors": "Sobek, D. K., II, Ward, A. C., & Liker, J. K. (1999).", "title": "Toyota’s Principles of Set-Based Concurrent Engineering", "publication": "MIT Sloan Management Review, 40(2), 67–83.", "url": "https://shop.sloanreview.mit.edu/store/toyotas-principles-of-set-based-concurrent-engineering" },
+        { "authors": "Ward, A. C., & Sobek, D. K., II. (2014).", "title": "Lean Product and Process Development", "publication": "2nd ed. Lean Enterprise Institute. ISBN 9781934109434.", "url": "https://www.lean.org/store/book/lean-product-and-process-development-2nd-edition/" },
+        { "authors": "Toche, B., Pellerin, R., & Fortin, C. (2020).", "title": "Set-based design: a review and new directions", "publication": "Design Science, 6, e18.", "url": "https://doi.org/10.1017/dsj.2020.16" }
+      ],
+      "explore": "Explore Set-Based Design",
+      "caseLink": "See Set-Based Design in Oscar’s case",
+      "caseNotes": {
+        "morphological-matrix": { "title": "Why is Oscar keeping several solutions open?", "body": "The four concepts are families. Oscar can vary ramp length, assistance or geometry while he learns which combinations meet the loading and space limits." },
+        "assumption-mapping": { "title": "Which part of the design space is still uncertain?", "body": "Clearance, assistance, stability and loading force are feasibility questions. Oscar tests the uncertain boundaries most likely to change the decision." },
+        "pugh-matrix": { "title": "What does the evidence let Oscar commit to?", "body": "Only B clears the simulated loading screen. The current configurations of A, C and D need a change or a different scenario. B advances for verification, with transport and fit still open." }
+      },
+      "training": {
+        "comparison": "Two ways to converge",
+        "ranges": "Where can a ramp meet both limits?",
+        "evidence": "The feasible set narrows through evidence",
+        "screenTitle": "Four configurations screened",
+        "commitTitle": "One direction to verify",
+        "rangesCopy": "The highlighted part of the hypothetical ramp curve meets both provisional gates. Changing the allowable rear space or force limit would change the overlap. This figure uses no trial data.",
+        "evidenceNotes": ["A: 72 N, 1.50 m. Misses clearance.", "B: 54 N, 0.85 m. Clears this loading screen.", "C: One support lifts. Revise this configuration.", "D: 112 N. Revise the loading mechanism."],
+        "evidenceCaption": "Simulated results for specific configurations. Advance B for verification. Transport retention, fit and durability remain open. Revisit A if 1.50 m clearance is acceptable."
+      }
+    }
+  ]
+}

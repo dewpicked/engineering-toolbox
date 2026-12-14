@@ -8,9 +8,11 @@ import swedishAbout from './content/sv/about.json' with { type: 'json' };
 import swedishDiagrams from './content/sv/diagrams.json' with { type: 'json' };
 import swedishMethods from './content/sv/methods.json' with { type: 'json' };
 import swedishObjectives from './content/sv/objectives.json' with { type: 'json' };
+import englishPrinciples from './content/principles.json' with { type: 'json' };
+import swedishPrinciples from './content/sv/principles.json' with { type: 'json' };
 
 const locales = {
-  en: { language: 'en', text: text.en, methods, objectives, about: englishAbout, diagrams: englishDiagrams, demo: englishDemo },
+  en: { language: 'en', text: text.en, methods, objectives, about: englishAbout, diagrams: englishDiagrams, demo: englishDemo, principles: englishPrinciples },
   sv: {
     language: 'sv',
     text: text.sv,
@@ -25,6 +27,12 @@ const locales = {
     about: swedishAbout,
     demo: swedishDemo,
     diagrams: swedishDiagrams,
+    principles: {
+      ...swedishPrinciples,
+      articles: englishPrinciples.articles.map(article => ({
+        ...article, ...swedishPrinciples.articles.find(translation => translation.id === article.id),
+      })),
+    },
   },
 };
 

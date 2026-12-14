@@ -1,5 +1,6 @@
 import methods from './content/methods.json' with { type: 'json' };
 import objectives from './content/objectives.json' with { type: 'json' };
+import principles from './content/principles.json' with { type: 'json' };
 
 export { methods, objectives };
 export const categories = [...new Set(methods.map(method => method.category))];
@@ -18,6 +19,9 @@ export function resolveRoute(pathname) {
   if (path === '/demo') return { page: 'demo', title: 'Demo' };
   if (path === '/methods') return { page: 'library', title: 'Method Library' };
   if (path === '/objectives') return { page: 'objectives', title: 'I want to…' };
+  if (path === principleUrl()) return { page: 'principles', title: principles.title };
+  const principle = principles.articles.find(article => path === principleUrl(article.id));
+  if (principle) return { page: 'principle', title: principle.title, data: principle };
   const methodPath = path === '/methods/omcf-classification' ? '/methods/ocmf-classification' : path;
   const method = methods.find(entry => methodPath === '/methods/' + entry.id);
   if (method) return { page: 'method', title: method.title, data: method };
@@ -62,6 +66,10 @@ export function methodUrl(id, from) {
   return from ? href + '?' + new URLSearchParams({ from }) : href;
 }
 
+export function principleUrl(id) {
+  return id ? '/principles/' + id : '/principles';
+}
+
 export function methodContext(search) {
   const from = new URLSearchParams(search).get('from');
   if (from?.startsWith('/methods?') || from === '/methods') {
@@ -72,6 +80,9 @@ export function methodContext(search) {
   }
   if (from && /^\/demo\?step=[1-9]\d*$/.test(from)) {
     return { href: from, label: 'backDemo' };
+  }
+  if (principles.articles.some(article => from === principleUrl(article.id))) {
+    return { href: from, label: 'backPrinciple' };
   }
   return { href: '/methods', label: 'library' };
 }

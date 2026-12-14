@@ -5,6 +5,7 @@ import BikeCarrierSketch from './BikeCarrierSketch.jsx';
 import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
 import Oscar from './Oscar.jsx';
+import { RelatedPrinciple } from './Principles.jsx';
 
 function ProjectPhases({ phases, active, label }) {
   return <ol className="demo-phases" aria-label={label}>
@@ -144,6 +145,7 @@ export default function Demo() {
         <section className="demo-worked">
           <h4>{demo.labels.action}</h4>
           <p className="demo-reasoning">{story.reasoning}</p>
+          <RelatedPrinciple methodId={method.id} demoContext />
           {step.art && <BikeCarrierSketch {...step.art} />}
           <p>{step.action}</p>
           <DemoExhibit diagram={step.diagram} id={'demo-' + step.method} />

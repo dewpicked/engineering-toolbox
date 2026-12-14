@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, resolveRoute } from './catalog.js';
+import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, principleUrl, resolveRoute } from './catalog.js';
 import Demo from './components/Demo.jsx';
 import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
 import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
+import { PrincipleArticle, PrinciplesHomeLink, PrinciplesOverview } from './components/Principles.jsx';
 import { LocaleContext, useLocale } from './LocaleContext.js';
 import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
@@ -21,6 +22,7 @@ function App() {
   const [language, setLanguage] = useState(readLanguage);
   const locale = getLocale(language);
   const { text } = locale;
+  const { principles } = locale;
   useEffect(() => {
     document.documentElement.lang = language;
     const titles = {
@@ -29,11 +31,13 @@ function App() {
       objectives: text.objectives,
       method: locale.methods.find(entry => entry.id === route.data?.id)?.title,
       recommendations: locale.objectives.find(entry => entry.id === route.data?.id)?.title,
+      principles: principles.title,
+      principle: principles.articles.find(entry => entry.id === route.data?.id)?.title,
       missing: text.missing,
     };
     document.title = titles[route.page] ? titles[route.page] + ' | Engineering Toolbox' : 'Engineering Toolbox';
     document.querySelector('meta[name="description"]').content = text.heroCopy;
-  }, [language, locale, text]);
+  }, [language, locale, text, principles]);
 
   function changeLanguage(event) {
     const next = event.target.value;
@@ -42,6 +46,7 @@ function App() {
   }
   const libraryActive = ['library', 'method'].includes(route.page);
   const objectivesActive = ['objectives', 'recommendations'].includes(route.page);
+  const principlesActive = ['principles', 'principle'].includes(route.page);
   return <LocaleContext.Provider value={locale}>
     <a href="#main" className="skip">{text.skip}</a>
     <header className="site-header">
@@ -50,6 +55,7 @@ function App() {
         <nav className="main-nav" aria-label={text.navigation}>
           {route.page !== 'home' && <><a className={libraryActive ? 'active' : ''} aria-current={route.page === 'library' ? 'page' : undefined} href="/methods">{text.library}</a>
           <a className={objectivesActive ? 'active' : ''} aria-current={route.page === 'objectives' ? 'page' : undefined} href="/objectives">{text.objectives}</a></>}
+          <a className={principlesActive ? 'active' : ''} aria-current={route.page === 'principles' ? 'page' : undefined} href={principleUrl()}>{principles.title}</a>
           <select className="language-select" aria-label={text.language} value={language} onChange={changeLanguage}>
             <option value="en" lang="en">English</option>
             <option value="sv" lang="sv">Svenska</option>
@@ -63,12 +69,14 @@ function App() {
 }
 
 function Page() {
-  const { text, methods, objectives } = useLocale();
+  const { text, methods, objectives, principles } = useLocale();
   switch (route.page) {
     case 'home': return <Home />;
     case 'library': return <Library />;
     case 'demo': return <Demo />;
     case 'objectives': return <Objectives />;
+    case 'principles': return <PrinciplesOverview />;
+    case 'principle': return <PrincipleArticle article={principles.articles.find(article => article.id === route.data.id)} />;
     case 'recommendations': return <Recommendations objective={objectives.find(entry => entry.id === route.data.id)} />;
     case 'method': return <MethodDetail method={methods.find(entry => entry.id === route.data.id)} />;
     default: return <div className="page-heading"><h1>{text.missing}</h1><a className="button" href="/">{text.home} <span aria-hidden="true">→</span></a></div>;
@@ -105,6 +113,7 @@ function Home() {
       <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
+    <PrinciplesHomeLink />
     <section id="about" className="about-section" aria-labelledby="about-title">
       <h2 id="about-title" className="section-title">{about.title}</h2>
       {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

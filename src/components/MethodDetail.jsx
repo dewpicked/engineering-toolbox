@@ -3,6 +3,7 @@ import { methodContext, methodUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
 import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram, { ClassificationPanels } from './MethodDiagram.jsx';
+import { RelatedPrinciple } from './Principles.jsx';
 
 function MethodValue({ name, value }) {
   if (!Array.isArray(value)) return <p>{value}</p>;
@@ -39,7 +40,7 @@ function CopyPrompt({ prompt }) {
 }
 
 export default function MethodDetail({ method }) {
-  const { text, diagrams, methods } = useLocale();
+  const { text, diagrams, methods, principles } = useLocale();
   const from = methodContext(location.search);
   const related = (method.relatedMethods ?? [method.relatedMethod])
     .map(id => methods.find(entry => entry.id === id)).filter(Boolean);
@@ -60,7 +61,7 @@ export default function MethodDetail({ method }) {
   }, []);
 
   return <>
-    <a className="back" href={from.href}>← {text[from.label]}</a>
+    <a className="back" href={from.href}>← {from.label === 'backPrinciple' ? principles.backArticle : text[from.label]}</a>
     <header className="page-heading method-heading" data-category={method.category}>
       <span className="sketch-tile"><TechnicalSketch name={method.id} /></span>
       <span className="eyebrow">{text.categories[method.category] ?? method.category}</span>
@@ -85,6 +86,7 @@ export default function MethodDetail({ method }) {
           {index > 0 && ' · '}<a href={methodUrl(entry.id, from.label === 'library' ? undefined : from.href)}>{entry.title} <span aria-hidden="true">→</span></a>
         </span>)}
       </p>}
+      <RelatedPrinciple methodId={method.id} />
       <div className="method-extras">
         {more.filter(key => method[key]).map(key => key === 'prompt'
           ? <CopyPrompt key={method.prompt} prompt={method.prompt} />

@@ -3,12 +3,14 @@ import pdfMake from 'pdfmake/build/pdfmake.js';
 import fonts from 'pdfmake/build/vfs_fonts.js';
 import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
 import Oscar from './components/Oscar.jsx';
+import PrincipleDiagram from './components/PrincipleDiagram.jsx';
 import { buildOscarPresentation, oscarPdfFilename } from './presentation.js';
 
 pdfMake.addVirtualFileSystem(fonts);
 
 const art = {
   oscar: pose => renderToStaticMarkup(<Oscar pose={pose} />),
+  principle: figure => renderToStaticMarkup(<PrincipleDiagram kind={figure.kind} labels={figure.labels} />),
   bike(variant, colors) {
     return renderToStaticMarkup(<BikeCarrierSketch variant={variant} />)
       .replaceAll('currentColor', colors.ink)

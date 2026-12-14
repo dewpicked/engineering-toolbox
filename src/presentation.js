@@ -67,8 +67,11 @@ function chapterSlides(step, copy, labels) {
   }
 }
 
-export function oscarTrainingSlides({ demo, methods, language }) {
+export function oscarTrainingSlides({ demo, methods, language, principles }) {
   const { labels, chapters } = language === 'sv' ? swedish : english;
+  const design = principles.articles.find(article => article.id === 'set-based-design');
+  const compare = design.sections.find(section => section.id === 'comparison').figures;
+  const [tradeoff] = design.sections.find(section => section.id === 'trade-offs').figures;
   const definitionNotebook = {
     know: demo.steps.find(step => step.method === 'requirements-development').story.notebook.know,
     assume: demo.steps.find(step => step.method === 'pairwise-comparison-chart').story.notebook.assume,
@@ -82,12 +85,27 @@ export function oscarTrainingSlides({ demo, methods, language }) {
       methodId: method.id,
       colors: palette[method.category],
     };
-    return chapterSlides(step, chapters[method.id], labels).map(slide => ({
+    const slides = chapterSlides(step, chapters[method.id], labels).map(slide => ({
       ...meta,
       ...slide,
       ...(slide.type === 'notebook' && method.id === 'functional-analysis' ?
         { notebook: { ...slide.notebook, ...definitionNotebook } } : {}),
     }));
+    switch (method.id) {
+      case 'morphological-matrix':
+        return [
+          { ...meta, type: 'principle-compare', title: design.training.comparison, figures: compare, principle: design.title },
+          ...slides,
+          { ...meta, type: 'principle-ranges', title: design.training.ranges, figure: tradeoff,
+            body: design.training.rangesCopy, principle: design.title },
+        ];
+      case 'killer-experiments':
+        return [...slides, { ...meta, type: 'principle-evidence', title: design.training.evidence,
+          points: design.training.evidenceNotes, body: design.training.evidenceCaption, principle: design.title,
+          screenTitle: design.training.screenTitle, commitTitle: design.training.commitTitle }];
+      default:
+        return slides;
+    }
   });
 
   return [
@@ -309,6 +327,32 @@ function renderSlide(slide, { labels, demo, art }) {
         ] })),
         columnGap: 36,
       }], demo.labels.notebook);
+    case 'principle-compare':
+      return standardSlide(slide, [{
+        columns: slide.figures.map(figure => ({ stack: [
+          heading(figure.title, colors.accent, 27),
+          illustration(art.principle(figure), [490, 170]),
+          { ...paragraph(figure.caption), margin: [0, 15, 0, 0] },
+        ] })),
+        columnGap: 55,
+      }], slide.principle);
+    case 'principle-ranges':
+      return standardSlide(slide, [
+        twoColumns([illustration(art.principle(slide.figure), [645, 351])],
+          [heading(slide.figure.title, colors.accent, 24), paragraph(body)],
+          { left: 655, right: '*', gap: 48 }),
+      ], slide.principle);
+    case 'principle-evidence':
+      return standardSlide(slide, [
+        twoColumns([
+          heading(slide.screenTitle, colors.accent, 25),
+          ...slide.points.map(point => text(point, 22, { margin: [0, 0, 0, 11] })),
+        ], [
+          heading(slide.commitTitle, colors.accent, 25),
+          paragraph(body),
+          bike('platform', [245, 110]),
+        ], { left: '*', right: 505, gap: 52 }),
+      ], slide.principle);
     case 'reflection':
       return [
         heading(title), rule(colors.accent),

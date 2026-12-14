@@ -11,6 +11,7 @@ pdfMake.addVirtualFileSystem(fonts);
 const art = {
   oscar: () => '<svg viewBox="0 0 180 202"><path d="M5 5h20v20z"/></svg>',
   bike: () => '<svg viewBox="0 0 250 112"><path d="M5 5h20v20z"/></svg>',
+  principle: figure => `<svg viewBox="0 0 ${figure.kind === 'tradeoff' ? '480 266' : '360 128'}"><path d="M5 5h20v20z"/></svg>`,
 };
 
 for (const language of ['en', 'sv']) {
@@ -36,6 +37,13 @@ test('both training editions follow the demo order, keep analysis data and revea
   assert.deepEqual(signature(en), signature(sv));
   assert.ok(en.length >= 25 && en.length <= 35);
   assert.equal(en.filter(slide => slide.type === 'notebook').length, 2);
+  assert.deepEqual(en.filter(slide => slide.type.startsWith('principle-')).map(slide => slide.type),
+    ['principle-compare', 'principle-ranges', 'principle-evidence']);
+  const firstConceptSlide = en.findIndex(slide => slide.type === 'concepts');
+  const firstDecisionSlide = en.findIndex(slide => slide.methodId === 'pugh-matrix');
+  assert.ok(en.findIndex(slide => slide.type === 'principle-compare') < firstConceptSlide);
+  assert.ok(en.findIndex(slide => slide.type === 'principle-ranges') > firstConceptSlide);
+  assert.ok(en.findIndex(slide => slide.type === 'principle-evidence') < firstDecisionSlide);
   for (const language of ['en', 'sv']) {
     const locale = getLocale(language);
     const slides = oscarTrainingSlides(locale);

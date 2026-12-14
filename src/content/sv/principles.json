@@ -1,0 +1,117 @@
+{
+  "title": "Designprinciper",
+  "heading": "Bra konstruktion börjar med bra frågor.",
+  "intro": "Konstruktionsmetoder hjälper oss att utföra specifika uppgifter. Designprinciper hjälper oss att angripa tekniska problem, hantera osäkerhet och fatta bättre beslut.",
+  "home": "Set-Based Design — Utforska innan du väljer.",
+  "back": "Tillbaka till designprinciper",
+  "backArticle": "Tillbaka till designprincipen",
+  "articles": [
+    {
+      "id": "set-based-design",
+      "title": "Set-Based Design",
+      "subtitle": "Utforska brett. Smalna av med bättre underlag.",
+      "summary": "Håll flera lovande alternativ öppna och avgränsa lösningsrymden när underlaget blir bättre.",
+      "readingTime": "6 min läsning",
+      "introTitle": "Varför väljer vi för tidigt?",
+      "intro": [
+        "En smart mekanism kan få ett vagt uppdrag att kännas konkret. Snart finns en CAD-modell, en utrymmesstudie och en dellista. När utrymmet inte räcker ändrar gruppen fästet. När fästet blir tyngre ändras leden. Varje ändring kan vara rimlig, även om ingen har prövat om den ursprungliga mekanismen var rätt val.",
+        "Ett tidigt val kan göra en okänd faktor till ett dyrt omtag. Det blir också svårare att överge en lovande skiss när andra redan har konstruerat runt den. Med Set-Based Design håller gruppen flera möjliga vägar öppna och undersöker vilka begränsningar och avvägningar som kan ändra beslutet."
+      ],
+      "sections": [
+        {
+          "id": "comparison",
+          "title": "Punktbaserad och mängdbaserad konstruktion",
+          "paragraphs": [
+            "Vid punktbaserad konstruktion väljer teamet ett lovande koncept, förfinar det och arbetar stegvis fram en fungerande lösning. Det kan vara effektivt när problemet är välkänt, gränssnitten är stabila och de viktigaste osäkerheterna är förstådda. Om den valda lösningen inte fungerar ändrar teamet den och provar igen.",
+            "Vid mängdbaserad konstruktion utforskar teamet flera lösningsfamiljer och intervall av olika konstruktionsparametrar parallellt. Delar av lösningsrymden utesluts när underlaget förbättras. Olika discipliner kan arbeta inom överenskomna intervall medan de exakta måtten fortfarande är öppna. Det har störst värde när avvägningarna kan ändra valet och sena omtag kostar tid eller pengar."
+          ],
+          "figures": [
+            { "kind": "point", "title": "Punktbaserad konstruktion", "labels": ["Välj", "Ändra", "Verifiera"], "caption": "Börja med ett alternativ och ändra det när analys eller prov visar var det brister." },
+            { "kind": "set", "title": "Mängdbaserad konstruktion", "labels": ["Utforska", "Smalna av", "Välj"], "caption": "Börja med flera intervall och smalna av när underlaget utesluter alternativ." }
+          ]
+        },
+        {
+          "id": "three-principles",
+          "title": "Tre principer för Set-Based Concurrent Engineering",
+          "paragraphs": [
+            "Sobek, Ward och Liker beskriver tre arbetssätt i sin studie av Toyota. Exemplen nedan tillämpar principerna på cykelhållaren i Engineering Toolbox."
+          ],
+          "topics": [
+            { "title": "1. Kartlägg lösningsrymden", "paragraph": "Identifiera rimliga lösningsfamiljer, vilka parametrar som kan varieras och vilka gränser som spelar roll. För en ramp kan det vara lutning, arbetslängd och mått i hopfällt läge. För en lyftplattform kan det vara lyftrörelse, intervallet för lasthjälp och lasten på dragkroken. Markera var det finns belägg och var gränsen fortfarande bygger på ett antagande." },
+            { "title": "2. Integrera genom överlapp", "paragraph": "Sök överlapp mellan vad olika delar av systemet kan acceptera. Den som ansvarar för förvaring kan ange största tillåtna mått i hopfällt läge. Mekanikkonstruktören kan ange minsta utrymme för en led och dess svepyta. Det gemensamma intervallet är värt att undersöka. Saknas överlapp behöver teamet ändra ett antagande, ett delsystem eller konceptet innan måtten låses." },
+            { "title": "3. Visa genomförbarhet före beslut", "paragraph": "Använd den enklaste trovärdiga analysen eller provningen för att hitta var ett alternativ slutar fungera. En modell kan visa om en viss lastprincip ryms på en kort parkeringsplats. Ett godkänt prov gäller de villkor som faktiskt provats. Behåll andra möjliga alternativ tills underlaget räcker för nästa beslut." }
+          ]
+        },
+        {
+          "id": "ranges",
+          "title": "Mer än parallella koncept",
+          "paragraphs": [
+            "Ett team kan skissa fyra koncept och ändå behandla dem som fyra fasta punkter. I ett mängdbaserat arbetssätt är varje koncept en familj av varianter. En ramp kan ha olika längd och en plattform kan ge olika grad av assistans. Teamet undersöker vilka delar av lösningsrymden som fungerar, vilka som faller bort och vilka som behöver mer underlag.",
+            "Dela gränserna och deras förutsättningar mellan discipliner. Den som ansvarar för förvaring kan arbeta med ett intervall för den hopfällda mekanismen medan konstruktören prövar olika ledplaceringar. Håll avvägningen synlig. Större lyfthjälp kan minska kraften vid lastning och samtidigt öka massan som användaren måste hantera vid montering."
+          ],
+          "figures": [
+            { "kind": "overlap", "title": "Integrera genom överlapp", "labels": ["Förvaring", "Mekanism", "Gemensamt intervall"], "caption": "Båda delteamen delar ett intervall för samma parameter. Överlappet ger en utgångspunkt för integration, med övriga begränsningar kvar att kontrollera." }
+          ]
+        },
+        {
+          "id": "trade-offs",
+          "title": "Avvägningskurvor och genomförbara områden",
+          "paragraphs": [
+            "En avvägningskurva visar hur en ändring som hjälper ett kriterium kan försämra ett annat. En längre ramp kan minska kraften vid samma lasthöjd men kräva mer plats bakom bilen. Lägg bakutrymmet på ena axeln och den högsta aktiva hanteringskraften på den andra. Den del av kurvan där båda gränserna klaras är genomförbar i exemplet.",
+            "I figuren varierar rampens horisontella längd vid fast lasthöjd och jämförbara cykel- och yt­förhållanden. Den horisontella längden används som mått på det utrymme som själva rampen behöver. Vid provning behöver även användaren, bilen, cykeln och hela laströrelsen få plats. Kurvan är hypotetisk. Gränsvärdena kommer från Oscars preliminära grindkrav R2 och R3."
+          ],
+          "figures": [
+            { "kind": "tradeoff", "title": "Hypotetisk avvägning för en ramp", "labels": ["Utrymme bakom bilen (m)", "Högsta hanteringskraft (N)", "R2: 80 N", "R3: 0,90 m", "Illustrativt område"], "caption": "Färgfältet visar området vid eller under 80 N och 0,90 m. Bara den markerade delen av den hypotetiska kurvan klarar båda gränserna. Inga punkter är hämtade från Oscars prov." }
+          ]
+        },
+        {
+          "id": "oscar",
+          "title": "Från öppna alternativ till ett preliminärt val",
+          "paragraphs": [
+            "Oscar utgår från behovet att kunna lasta själv och lämnar arbetssättet öppet. Den morfologiska matrisen ger fyra lösningsfamiljer: A, lastrampen, B, lyftplattformen med assistans, C, den vippbara hållaren, och D, den modulära hållaren. Inom varje familj kan mått och arbetsprinciper varieras. Demonstrationen visar en sållning av vissa utföranden, medan andra varianter är oprövade.",
+            "De simulerade proven smalnar av utrymmet för den korta parkeringsplatsen. A gav 72 N men behövde 1,50 m. B gav 54 N och behövde 0,85 m och klarade därmed de två illustrerade lastkraven. Ett stöd lyfte i C:s modell och D gav 112 N. Resultaten sorterar bort de provade utförandena av A, C och D i den aktuella sållningen. Fasthållning, passform och hållbarhet är fortfarande öppna för B.",
+            "Oscar tar B vidare till verifiering. Valet är preliminärt och gäller nästa steg. Om 1,50 m bakom bilen visar sig acceptabelt kan A bli aktuellt igen. Dokumentera varför lösningsrymden smalnades av, under vilka villkor och vilket underlag som skulle motivera en omprövning."
+          ]
+        },
+        {
+          "id": "when-useful",
+          "title": "När lönar det sig att hålla flera alternativ öppna?",
+          "paragraphs": [
+            "Arbetssättet är värdefullt när lösningsrymden är dåligt kartlagd, flera arbetsprinciper är möjliga eller viktiga krav står mot varandra. Det gäller också när delsystem begränsar varandra, den tekniska osäkerheten är stor eller sena ändringar i exempelvis gränssnitt och verktyg skulle bli dyra.",
+            "Att hålla alternativ öppna tar konstruktionstid. Lägg den där svaret kan ändra beslutet och prioritera informativa prov framför att förfina varje alternativ lika mycket. Vid en välbekant ändring med låg risk kan ett alternativ och en riktad verifiering räcka.",
+            "Fråga vid avstämningen vad teamet har lärt sig, vilka intervall som har kunnat avgränsas och vilket antagande som behöver provas härnäst. Utan en plan för att ta fram underlag fördröjer öppna alternativ beslutet utan att göra det bättre."
+          ]
+        }
+      ],
+      "methodsTitle": "Metoder som stödjer arbetssättet",
+      "methods": [
+        { "id": "ocmf-classification", "reason": "Skilj ett föreslaget medel från de mål, begränsningar och funktioner som det ska hantera." },
+        { "id": "requirements-development", "reason": "Formulera gränserna för godtagbar prestanda och hur de ska verifieras." },
+        { "id": "functional-analysis", "reason": "Beskriv vad systemet ska göra innan ni väljer arbetsprinciper." },
+        { "id": "morphological-matrix", "reason": "Kombinera arbetsprinciper till flera sammanhängande lösningsfamiljer." },
+        { "id": "tjalve", "reason": "Variera den fysiska placeringen och utformningen inom en familj." },
+        { "id": "assumption-mapping", "reason": "Identifiera vilka luckor i underlaget som skulle kunna ändra beslutet." },
+        { "id": "killer-experiments", "reason": "Pröva de antaganden som kan utesluta ett utförande eller kräva omarbetning." },
+        { "id": "pugh-matrix", "reason": "Jämför kvarvarande alternativ mot en referens efter sållning mot grindkraven." }
+      ],
+      "referenceTitle": "Referenser",
+      "explore": "Utforska Set-Based Design",
+      "caseLink": "Se Set-Based Design i Oscars fall",
+      "caseNotes": {
+        "morphological-matrix": { "title": "Varför håller Oscar flera lösningar öppna?", "body": "De fyra koncepten är lösningsfamiljer. Oscar kan variera ramplängd, lyfthjälp och geometri medan han undersöker vilka kombinationer som klarar lastning och utrymme." },
+        "assumption-mapping": { "title": "Vilken del av lösningsrymden är ännu osäker?", "body": "Utrymme, lyfthjälp, stabilitet och lastkraft avgör genomförbarheten. Oscar provar de osäkra gränser som mest sannolikt ändrar beslutet." },
+        "pugh-matrix": { "title": "Vad ger underlaget Oscar skäl att gå vidare med?", "body": "B är det enda utförandet som klarar den simulerade lastsållningen. De provade versionerna av A, C och D behöver ändras eller bedömas i ett annat scenario. B går vidare för verifiering med transport och passform fortfarande öppna." }
+      },
+      "training": {
+        "comparison": "Två sätt att gå från idé till val",
+        "ranges": "Var klarar rampen båda gränserna?",
+        "evidence": "Underlaget smalnar av lösningsrymden",
+        "screenTitle": "Fyra utföranden sållades",
+        "commitTitle": "En inriktning att verifiera",
+        "rangesCopy": "Den markerade delen av den hypotetiska rampkurvan klarar båda preliminära grindkraven. Om kraft- eller utrymmesgränsen ändras får vi ett annat överlapp. Figuren använder inga provdata.",
+        "evidenceNotes": ["A: 72 N och 1,50 m. Kräver för mycket utrymme.", "B: 54 N och 0,85 m. Klarar lastsållningen.", "C: Ett stöd lyfter. Omarbeta utförandet.", "D: 112 N. Omarbeta lasthjälpen."],
+        "evidenceCaption": "Simulerade resultat för specifika utföranden. Ta B vidare för verifiering. Fasthållning, passform och hållbarhet återstår. Ompröva A om 1,50 m bakom bilen är acceptabelt."
+      }
+    }
+  ]
+}
