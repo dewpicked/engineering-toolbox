@@ -7,7 +7,7 @@ import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
-import { PrincipleArticle, PrinciplesHomeLink, PrinciplesOverview } from './components/Principles.jsx';
+import { PrincipleArticle, PrinciplesOverview } from './components/Principles.jsx';
 import { LocaleContext, useLocale } from './LocaleContext.js';
 import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
@@ -86,7 +86,7 @@ function Page() {
 }
 
 function Home() {
-  const { text, about, demo } = useLocale();
+  const { text, about, demo, principles } = useLocale();
   useEffect(() => {
     if (location.hash === '#about') document.getElementById('about')?.scrollIntoView();
   }, []);
@@ -109,13 +109,18 @@ function Home() {
         <h2>{text.objectives}<span aria-hidden="true">→</span></h2>
         <p>{text.objectivesCard}</p>
       </a>
+      <a className="entry" href={principleUrl()} data-category="Evaluate and refine">
+        <span className="sketch-tile"><TechnicalSketch name="principles" /></span>
+        <h2>{principles.title}</h2>
+        <p>{text.principlesCard}</p>
+        <span className="entry-action">{text.principlesAction} <span aria-hidden="true">→</span></span>
+      </a>
     </div>
     <a className="demo-entry" href="/demo" data-category="Define functions">
       <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch /></span>
       <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
-    <PrinciplesHomeLink />
     <section id="about" className="about-section" aria-labelledby="about-title">
       <h2 id="about-title" className="section-title">{about.title}</h2>
       {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}

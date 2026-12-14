@@ -24,6 +24,7 @@ const sketches = {
   dfma: 'M13 14l19-7 19 7-19 8zM13 14v5l19 8 19-8v-5M13 35l19-7 19 7-19 8zM13 35v5l19 8 19-8v-5M32 23v9m-4-4 4 4 4-4',
   library: 'M11 11h32v29H11z M17 17h20m-20 6h15m-15 6h20m-20 6h10M43 17h10v29H20v-6 M8 8h10m-10 0v10m48 28h-9m9 0v-9',
   objectives: 'M8 43h12V30h12V18h18 V8 M32 30h16v13h8M44 12l6-4 4 6m-3 25 5 4-5 4M8 39v8m8-21h8m4-12h8',
+  principles: 'M9 10h6l10 10M9 27h13m-13 17h6l10-10M6 10h0M6 27h0M6 44h0M33 15c10 0 15 7 11 14s-15 9-21 4-3-18 10-18zM33 39c10 0 15-7 11-14s-15-9-21-4-3 18 10 18z',
   demo: 'M7 12h50v31H7z M25 20l15 8-15 8zM17 49h30m-23-6v6m16-6v6',
 };
 
@@ -40,6 +41,7 @@ const accents = {
   'value-engineering': 'M11 20l42-4', dfma: 'M32 23v9m-4-4 4 4 4-4',
   library: 'M8 8h10m-10 0v10m48 28h-9m9 0v-9',
   objectives: 'M32 30h16v13h8m-5-4 5 4-5 4', demo: 'M25 20l15 8-15 8z',
+  principles: 'M25 27h24m0 0 5-6 5 6-5 6z',
 };
 
 export default function TechnicalSketch({ name }) {

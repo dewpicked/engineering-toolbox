@@ -8,14 +8,6 @@ function ComparisonSketch({ article }) {
   return <PrincipleDiagram kind={figure.kind} />;
 }
 
-export function PrinciplesHomeLink() {
-  const { principles } = useLocale();
-  return <p className="principles-home-link related-method">
-    <a className="back" href={principleUrl()}>{principles.title} <span aria-hidden="true">→</span></a>
-    <span>{principles.home}</span>
-  </p>;
-}
-
 export function PrinciplesOverview() {
   const { principles, text } = useLocale();
   return <>
