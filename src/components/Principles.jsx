@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { methodUrl, principleUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
 import PrincipleDiagram from './PrincipleDiagram.jsx';
@@ -28,6 +29,7 @@ export function PrinciplesOverview() {
         <div className="principle-entry-art"><ComparisonSketch article={article} /></div>
         <div>
           <h2>{article.title}<span aria-hidden="true">→</span></h2>
+          <p className="principle-entry-tagline">{article.cardTagline ?? article.subtitle}</p>
           <p>{article.summary}</p>
           <p className="principle-meta">{article.readingTime}</p>
         </div>
@@ -39,7 +41,11 @@ export function PrinciplesOverview() {
 export function PrincipleArticle({ article }) {
   const { principles, methods, demo } = useLocale();
   const href = principleUrl(article.id);
-  const demoStep = demo.steps.findIndex(step => step.method === 'morphological-matrix') + 1;
+  useEffect(() => {
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView();
+  }, [article.id]);
+  const demoStep = demo.steps.findIndex(step => step.method === (article.caseMethod ?? 'morphological-matrix')) + 1;
   return <>
     <a className="back" href={principleUrl()}>← {principles.back}</a>
     <header className="page-heading principles-heading">
@@ -51,7 +57,7 @@ export function PrincipleArticle({ article }) {
     <article className="principle-article">
       <h2>{article.introTitle}</h2>
       {article.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      {article.sections.map(({ id, title, paragraphs, topics, figures }) => <section key={id} id={id} aria-labelledby={id + '-title'}>
+      {article.sections.map(({ id, title, paragraphs, topics, figures, matrix, related }) => <section key={id} id={id} aria-labelledby={id + '-title'}>
         <h2 id={id + '-title'}>{title}</h2>
         {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         {topics?.map(topic => <div className="principle-topic" key={topic.title}>
@@ -59,12 +65,20 @@ export function PrincipleArticle({ article }) {
           <p>{topic.paragraph}</p>
         </div>)}
         {figures && <div className="principle-figures">
-          {figures.map(figure => <figure key={figure.kind} className="principle-figure" data-category="Define functions">
+          {figures.map(figure => <figure key={figure.kind} className="principle-figure" data-kind={figure.kind} data-category="Define functions">
             <h3>{figure.title}</h3>
             <PrincipleDiagram kind={figure.kind} labels={figure.labels} />
             <figcaption>{figure.caption}</figcaption>
           </figure>)}
         </div>}
+        {matrix && <table className="principle-matrix" aria-labelledby={id + '-title'}>
+          <thead><tr>{matrix.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+          <tbody>{matrix.rows.map(([heading, ...cells]) => <tr key={heading}>
+            <th scope="row">{heading}</th>
+            {cells.map(cell => <td key={cell}>{cell}</td>)}
+          </tr>)}</tbody>
+        </table>}
+        {related && <p className="related-method"><a href={principleUrl(related.id) + '#' + related.anchor}>{related.text} →</a></p>}
         {id === 'oscar' && <p className="related-method"><a href={'/demo?step=' + demoStep}>{article.caseLink} →</a></p>}
       </section>)}
       <section aria-labelledby="principle-methods">

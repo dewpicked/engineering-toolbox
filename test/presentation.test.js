@@ -11,7 +11,10 @@ pdfMake.addVirtualFileSystem(fonts);
 const art = {
   oscar: () => '<svg viewBox="0 0 180 202"><path d="M5 5h20v20z"/></svg>',
   bike: () => '<svg viewBox="0 0 250 112"><path d="M5 5h20v20z"/></svg>',
-  principle: figure => `<svg viewBox="0 0 ${figure.kind === 'tradeoff' ? '480 266' : '360 128'}"><path d="M5 5h20v20z"/></svg>`,
+  principle: figure => {
+    const size = figure.kind.startsWith('timeline-') ? '464 187' : figure.kind === 'tradeoff' ? '480 266' : '360 128';
+    return `<svg viewBox="0 0 ${size}"><path d="M5 5h20v20z"/></svg>`;
+  },
 };
 
 for (const language of ['en', 'sv']) {
@@ -37,11 +40,11 @@ test('both training editions follow the demo order, keep analysis data and revea
   assert.deepEqual(signature(en), signature(sv));
   assert.ok(en.length >= 25 && en.length <= 35);
   assert.equal(en.filter(slide => slide.type === 'notebook').length, 2);
-  assert.deepEqual(en.filter(slide => slide.type.startsWith('principle-')).map(slide => slide.type),
+  assert.deepEqual(en.filter(slide => slide.principle === 'Set-Based Design').map(slide => slide.type),
     ['principle-compare', 'principle-ranges', 'principle-evidence']);
   const firstConceptSlide = en.findIndex(slide => slide.type === 'concepts');
   const firstDecisionSlide = en.findIndex(slide => slide.methodId === 'pugh-matrix');
-  assert.ok(en.findIndex(slide => slide.type === 'principle-compare') < firstConceptSlide);
+  assert.ok(en.findIndex(slide => slide.type === 'principle-compare' && slide.principle === 'Set-Based Design') < firstConceptSlide);
   assert.ok(en.findIndex(slide => slide.type === 'principle-ranges') > firstConceptSlide);
   assert.ok(en.findIndex(slide => slide.type === 'principle-evidence') < firstDecisionSlide);
   for (const language of ['en', 'sv']) {
@@ -70,5 +73,18 @@ test('both training editions follow the demo order, keep analysis data and revea
       }
     }
     assert.ok(chapterSizes.size > 1);
+  }
+});
+
+test('both Oscar PDFs integrate the Concurrent Engineering slides into the relevant chapters', () => {
+  for (const language of ['en', 'sv']) {
+    const slides = oscarTrainingSlides(getLocale(language));
+    const concurrent = slides.filter(slide => slide.principle === 'Concurrent Engineering');
+    assert.deepEqual(concurrent.map(slide => [slide.type, slide.methodId]), [
+      ['principle-compare', 'requirements-development'],
+      ['principle-collaboration', 'value-engineering'],
+    ]);
+    assert.deepEqual(concurrent[0].figures.map(figure => figure.kind), ['timeline-sequential', 'timeline-concurrent']);
+    assert.equal(concurrent[1].roles.length, 3);
   }
 });

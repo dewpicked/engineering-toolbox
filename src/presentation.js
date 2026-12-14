@@ -70,6 +70,8 @@ function chapterSlides(step, copy, labels) {
 export function oscarTrainingSlides({ demo, methods, language, principles }) {
   const { labels, chapters } = language === 'sv' ? swedish : english;
   const design = principles.articles.find(article => article.id === 'set-based-design');
+  const concurrent = principles.articles.find(article => article.id === 'concurrent-engineering');
+  const timelines = concurrent.sections.find(section => section.id === 'comparison').figures;
   const compare = design.sections.find(section => section.id === 'comparison').figures;
   const [tradeoff] = design.sections.find(section => section.id === 'trade-offs').figures;
   const definitionNotebook = {
@@ -92,6 +94,19 @@ export function oscarTrainingSlides({ demo, methods, language, principles }) {
         { notebook: { ...slide.notebook, ...definitionNotebook } } : {}),
     }));
     switch (method.id) {
+      case 'requirements-development':
+        return [
+          { ...meta, type: 'principle-compare', title: concurrent.training.comparison,
+            figures: timelines, principle: concurrent.title, figureFit: [510, 210] },
+          ...slides,
+        ];
+      case 'value-engineering':
+        return [
+          { ...meta, type: 'principle-collaboration', title: concurrent.training.collaboration,
+            exampleTitle: concurrent.training.exampleTitle, roles: concurrent.training.roles,
+            body: concurrent.training.takeaway, principle: concurrent.title },
+          ...slides,
+        ];
       case 'morphological-matrix':
         return [
           { ...meta, type: 'principle-compare', title: design.training.comparison, figures: compare, principle: design.title },
@@ -331,7 +346,7 @@ function renderSlide(slide, { labels, demo, art }) {
       return standardSlide(slide, [{
         columns: slide.figures.map(figure => ({ stack: [
           heading(figure.title, colors.accent, 27),
-          illustration(art.principle(figure), [490, 170]),
+          illustration(art.principle(figure), slide.figureFit ?? [490, 170]),
           { ...paragraph(figure.caption), margin: [0, 15, 0, 0] },
         ] })),
         columnGap: 55,
@@ -341,6 +356,19 @@ function renderSlide(slide, { labels, demo, art }) {
         twoColumns([illustration(art.principle(slide.figure), [645, 351])],
           [heading(slide.figure.title, colors.accent, 24), paragraph(body)],
           { left: 655, right: '*', gap: 48 }),
+      ], slide.principle);
+    case 'principle-collaboration':
+      return standardSlide(slide, [
+        twoColumns([
+          heading(slide.exampleTitle, colors.accent, 27),
+          ...slide.roles.flatMap(([role, example]) => [
+            text(role, 23, { bold: true, color: colors.accent, margin: [0, 0, 0, 4] }),
+            paragraph(example, 15),
+          ]),
+        ], [
+          oscar('reflect', [149, 166]),
+          { ...paragraph(body), margin: [0, 18, 0, 0] },
+        ], { left: '*', right: 410, gap: 52 }),
       ], slide.principle);
     case 'principle-evidence':
       return standardSlide(slide, [

@@ -2,7 +2,7 @@
   "title": "Designprinciper",
   "heading": "Bra konstruktion börjar med bra frågor.",
   "intro": "Konstruktionsmetoder hjälper oss att utföra specifika uppgifter. Designprinciper hjälper oss att angripa tekniska problem, hantera osäkerhet och fatta bättre beslut.",
-  "home": "Set-Based Design — Utforska innan du väljer.",
+  "home": "Utforska fler lösningar och ta in rätt kunskap innan besluten låses.",
   "back": "Tillbaka till designprinciper",
   "backArticle": "Tillbaka till designprincipen",
   "articles": [
@@ -10,6 +10,7 @@
       "id": "set-based-design",
       "title": "Set-Based Design",
       "subtitle": "Utforska brett. Smalna av med bättre underlag.",
+      "cardTagline": "Utforska innan du väljer.",
       "summary": "Håll flera lovande alternativ öppna och avgränsa lösningsrymden när underlaget blir bättre.",
       "readingTime": "6 min läsning",
       "introTitle": "Varför väljer vi för tidigt?",
@@ -45,6 +46,7 @@
         {
           "id": "ranges",
           "title": "Mer än parallella koncept",
+          "related": {"id": "concurrent-engineering", "text": "Läs om hur Concurrent Engineering tar in kunskap från flera discipliner", "anchor": "relationship"},
           "paragraphs": [
             "Ett team kan skissa fyra koncept och ändå behandla dem som fyra fasta punkter. I ett mängdbaserat arbetssätt är varje koncept en familj av varianter. En ramp kan ha olika längd och en plattform kan ge olika grad av assistans. Teamet undersöker vilka delar av lösningsrymden som fungerar, vilka som faller bort och vilka som behöver mer underlag.",
             "Dela gränserna och deras förutsättningar mellan discipliner. Den som ansvarar för förvaring kan arbeta med ett intervall för den hopfällda mekanismen medan konstruktören prövar olika ledplaceringar. Håll avvägningen synlig. Större lyfthjälp kan minska kraften vid lastning och samtidigt öka massan som användaren måste hantera vid montering."
@@ -112,6 +114,240 @@
         "evidenceNotes": ["A: 72 N och 1,50 m. Kräver för mycket utrymme.", "B: 54 N och 0,85 m. Klarar lastsållningen.", "C: Ett stöd lyfter. Omarbeta utförandet.", "D: 112 N. Omarbeta lasthjälpen."],
         "evidenceCaption": "Simulerade resultat för specifika utföranden. Ta B vidare för verifiering. Fasthållning, passform och hållbarhet återstår. Ompröva A om 1,50 m bakom bilen är acceptabelt."
       }
+    },
+    {
+      "id": "concurrent-engineering",
+      "title": "Concurrent Engineering",
+      "subtitle": "Samarbeta innan du väljer.",
+      "summary": "Ta in kunskap om tillverkning, montering och verifiering medan viktiga konstruktionsbeslut fortfarande är öppna.",
+      "readingTime": "6 min läsning",
+      "introTitle": "Varför upptäcker vi problem med tillverkning, montering och verifiering först när konstruktionen redan är klar?",
+      "intro": [
+        "En konstruktion kan uppfylla sina prestandamål i CAD och ändå vara svår att tillverka, kontrollera eller serva. När olika discipliner bidrar påverkar hur mycket arbete som måste göras om, vilka avvägningar som fortfarande är möjliga och vad produkten kostar att tillverka och underhålla.",
+        "Concurrent Engineering tar in den kunskapen medan den fortfarande kan påverka besluten. Om valet av en fog påverkar tillverkning, montering och kontroll, utred följderna medan ni jämför fogkoncepten. Bestäm vilka som behöver bidra och vilket underlag som krävs innan valet låses."
+      ],
+      "sections": [
+        {
+          "id": "sequential",
+          "title": "Sekventiell produktutveckling",
+          "paragraphs": [
+            "I ett sekventiellt arbetssätt gör de olika disciplinerna huvudsakligen klart sitt arbete innan de lämnar över resultatet. Ett förenklat förlopp går från konceptutveckling via detaljkonstruktion, produktionsteknik och verifiering till produktionsberedning. Det kallas ibland att kasta ritningen över muren när underlag lämnas över utan att grupperna pratar om sina antaganden.",
+            "Kostnadsuppskattningar och leverantörskunskap kan komma in efter material- eller processvalet. Tillverkningen kan upptäcka en detalj som processen inte klarar. Montören kan upptäcka dålig åtkomst först när prototypen byggs, och vid verifieringen kan ett kritiskt mått visa sig svårt att mäta. En ändring kan göra att ritningar, offerter och prov behöver ses över igen.",
+            "Vissa aktiviteter har verkliga beroenden. Slutlig verifiering kräver en representativ konfiguration och en överenskommen provplan. En välkänd ändring med låg risk och stabila gränssnitt kan också hanteras effektivt med en enkel sekvens. Frågan är vilken kunskap från senare led som behövs inför varje beslut."
+          ]
+        },
+        {
+          "id": "concurrent",
+          "title": "Concurrent Engineering i praktiken",
+          "paragraphs": [
+            "Tvärfunktionell utveckling låter aktiviteter överlappa där ett tidigt utbyte kan förbättra beslutet. Produktledningen klargör kundnytta och kostnadsmål. Konstruktören visar tänkbara koncept och gränssnitt. Produktionstekniker och leverantörer bedömer möjliga geometrier, material och processer. Inköp undersöker kostnadsdrivare, leverantörsalternativ och ledtider.",
+            "Montörer bedömer monteringsföljd och åtkomst. Kvalitetsingenjörer pekar ut egenskaper som kräver processtyrning. De som ansvarar för verifiering och validering bidrar med mätbara acceptanskriterier och bedömer hur avsedd användning kan provas. Service- och underhållspersonal ser över kontroll, åtkomst och byte av delar.",
+            "Ge varje öppet beslut en ansvarig. Dela begränsningar, antaganden och resultat när de ändras. Produktionen kan till exempel ange ett genomförbart intervall för en detalj medan konstruktören håller flera layouter öppna. Starta beroende aktiviteter när underlaget är tillräckligt moget och kom överens om när geometrin ska släppas för verktygsframtagning."
+          ]
+        },
+        {
+          "id": "comparison",
+          "title": "Överlämningar och avsiktlig överlappning",
+          "paragraphs": [
+            "Båda diagrammen visar samma aktiviteter längs samma schematiska tidsaxel. Staplarna visar var kunskap tas fram och utbyts. Längderna motsvarar inga uppmätta tider."
+          ],
+          "figures": [
+            {
+              "kind": "timeline-sequential",
+              "title": "Sekventiell utveckling",
+              "labels": [
+                "Koncept",
+                "Detaljkonstruktion",
+                "Produktionsteknik",
+                "Verifiering",
+                "Produktionsberedn.",
+                "Tid",
+                "Omtag"
+              ],
+              "caption": "En sen upptäckt i verifieringen kan leda tillbaka till detaljkonstruktionen efter att arbetet med tillverkningsprocessen har börjat."
+            },
+            {
+              "kind": "timeline-concurrent",
+              "title": "Concurrent Engineering",
+              "labels": [
+                "Koncept",
+                "Detaljkonstruktion",
+                "Produktionsteknik",
+                "Verifiering",
+                "Produktionsberedn.",
+                "Tid",
+                "Kunskapsutbyte"
+              ],
+              "caption": "Produktionsteknik och verifiering kan påverka koncept och detaljkonstruktion. Produktionsberedningen inväntar det underlag som krävs."
+            }
+          ]
+        },
+        {
+          "id": "early-knowledge",
+          "title": "Tidig kunskap och kostnaden för ändringar",
+          "paragraphs": [
+            "Vid konceptutveckling är ofta layout, material och process fortfarande öppna. Allt eftersom kunskapen växer fastställs gränssnitt, leverantörer väljs, verktyg beställs och verifieringen påbörjas. En ändring som tidigare innebar en ny skiss kan då kräva ett nytt verktyg, en ny offert eller ett omprov.",
+            "Konsekvensen beror på vilka beslut som redan låsts och vad som bygger på dem. Ett modulärt gränssnitt kan göra vissa ändringar enkla, medan ett tidigt inköp med lång ledtid kan bli dyrt att backa från. Ta in kunskapen innan de beslut som beror på den låses."
+          ],
+          "figures": [
+            {
+              "kind": "commitment",
+              "title": "Kunskap och låsta beslut över tid",
+              "labels": [
+                "Teknisk kunskap",
+                "Låsta konstruktionsbeslut",
+                "Sen ändring",
+                "Tid"
+              ],
+              "caption": "Schematisk utveckling. Följderna av en sen ändring beror på vilka verktyg, leverantörsavtal, gränssnitt och prov den påverkar."
+            }
+          ]
+        },
+        {
+          "id": "oscar",
+          "title": "Concurrent Engineering i Oscars berättelse",
+          "paragraphs": [
+            "Tänk dig att Oscar tar med ett tidigt cykelhållarkoncept till en kort tvärfunktionell genomgång. Det här är möjliga bidrag i demofallet. Berättelsens krav, provresultat och konceptval bygger på sitt eget underlag.",
+            "En produktionstekniker och en leverantör jämför tillverkningssätt för stöddelarna utifrån tillgängliga material och processer. En montör kontrollerar åtkomsten till fästelement och frågar om moment kan slås ihop. Inköp undersöker vilka operationer och deltyper som driver kostnad. Service bedömer om en sliten komponent kan bytas separat.",
+            "Verifieringsingenjören hjälper Oscar att precisera hur manöverkraften ska mätas och under vilka förhållanden. Vid en sekventiell överlämning kunde samma kunskap ha kommit efter detaljkonstruktionen och tvingat fram ändringar i layouten. Under konceptarbetet kan Oscar använda den för att jämföra alternativ och planera kontroller."
+          ]
+        },
+        {
+          "id": "relationship",
+          "title": "Sambandet med Set-Based Design",
+          "paragraphs": [
+            "Punktbaserad och mängdbaserad konstruktion beskriver hur och när teamet avgränsar lösningsrymden. Sekventiell utveckling och Concurrent Engineering beskriver hur och när disciplinerna bidrar med kunskap.",
+            "Set-Based Concurrent Engineering (SBCE) kombinerar arbetssätten. Produktionsteknik kan ange möjliga geometrier, hållfasthetsingenjören kan ange bärande konfigurationer och den som ansvarar för inbyggnad kan ange tillgängligt utrymme. I överlappet mellan de genomförbara områdena hittar teamet konfigurationer att undersöka innan exakta värden låses."
+          ],
+          "matrix": {
+            "columns": [
+              "Arbetssätt",
+              "Punktbaserad konstruktion",
+              "Mängdbaserad konstruktion"
+            ],
+            "rows": [
+              [
+                "Sekventiell utveckling",
+                "Ett tidigt valt koncept förs vidare genom överlämningar mellan discipliner.",
+                "Flera alternativ utforskas, med samarbete främst vid överlämningar."
+              ],
+              [
+                "Concurrent Engineering",
+                "Flera discipliner samarbetar kring ett valt koncept.",
+                "Disciplinerna utforskar och delar genomförbara lösningsrymder parallellt."
+              ]
+            ]
+          },
+          "related": {
+            "id": "set-based-design",
+            "text": "Se hur genomförbara intervall överlappar i Set-Based Design",
+            "anchor": "ranges"
+          }
+        },
+        {
+          "id": "when-useful",
+          "title": "När arbetssättet passar",
+          "paragraphs": [
+            "Ta in kunskap tidigt när discipliner påverkar varandra, tillverkningsprocessen eller leverantörens kapacitet kan utesluta koncept, eller kostnad, vikt och prestanda konkurrerar. Det är också värdefullt när verifieringen påverkar konstruktionen, osäkerheten är stor eller ett felaktigt beslut blir dyrt att backa från.",
+            "Samordning tar tid. Involvera de discipliner som behövs för beslutet, ge varje utbyte en konkret fråga och dokumentera svaret. Fler möten i sig tillför lite. Detaljarbete som börjar med instabilt underlag kan behöva göras om. Planera verkliga beroenden och följ upp när antaganden ändras."
+          ]
+        }
+      ],
+      "methodsTitle": "Metoder som stödjer samarbetet",
+      "methods": [
+        {
+          "id": "stakeholder-analysis",
+          "reason": "Identifiera vem som har kunskap som teamet behöver och vem som påverkas av besluten."
+        },
+        {
+          "id": "requirements-development",
+          "reason": "Enas om mätbara acceptanskriterier och genomförbar verifiering medan alternativen är öppna."
+        },
+        {
+          "id": "functional-analysis",
+          "reason": "Ge disciplinerna en gemensam bild av vad systemet ska göra innan ni väljer en fysisk lösning."
+        },
+        {
+          "id": "morphological-matrix",
+          "reason": "Ta fram alternativ som kombinerar verkningsprinciper och begränsningar från olika discipliner."
+        },
+        {
+          "id": "assumption-mapping",
+          "reason": "Synliggör osäkerhet kring tillverkning, leverans, montering och prestanda. Ge varje antagande en ansvarig."
+        },
+        {
+          "id": "killer-experiments",
+          "reason": "Pröva antaganden som kan utesluta ett koncept innan andra team låser sina beslut."
+        },
+        {
+          "id": "value-engineering",
+          "reason": "Jämför funktionernas kostnad och sök besparingar som bevarar vad produkten ska göra."
+        },
+        {
+          "id": "dfma",
+          "reason": "Bedöm tillverkningssätt, infästning och monteringsåtkomst medan konstruktionen kan ändras."
+        }
+      ],
+      "referenceTitle": "Referenser",
+      "caseLink": "Följ kravstarten i Oscars berättelse",
+      "explore": "Läs om Concurrent Engineering",
+      "caseMethod": "requirements-development",
+      "caseNotes": {
+        "requirements-development": {
+          "title": "Concurrent Engineering",
+          "body": "En verifieringsingenjör kan bidra till att definiera hur manöverkraften ska mätas medan hållarkoncepten är öppna."
+        },
+        "value-engineering": {
+          "title": "Concurrent Engineering",
+          "body": "Produktion, montering och inköp kan använda kostnadsdrivarna för att jämföra ändringar innan detaljerna släpps."
+        }
+      },
+      "training": {
+        "comparison": "Sekventiell och samtidig utveckling",
+        "collaboration": "Samarbeta innan du väljer",
+        "exampleTitle": "Möjliga bidrag till Oscars cykelhållare",
+        "takeaway": "Håll alternativa layouter öppna medan disciplinerna delar underlag. Då kombineras tvärfunktionellt arbete med Set-Based Design.",
+        "roles": [
+          [
+            "Tillverkning och inköp",
+            "Jämför möjliga stöddelar, tillgängliga processer och kostnadsdrivare."
+          ],
+          [
+            "Montering och service",
+            "Bedöm åtkomst till fästelement och om slitdelar kan bytas separat."
+          ],
+          [
+            "Verifiering",
+            "Kom överens om hur och under vilka förhållanden manöverkraften ska mätas."
+          ]
+        ]
+      },
+      "references": [
+        {
+          "authors": "Winner, R. I., Pennell, J. P., Bertrand, H. E., & Slusarczuk, M. M. G. (1988).",
+          "title": "The Role of Concurrent Engineering in Weapons System Acquisition",
+          "publication": "Institute for Defense Analyses, rapport R-338. Finns i referenslistan till NASA Systems Engineering Handbook.",
+          "url": "https://www.nasa.gov/general/bibliography/"
+        },
+        {
+          "authors": "Sobek, D. K., Ward, A. C., & Liker, J. K. (1999).",
+          "title": "Toyota’s Principles of Set-Based Concurrent Engineering",
+          "publication": "MIT Sloan Management Review, 40(2), 67–83.",
+          "url": "https://shop.sloanreview.mit.edu/store/toyotas-principles-of-set-based-concurrent-engineering"
+        },
+        {
+          "authors": "Ward, A. C., & Sobek, D. K. (2014).",
+          "title": "Lean Product and Process Development",
+          "publication": "2:a upplagan. Lean Enterprise Institute.",
+          "url": "https://www.lean.org/store/book/lean-product-and-process-development-2nd-edition/"
+        },
+        {
+          "authors": "Ulrich, K. T., Eppinger, S. D., & Yang, M. C. (2020).",
+          "title": "Product Design and Development",
+          "publication": "7:e upplagan. McGraw Hill. ISBN 9781260043655.",
+          "url": "https://www.mheducation.com/highered/product/Product-Design-and-Development-7-Ulrich.html"
+        }
+      ]
     }
   ]
 }

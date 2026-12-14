@@ -1,3 +1,5 @@
+import { ActivityTimeline, DesignCommitment } from './ConcurrentDiagram.jsx';
+
 const petrol = '#245563';
 const muted = '#526067';
 const teal = '#2f6156';
@@ -7,6 +9,9 @@ const ochre = '#876630';
 const grid = '#dee2e0';
 
 const geometry = {
+  'timeline-sequential': { width: 464, height: 187 },
+  'timeline-concurrent': { width: 464, height: 187 },
+  commitment: { width: 464, height: 180 },
   point: { width: 360, height: 128 },
   set: { width: 360, height: 128 },
   overlap: { width: 360, height: 128 },
@@ -69,7 +74,9 @@ function Tradeoff({ labels }) {
 export default function PrincipleDiagram({ kind, labels = [] }) {
   const { width, height } = geometry[kind];
   return <svg className="principle-diagram" viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    {kind === 'tradeoff' ? <Tradeoff labels={labels} /> :
+    {kind.startsWith('timeline-') ? <ActivityTimeline concurrent={kind === 'timeline-concurrent'} labels={labels} /> :
+      kind === 'commitment' ? <DesignCommitment labels={labels} /> :
+      kind === 'tradeoff' ? <Tradeoff labels={labels} /> :
       kind === 'overlap' ? <Overlap labels={labels} /> : <Sequence kind={kind} labels={labels} />}
   </svg>;
 }

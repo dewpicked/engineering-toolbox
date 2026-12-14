@@ -2,7 +2,7 @@
   "title": "Design Principles",
   "heading": "Good engineering starts with good thinking.",
   "intro": "Engineering methods help us perform specific tasks. Design principles help us approach engineering challenges, manage uncertainty and make better decisions.",
-  "home": "Set-Based Design — Explore before you commit.",
+  "home": "Explore more options and bring in the right knowledge before committing.",
   "back": "Back to Design Principles",
   "backArticle": "Back to the design principle",
   "articles": [
@@ -10,6 +10,7 @@
       "id": "set-based-design",
       "title": "Set-Based Design",
       "subtitle": "Explore broadly. Converge through knowledge.",
+      "cardTagline": "Explore before you commit.",
       "summary": "Keep promising options open and narrow the design space as the evidence improves.",
       "readingTime": "6 min read",
       "introTitle": "Why do we choose too early?",
@@ -45,6 +46,7 @@
         {
           "id": "ranges",
           "title": "More than parallel concepts",
+          "related": {"id": "concurrent-engineering", "text": "See how Concurrent Engineering brings in knowledge from different disciplines", "anchor": "relationship"},
           "paragraphs": [
             "A team can sketch four concepts and still behave as if it has four fixed points. In set-based work, each concept is a family with parameters that can move. A ramp can be shorter or longer, and a platform can have a range of assistance levels. The team learns which regions are feasible, which fail and which still need evidence.",
             "Share the boundary and its conditions across disciplines. A packaging engineer can work with an allowable interval for the folded mechanism while the mechanism team investigates a range of pivot positions. Keep the trade-off that matters visible. More assistance can lower the force a person supplies and increase the mass the person must carry when fitting the rack."
@@ -118,6 +120,245 @@
         "evidenceNotes": ["A: 72 N, 1.50 m. Misses clearance.", "B: 54 N, 0.85 m. Clears this loading screen.", "C: One support lifts. Revise this configuration.", "D: 112 N. Revise the loading mechanism."],
         "evidenceCaption": "Simulated results for specific configurations. Advance B for verification. Transport retention, fit and durability remain open. Revisit A if 1.50 m clearance is acceptable."
       }
+    },
+    {
+      "id": "concurrent-engineering",
+      "title": "Concurrent Engineering",
+      "subtitle": "Collaborate before you commit.",
+      "summary": "Bring downstream knowledge into concept development while design decisions are still open.",
+      "readingTime": "6 min read",
+      "introTitle": "Why do we discover manufacturing, assembly and verification problems after the design has already been completed?",
+      "intro": [
+        "A design can meet its performance targets in CAD and still be difficult to build, inspect or service. The timing of each discipline’s input affects how much work must be redone, which trade-offs remain available, and what the product costs to make and support.",
+        "Concurrent Engineering brings that knowledge into the decisions it can still influence. If the choice of a joint affects manufacturing, assembly and inspection, work out those implications while comparing joint concepts. Agree who has to contribute and what evidence the team needs before it commits."
+      ],
+      "sections": [
+        {
+          "id": "sequential",
+          "title": "Sequential Engineering",
+          "paragraphs": [
+            "In a sequential approach, disciplines primarily finish their work before handing it over. A simplified sequence runs from concept development through detailed design, manufacturing engineering, verification and production preparation. This is sometimes called over-the-wall engineering when handovers transfer drawings or specifications with little discussion of assumptions.",
+            "Cost estimates and supplier input can arrive after material or process choices are made. Manufacturing may flag a feature the available process cannot produce. Assembly may first discover poor tool access during a prototype build, and verification may then find that a critical dimension is difficult to measure. A change to fix one of these problems can reopen drawings, quotes and tests.",
+            "Some steps genuinely depend on others. A final verification run needs a representative configuration and an agreed test plan. A familiar, low-risk change with stable interfaces may also pass efficiently through a simple sequence. The useful question is which downstream knowledge is needed before each decision."
+          ]
+        },
+        {
+          "id": "concurrent",
+          "title": "Concurrent Engineering",
+          "paragraphs": [
+            "Cross-functional development overlaps activities where an early exchange can improve a decision. Product management clarifies customer value and cost targets. Mechanical engineering brings candidate concepts and interfaces. Manufacturing engineering and suppliers advise on achievable features, materials and processes. Procurement checks cost drivers, supply alternatives and lead times.",
+            "Assembly staff check the build sequence and access. Quality engineering identifies features that need process control. Verification and validation specialists help make acceptance criteria measurable and check whether the intended use can be evaluated. Service and maintenance staff assess inspection, access and replacement.",
+            "Give each open decision an owner. Exchange constraints, assumptions and evidence as they change. For example, manufacturing can share a workable range for a feature while mechanical engineering keeps several layouts open. Start dependent work when its inputs are mature enough, and agree when to release the geometry for tooling."
+          ]
+        },
+        {
+          "id": "comparison",
+          "title": "Handovers and purposeful overlap",
+          "paragraphs": [
+            "Both diagrams use the same conceptual time axis and activities. The bars indicate where knowledge is developed and exchanged. Their lengths do not represent measured durations."
+          ],
+          "figures": [
+            {
+              "kind": "timeline-sequential",
+              "title": "Sequential Engineering",
+              "labels": [
+                "Concept",
+                "Detailed design",
+                "Manufacturing eng.",
+                "Verification",
+                "Production prep",
+                "Time",
+                "Rework"
+              ],
+              "caption": "A late verification discovery can send work back to detailed design after manufacturing has started preparing its process."
+            },
+            {
+              "kind": "timeline-concurrent",
+              "title": "Concurrent Engineering",
+              "labels": [
+                "Concept",
+                "Detailed design",
+                "Manufacturing eng.",
+                "Verification",
+                "Production prep",
+                "Time",
+                "Knowledge exchange"
+              ],
+              "caption": "Manufacturing and verification input can shape concept and detailed design. Production preparation still waits for the inputs it needs."
+            }
+          ]
+        },
+        {
+          "id": "early-knowledge",
+          "title": "Early knowledge and the cost of change",
+          "paragraphs": [
+            "During concept development, layouts, materials and processes are often still open. As engineering knowledge accumulates, teams commit to interfaces, select suppliers, order tooling and begin verification. A change that once meant updating a sketch can then require a new tool, another quote or a repeat test.",
+            "The effect depends on what has been committed and which decisions depend on it. A modular interface may keep some changes inexpensive, while a long-lead purchase can make a particular early decision costly to reverse. Bring knowledge into the project before the decisions that depend on it are locked."
+          ],
+          "figures": [
+            {
+              "kind": "commitment",
+              "title": "Knowledge and commitments over time",
+              "labels": [
+                "Engineering knowledge",
+                "Design commitments",
+                "Late change",
+                "Time"
+              ],
+              "caption": "Conceptual trends only. The consequences of a late change depend on which tooling, supplier agreements, interfaces and tests it affects."
+            }
+          ]
+        },
+        {
+          "id": "oscar",
+          "title": "Concurrent Engineering in Oscar’s Story",
+          "paragraphs": [
+            "Imagine Oscar bringing a preliminary bicycle carrier concept to a short cross-functional review. These are possible contributions in the demonstration context. The story’s requirements, test findings and concept decision stand on their own.",
+            "A manufacturing engineer and supplier compare ways to make the support parts using available materials and processes. An assembler checks access to the fasteners and asks whether any operations can be combined. Procurement asks which operations and part families drive cost. A service technician checks whether a worn component could be replaced independently.",
+            "Verification helps Oscar specify how to measure the operating force and under what conditions. With a sequential handover, Oscar could receive the same input after detailing the parts, and some of it could force changes to the chosen layout. During concept work he can use it to compare alternatives and plan checks."
+          ]
+        },
+        {
+          "id": "relationship",
+          "title": "How this relates to Set-Based Design",
+          "paragraphs": [
+            "Point-Based and Set-Based Design describe how and when the team narrows the solution space. Sequential and Concurrent Engineering describe how and when different disciplines contribute knowledge.",
+            "Set-Based Concurrent Engineering (SBCE) combines the two. Manufacturing might share feasible geometries, structural engineering might share load-bearing configurations and packaging engineering might share an available space envelope. The intersection of feasible regions gives the team configurations it can investigate together before committing to exact parameters."
+          ],
+          "matrix": {
+            "columns": [
+              "Engineering approach",
+              "Point-Based Design",
+              "Set-Based Design"
+            ],
+            "rows": [
+              [
+                "Sequential Engineering",
+                "An early chosen concept progresses through disciplinary handovers.",
+                "Several alternatives are explored, with most collaboration taking place through handovers."
+              ],
+              [
+                "Concurrent Engineering",
+                "Several disciplines collaborate around a selected concept.",
+                "Disciplines explore and exchange feasible solution spaces in parallel."
+              ]
+            ]
+          },
+          "related": {
+            "id": "set-based-design",
+            "text": "See how Set-Based Design intersects feasible ranges",
+            "anchor": "ranges"
+          }
+        },
+        {
+          "id": "when-useful",
+          "title": "When to use it",
+          "paragraphs": [
+            "Use early cross-functional input when disciplines constrain one another, process choice or supplier capability can rule out concepts, or cost, weight and performance compete. It is also valuable when verification influences the design, uncertainties are substantial, or getting a decision wrong would be expensive to undo.",
+            "Coordination has a cost. Involve the disciplines needed for the decision, give each exchange a question to resolve, and record the result. More meetings alone add little. Starting detailed downstream work from unstable inputs can create rework. Plan genuine dependencies explicitly and review assumptions when they change."
+          ]
+        }
+      ],
+      "methodsTitle": "Methods that support collaboration",
+      "methods": [
+        {
+          "id": "stakeholder-analysis",
+          "reason": "Identify who holds information the design team needs and who will be affected by its decisions."
+        },
+        {
+          "id": "requirements-development",
+          "reason": "Agree on measurable acceptance criteria and feasible ways to verify them while alternatives are open."
+        },
+        {
+          "id": "functional-analysis",
+          "reason": "Give disciplines a common description of what the system must do before selecting a physical solution."
+        },
+        {
+          "id": "morphological-matrix",
+          "reason": "Generate alternatives that bring together working principles and constraints from different disciplines."
+        },
+        {
+          "id": "assumption-mapping",
+          "reason": "Make uncertainties about manufacturing, supply, assembly and performance visible and assign ownership."
+        },
+        {
+          "id": "killer-experiments",
+          "reason": "Test the assumptions that could rule out a concept before other teams commit to it."
+        },
+        {
+          "id": "value-engineering",
+          "reason": "Compare the cost of functions and identify savings that preserve what the product needs to do."
+        },
+        {
+          "id": "dfma",
+          "reason": "Check process suitability, fastening and assembly access while the design can still change."
+        }
+      ],
+      "referenceTitle": "References",
+      "caseLink": "See how Oscar develops the requirements",
+      "explore": "Explore Concurrent Engineering",
+      "caseMethod": "requirements-development",
+      "caseNotes": {
+        "requirements-development": {
+          "title": "Concurrent Engineering",
+          "body": "A verification engineer could help define how to measure operating force while the carrier concepts are still open."
+        },
+        "value-engineering": {
+          "title": "Concurrent Engineering",
+          "body": "Manufacturing, assembly and procurement could use the cost drivers to compare changes before details are released."
+        }
+      },
+      "training": {
+        "comparison": "Sequential versus Concurrent Engineering",
+        "collaboration": "Collaborate before you commit",
+        "exampleTitle": "Possible input on Oscar’s carrier",
+        "takeaway": "Keep alternative layouts open while the disciplines share evidence. This combines concurrent collaboration with Set-Based Design.",
+        "roles": [
+          [
+            "Manufacturing and supply",
+            "Compare feasible support parts, available processes and cost drivers."
+          ],
+          [
+            "Assembly and service",
+            "Check fastener access and whether worn parts can be replaced independently."
+          ],
+          [
+            "Verification",
+            "Agree how and under which conditions to measure operating force."
+          ]
+        ]
+      },
+      "references": [
+        {
+          "authors": "Winner, R. I., Pennell, J. P., Bertrand, H. E., & Slusarczuk, M. M. G. (1988).",
+          "title": "The Role of Concurrent Engineering in Weapons System Acquisition",
+          "publication": "Institute for Defense Analyses, Report R-338. Listed in the NASA Systems Engineering Handbook bibliography.",
+          "url": "https://www.nasa.gov/general/bibliography/"
+        },
+        {
+          "authors": "Sobek, D. K., Ward, A. C., & Liker, J. K. (1999).",
+          "title": "Toyota’s Principles of Set-Based Concurrent Engineering",
+          "publication": "MIT Sloan Management Review, 40(2), 67–83.",
+          "url": "https://shop.sloanreview.mit.edu/store/toyotas-principles-of-set-based-concurrent-engineering"
+        },
+        {
+          "authors": "Ward, A. C., & Sobek, D. K. (2014).",
+          "title": "Lean Product and Process Development",
+          "publication": "2nd ed. Lean Enterprise Institute.",
+          "url": "https://www.lean.org/store/book/lean-product-and-process-development-2nd-edition/"
+        },
+        {
+          "authors": "Ulrich, K. T., Eppinger, S. D., & Yang, M. C. (2020).",
+          "title": "Product Design and Development",
+          "publication": "7th ed. McGraw Hill. ISBN 9781260043655.",
+          "url": "https://www.mheducation.com/highered/product/Product-Design-and-Development-7-Ulrich.html"
+        }
+      ],
+      "relatedMethods": [
+        "stakeholder-analysis",
+        "value-engineering",
+        "dfma"
+      ]
     }
   ]
 }

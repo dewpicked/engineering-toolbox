@@ -2,6 +2,7 @@
   "en": {
     "skip": "Skip to content",
     "navigation": "Main navigation",
+    "oscarStory": "Oscar’s Story",
     "language": "Language",
     "library": "Method Library",
     "objectives": "I want to…",
@@ -68,6 +69,7 @@
   "sv": {
     "skip": "Hoppa till innehållet",
     "navigation": "Huvudnavigation",
+    "oscarStory": "Oscars berättelse",
     "language": "Språk",
     "library": "Metodbibliotek",
     "objectives": "Jag vill…",

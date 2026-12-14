@@ -44,23 +44,25 @@ function App() {
     saveLanguage(next);
     setLanguage(next);
   }
-  const libraryActive = ['library', 'method'].includes(route.page);
-  const objectivesActive = ['objectives', 'recommendations'].includes(route.page);
-  const principlesActive = ['principles', 'principle'].includes(route.page);
+  const destinations = [
+    { page: 'library', detail: 'method', href: '/methods', label: text.library },
+    { page: 'objectives', detail: 'recommendations', href: '/objectives', label: text.objectives },
+    { page: 'principles', detail: 'principle', href: principleUrl(), label: principles.title },
+    { page: 'demo', href: '/demo', label: text.oscarStory },
+  ];
   return <LocaleContext.Provider value={locale}>
     <a href="#main" className="skip">{text.skip}</a>
     <header className="site-header">
       <div className="shell header-layout">
-        <a className="brand" href="/"><Mark />Engineering Toolbox</a>
+        <a className="brand" href="/" aria-current={route.page === 'home' ? 'page' : undefined}><Mark />Engineering Toolbox</a>
         <nav className="main-nav" aria-label={text.navigation}>
-          {route.page !== 'home' && <><a className={libraryActive ? 'active' : ''} aria-current={route.page === 'library' ? 'page' : undefined} href="/methods">{text.library}</a>
-          <a className={objectivesActive ? 'active' : ''} aria-current={route.page === 'objectives' ? 'page' : undefined} href="/objectives">{text.objectives}</a></>}
-          <a className={principlesActive ? 'active' : ''} aria-current={route.page === 'principles' ? 'page' : undefined} href={principleUrl()}>{principles.title}</a>
-          <select className="language-select" aria-label={text.language} value={language} onChange={changeLanguage}>
-            <option value="en" lang="en">English</option>
-            <option value="sv" lang="sv">Svenska</option>
-          </select>
+          {destinations.map(({ page, detail, href, label }) => <a key={page} href={href}
+            aria-current={route.page === page ? 'page' : route.page === detail ? 'location' : undefined}>{label}</a>)}
         </nav>
+        <select className="language-select" aria-label={text.language} value={language} onChange={changeLanguage}>
+          <option value="en" lang="en">English</option>
+          <option value="sv" lang="sv">Svenska</option>
+        </select>
       </div>
     </header>
     <main id="main" className="shell" tabIndex="-1"><Page /></main>
