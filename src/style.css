@@ -552,6 +552,8 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .demo-phases li { padding: .2rem .48rem; border-radius: var(--control-radius); color: var(--muted); font-size: .79rem; }
 .demo-phases li[aria-current] { background: var(--sketch-paper); color: var(--sketch-accent); font-weight: 750; }
 .demo-orientation { margin-bottom: .65rem; font-size: .83rem; }
+.demo-pdf-download { gap: .55rem; }
+.demo-pdf-download:disabled { opacity: .7; cursor: progress; }
 .demo-method-heading h3 { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.2; text-wrap: pretty; }
 .demo-method-heading .demo-method-name { margin-top: .35rem; font-size: .85rem; font-weight: 650; }
 .demo-bookend { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }

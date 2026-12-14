@@ -10,8 +10,9 @@ import swedishMethods from './content/sv/methods.json' with { type: 'json' };
 import swedishObjectives from './content/sv/objectives.json' with { type: 'json' };
 
 const locales = {
-  en: { text: text.en, methods, objectives, about: englishAbout, diagrams: englishDiagrams, demo: englishDemo },
+  en: { language: 'en', text: text.en, methods, objectives, about: englishAbout, diagrams: englishDiagrams, demo: englishDemo },
   sv: {
+    language: 'sv',
     text: text.sv,
     methods: methods.map(method => ({ ...method, ...swedishMethods[method.id] })),
     objectives: objectives.map(objective => {

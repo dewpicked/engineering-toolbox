@@ -4,6 +4,12 @@
   "guidance": "From need to concept. Follow Oscar as a request for a loading ramp turns into a provisional concept decision.",
   "linkDescription": "Follow Oscar from a request for a loading ramp to a provisional e-bike carrier concept.",
   "methodLabel": "Open method",
+  "presentation": {
+    "download": "Download presentation PDF",
+    "preparing": "Preparing PDF…",
+    "error": "The PDF could not be prepared. Please try again.",
+    "why": "Why this method?"
+  },
   "previous": "Previous question",
   "next": "Next question",
   "restart": "Restart demo",
@@ -279,6 +285,11 @@
           "assume": "The R2 limit of 80 N and R3 clearance of 0.90 m are illustrative.",
           "investigate": "Check thresholds with users and confirm the applicable vehicle limits and obligations."
         }
+      },
+      "presentation": {
+        "situation": "The OCMF objective is lower loading effort. Vehicle documentation sets the towbar limit. Scenarios add clearance, fit, transport and storage.",
+        "reasoning": "Turn the need and the binding limit into repeatable verification criteria. The trial thresholds still need validation.",
+        "action": "M is a proposed mandatory gate. T is a desirable target. Values are illustrative. Applicable obligations still need to be identified."
       }
     },
     {
@@ -487,6 +498,10 @@
           "investigate": "Identify the assumptions that could rule out each concept."
         },
         "pose": "idea"
+      },
+      "presentation": {
+        "reasoning": "Oscar puts the functions in the rows, keeps the ramp as A and combines compatible principles into B, C and D.",
+        "action": "Combine principles by function. Each concept needs a vehicle interface and continuous load path. Check interference, bike geometry, mounting stability and release."
       }
     },
     {
@@ -698,6 +713,11 @@
         },
         "pose": "results",
         "reflection": "“I recommend developing B far enough to test it. If the short-bay requirement changes, I’ll reopen the comparison.”"
+      },
+      "presentation": {
+        "situation": "The trial screen adds evidence missing from the first review. The conventional carrier is the reference.",
+        "reasoning": "Oscar uses the earlier gates and preferences. The PCC disagreement prompts a sensitivity check with different weights.",
+        "action": "Screen mandatory gates before scoring preferences. Only B clears the simulated loading screen. A, C and D remain for comparison. Retention, fit and durability remain open for all."
       }
     },
     {

@@ -47,8 +47,35 @@ function DemoExhibit({ diagram, id }) {
   </details> : exhibit;
 }
 
+function PresentationDownload({ locale }) {
+  const { download, preparing, error } = locale.demo.presentation;
+  const [status, setStatus] = useState('idle');
+
+  async function exportPdf() {
+    setStatus('preparing');
+    try {
+      const { downloadOscarPdf } = await import('../presentationPdf.jsx');
+      await downloadOscarPdf(locale);
+      setStatus('idle');
+    } catch {
+      setStatus('error');
+    }
+  }
+
+  return <>
+    <button className="button secondary demo-pdf-download" type="button" onClick={exportPdf} disabled={status === 'preparing'} aria-busy={status === 'preparing'}>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+      </svg>
+      {status === 'preparing' ? preparing : download}
+    </button>
+    {status === 'error' && <p role="alert">{error}</p>}
+  </>;
+}
+
 export default function Demo() {
-  const { text, demo, methods, diagrams } = useLocale();
+  const locale = useLocale();
+  const { text, demo, methods, diagrams } = locale;
   const [index, setIndex] = useState(() => {
     const stepNumber = Number(new URLSearchParams(location.search).get('step'));
     return Number.isInteger(stepNumber) && stepNumber >= 1 && stepNumber <= demo.steps.length ? stepNumber - 1 : 0;
@@ -77,6 +104,7 @@ export default function Demo() {
       <span className="eyebrow">{text.demo}</span>
       <h1>{demo.title}</h1>
       <p>{demo.guidance}</p>
+      <PresentationDownload locale={locale} />
     </header>
     <section className="demo-case" aria-labelledby="demo-case-title">
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>

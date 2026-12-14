@@ -4,6 +4,12 @@
   "guidance": "Från behov till koncept. Följ Oscar när ett önskemål om en lastramp leder fram till ett preliminärt konceptbeslut.",
   "linkDescription": "Följ Oscar från önskemålet om en lastramp till ett preliminärt koncept för en elcykelhållare.",
   "methodLabel": "Öppna metoden",
+  "presentation": {
+    "download": "Ladda ned presentationen som PDF",
+    "preparing": "Skapar PDF…",
+    "error": "Det gick inte att skapa PDF-filen. Försök igen.",
+    "why": "Varför den här metoden?"
+  },
   "previous": "Föregående fråga",
   "next": "Nästa fråga",
   "restart": "Börja om",
@@ -279,6 +285,11 @@
           "assume": "Gränserna för R2 på 80 N och R3 på 0,90 m är illustrativa.",
           "investigate": "Kontrollera gränserna med användare och bekräfta vilka fordonsgränser och regelkrav som gäller."
         }
+      },
+      "presentation": {
+        "situation": "OCMF-målet är lägre lastansträngning. Fordonsdokumentationen anger kultrycksgränsen. Scenarierna tillför utrymme, passform, transport och förvaring.",
+        "reasoning": "Översätt behovet och den bindande gränsen till kriterier som går att verifiera. Provgränserna behöver valideras.",
+        "action": "M är föreslaget grindkrav. T är önskvärt mål. Värdena är illustrativa. Tillämpliga krav återstår att identifiera."
       }
     },
     {
@@ -487,6 +498,10 @@
           "investigate": "Peka ut vilka antaganden som skulle kunna fälla varje koncept."
         },
         "pose": "idea"
+      },
+      "presentation": {
+        "reasoning": "Oscar använder funktionerna som rader, behåller rampen som A och kombinerar principer till B, C och D.",
+        "action": "Kombinera principer per funktion. Varje koncept behöver fordonsanslutning och lastväg. Kontrollera kollisioner, cykelgeometri, monteringsstabilitet och frigöring."
       }
     },
     {
@@ -698,6 +713,11 @@
         },
         "pose": "results",
         "reflection": "”Jag rekommenderar att vi utvecklar B tillräckligt för att kunna prova det. Ändras kravet på kort parkeringsruta öppnar jag jämförelsen igen.”"
+      },
+      "presentation": {
+        "situation": "Den simulerade sållningen tillför underlag. En konventionell cykelhållare är referens.",
+        "reasoning": "Oscar återanvänder grindkrav och preferenser. Skillnaderna i den parvisa jämförelsen motiverar en känslighetsanalys.",
+        "action": "Sålla först mot grindkraven. Endast B klarar den simulerade lastsållningen. A, C och D visas för jämförelse. Fasthållning, passform och hållbarhet är öppna för alla."
       }
     },
     {
