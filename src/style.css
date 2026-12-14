@@ -193,12 +193,7 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .diagram-selected span { color: var(--blue); }
 .diagram-layouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .diagram-layout { padding: 8px 4px; background: var(--sketch-paper); border: 1px solid var(--line); border-radius: 6px; text-align: center; font-size: .79rem; }
-.clamp-sketch { position: relative; width: 62px; height: 56px; margin: 6px auto 0; }
-.clamp-jaw { position: absolute; inset: auto 17px 5px 5px; height: 30px; border: 2px solid #4b718e; border-radius: 3px; }
-.clamp-actuator { position: absolute; width: 15px; height: 12px; border-radius: 2px; background: var(--blue); }
-.clamp-above .clamp-actuator { left: 17px; bottom: 36px; }
-.clamp-beside .clamp-actuator { left: 44px; bottom: 14px; }
-.clamp-within .clamp-actuator { left: 17px; bottom: 14px; }
+.clamp-sketch { display: block; width: 62px; height: 56px; margin: 6px auto 0; }
 .method-diagram .diagram-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .78rem; }
 @media (max-width: 620px) {
   .diagram-tracks:not(:has(.diagram-direction)) .diagram-flow { flex-direction: column; }
@@ -341,12 +336,12 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
   background-size: 24px 24px;
   mask-image: linear-gradient(90deg, transparent, black 15%);
 }
-.home-heading canvas { width: 100%; max-height: 265px; object-fit: contain; }
+.home-heading .blueprint svg { width: 100%; max-height: 265px; }
 @media (max-width: 620px) {
   .home-heading { grid-template-columns: minmax(0, 1fr); }
   .home-heading-copy { padding-bottom: .35rem; }
   .home-heading .blueprint { mask-image: linear-gradient(180deg, transparent, black 20%); }
-  .home-heading canvas { max-height: 130px; }
+  .home-heading .blueprint svg { max-height: 130px; }
 }
 .home-heading p { max-width: 46ch; font-size: clamp(1rem, 2vw, 1.15rem); }
 .entry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }

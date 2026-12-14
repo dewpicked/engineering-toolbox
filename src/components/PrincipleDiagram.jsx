@@ -18,10 +18,10 @@ const geometry = {
   tradeoff: { width: 480, height: 266 },
 };
 
-function Sequence({ kind, labels, presentation }) {
+function Sequence({ kind, labels, constructionLines }) {
   const ticks = [66, 180, 294];
   return <g fontSize="16" textAnchor="middle">
-    {presentation && ticks.map(x => <path key={x} d={`M${x} 12v91`} stroke={grid} strokeDasharray="3 4" />)}
+    {constructionLines && ticks.map(x => <path key={x} d={`M${x} 12v91`} stroke={grid} strokeDasharray="3 4" />)}
     <path d="M66 103h229m-7-5 7 5-7 5" fill="none" stroke={muted} />
     {ticks.map((x, i) => <text key={x} x={x} y="124" fill={petrol}>{labels[i]}</text>)}
     {kind === 'point' ? <g fill="none" stroke={petrol} strokeWidth="2">
@@ -46,13 +46,13 @@ function Overlap({ labels }) {
   </g>;
 }
 
-function Tradeoff({ labels, presentation }) {
+function Tradeoff({ labels, constructionLines }) {
   const x = space => 70 + (space - .6) * 520;
   const y = force => 210 - (force - 50) * 2.9;
   const points = [[.60, 100], [.75, 80], [.90, 70], [1.20, 55]];
   return <g fontSize="15" fill={petrol}>
     <rect x="70" y={y(80)} width={x(.9) - 70} height={210 - y(80)} fill={wash} />
-    {presentation && <path d={`M${x(.75)} 44v166m${x(1.2) - x(.75)}-166v166`} stroke={grid} fill="none" />}
+    {constructionLines && <path d={`M${x(.75)} 44v166m${x(1.2) - x(.75)}-166v166`} stroke={grid} fill="none" />}
     <path d={`M70 ${y(100)}H382M70 ${y(70)}H382`} stroke={grid} fill="none" />
     <path d={`M70 ${y(80)}H382M${x(.90)} 48v162`} stroke={ochre} strokeWidth="1.5" strokeDasharray="5 4" />
     <path d="M70 44v166h323m-6-4 6 4-6 4m-321-164 4-6 4 6" fill="none" stroke={muted} strokeWidth="1.4" />
@@ -73,12 +73,12 @@ function Tradeoff({ labels, presentation }) {
   </g>;
 }
 
-export default function PrincipleDiagram({ kind, labels = [], presentation = false }) {
+export default function PrincipleDiagram({ kind, labels = [], constructionLines = false }) {
   const { width, height } = geometry[kind];
   return <svg className="principle-diagram" viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    {kind.startsWith('timeline-') ? <ActivityTimeline concurrent={kind === 'timeline-concurrent'} labels={labels} presentation={presentation} /> :
+    {kind.startsWith('timeline-') ? <ActivityTimeline concurrent={kind === 'timeline-concurrent'} labels={labels} constructionLines={constructionLines} /> :
       kind === 'commitment' ? <DesignCommitment labels={labels} /> :
-      kind === 'tradeoff' ? <Tradeoff labels={labels} presentation={presentation} /> :
-      kind === 'overlap' ? <Overlap labels={labels} /> : <Sequence kind={kind} labels={labels} presentation={presentation} />}
+      kind === 'tradeoff' ? <Tradeoff labels={labels} constructionLines={constructionLines} /> :
+      kind === 'overlap' ? <Overlap labels={labels} /> : <Sequence kind={kind} labels={labels} constructionLines={constructionLines} />}
   </svg>;
 }

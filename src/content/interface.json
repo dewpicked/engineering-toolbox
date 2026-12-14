@@ -4,6 +4,16 @@
     "navigation": "Main navigation",
     "oscarStory": "Oscar’s Story",
     "language": "Language",
+    "carrierSketch": {
+      "force": "Loading force",
+      "clearance": "Clearance behind vehicle",
+      "hinge": "Ramp hinge",
+      "spring": "Gas spring",
+      "pivot": "Pivot",
+      "module": "Detachable module",
+      "lift": "Lift",
+      "loadPath": "Load path to vehicle"
+    },
     "library": "Method Library",
     "objectives": "I want to…",
     "about": "About",
@@ -73,6 +83,16 @@
     "navigation": "Huvudnavigation",
     "oscarStory": "Oscars berättelse",
     "language": "Språk",
+    "carrierSketch": {
+      "force": "Lastkraft",
+      "clearance": "Utrymme bakom bilen",
+      "hinge": "Rampens gångjärn",
+      "spring": "Gasfjäder",
+      "pivot": "Vridpunkt",
+      "module": "Löstagbar modul",
+      "lift": "Lyft",
+      "loadPath": "Lastväg till bilen"
+    },
     "library": "Metodbibliotek",
     "objectives": "Jag vill…",
     "about": "Om verktyget",

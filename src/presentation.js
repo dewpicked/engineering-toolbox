@@ -472,8 +472,8 @@ function renderSlide(slide, { labels, sketch, demo, art }) {
 }
 
 export function buildOscarPresentation(locale, art) {
-  const { demo, language } = locale;
-  const { labels, sketch } = language === 'sv' ? swedish : english;
+  const { demo, language, text: { carrierSketch: sketch } } = locale;
+  const { labels } = language === 'sv' ? swedish : english;
   const slides = oscarTrainingSlides(locale);
   return {
     pageSize: oscarPageSize,

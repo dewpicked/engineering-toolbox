@@ -59,7 +59,7 @@ export function PrincipleArticle({ article }) {
         {figures && <div className="principle-figures">
           {figures.map(figure => <figure key={figure.kind} className="principle-figure" data-kind={figure.kind} data-category="Define functions">
             <h3>{figure.title}</h3>
-            <PrincipleDiagram kind={figure.kind} labels={figure.labels} />
+            <PrincipleDiagram kind={figure.kind} labels={figure.labels} constructionLines />
             <figcaption>{figure.caption}</figcaption>
           </figure>)}
         </div>}

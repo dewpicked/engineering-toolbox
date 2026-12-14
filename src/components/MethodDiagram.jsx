@@ -48,15 +48,28 @@ function DiagramTable({ columns, rows, title }) {
   </div>;
 }
 
+const clampActuators = {
+  above: { x: 17, y: 7, link: 'M24 19v13' },
+  beside: { x: 44, y: 29, link: 'M44 35H29' },
+  within: { x: 17, y: 29, link: 'M24 41v6' },
+};
+
 function ClampLayouts({ layouts }) {
   const { text: { diagram } } = useLocale();
   return <div className="diagram-layouts">
-    {layouts.map(({ label, position }) => <div className="diagram-layout" key={position}>
-      <strong>{label}</strong>
-      <div className={'clamp-sketch clamp-' + position} aria-hidden="true">
-        <span className="clamp-jaw" /><span className="clamp-actuator" />
-      </div>
-    </div>)}
+    {layouts.map(({ label, position }) => {
+      const { x, y, link } = clampActuators[position];
+      return <div className="diagram-layout" key={position}>
+        <strong>{label}</strong>
+        <svg className="clamp-sketch" width="62" height="56" viewBox="0 0 62 56" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 52h55M24 3v49" stroke="var(--sketch-ink)" opacity=".48" strokeDasharray="3 2" />
+          <path d="M11 22h26l5 4v22H6V26zM6 45h36m-33 0 3 3m4-3 3 3m4-3 3 3m4-3 3 3" fill="var(--sketch-paper)" stroke="var(--sketch-ink)" />
+          <path d={link} stroke="var(--sketch-ink)" strokeWidth="1.5" />
+          <rect x={x} y={y} width="14" height="12" rx="1.5" fill="var(--blue)" />
+          <path d={`M${x + 3} ${y + 3}h8`} stroke="var(--surface)" opacity=".65" />
+        </svg>
+      </div>;
+    })}
     <p className="diagram-legend"><span>■ {diagram.actuator}</span><span>▭ {diagram.jaw}</span></p>
   </div>;
 }

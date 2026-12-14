@@ -22,9 +22,9 @@ const sketches = {
   'design-to-cost': 'M10 43h46M16 39V26h8v13m8 0V21h8v18m8 0V14h8v25M11 21h45m-46 0v-7m0 7 4-4',
   'value-engineering': 'M32 13v31m-11 0h22M11 20l42-4M15 20l-8 17h16zM49 16l-8 17h16zM28 12h8',
   dfma: 'M13 14l19-7 19 7-19 8zM13 14v5l19 8 19-8v-5M13 35l19-7 19 7-19 8zM13 35v5l19 8 19-8v-5M32 23v9m-4-4 4 4 4-4',
-  library: 'M11 11h32v29H11z M17 17h20m-20 6h15m-15 6h20m-20 6h10M43 17h10v29H20v-6 M8 8h10m-10 0v10m48 28h-9m9 0v-9',
-  objectives: 'M8 43h12V30h12V18h18 V8 M32 30h16v13h8M44 12l6-4 4 6m-3 25 5 4-5 4M8 39v8m8-21h8m4-12h8',
-  principles: 'M9 10h6l10 10M9 27h13m-13 17h6l10-10M6 10h0M6 27h0M6 44h0M33 15c10 0 15 7 11 14s-15 9-21 4-3-18 10-18zM33 39c10 0 15-7 11-14s-15-9-21-4-3 18 10 18z',
+  library: 'M17 11h32v34H17zM17 38h-6V6h31v5m7 6h6v32H23v-4M22 18h15m4 0h3m-22 5h10M22 28h22m-22 0v9m22-9v9m-17-1 6-5 7 5zM22 41h10m3 0h9',
+  objectives: 'M9 40h8l10-13h12l10-13h8M27 27l11 12h16m-3-3 4 3-4 3M39 27V14h10m4-4 5 4-5 4M18 37v6m8-20v6',
+  principles: 'M7 12h9l9 8M7 27h15M7 42h9l9-8M33 14c10 0 16 6 13 13s-14 10-21 7-5-20 8-20zM33 40c10 0 16-6 13-13s-14-10-21-7-5 20 8 20z',
   demo: 'M7 12h50v31H7z M25 20l15 8-15 8zM17 49h30m-23-6v6m16-6v6',
 };
 
@@ -39,9 +39,51 @@ const accents = {
   'assumption-mapping': 'M18 19a3 3 0 1 0 6 0a3 3 0 0 0-6 0', 'killer-experiments': 'M32 16v9m-4-4 4 4 4-4',
   'pugh-matrix': 'M28 29h8m-4-4v8m13 8h7m-3-4v8', 'design-to-cost': 'M11 21h45',
   'value-engineering': 'M11 20l42-4', dfma: 'M32 23v9m-4-4 4 4 4-4',
-  library: 'M8 8h10m-10 0v10m48 28h-9m9 0v-9',
-  objectives: 'M32 30h16v13h8m-5-4 5 4-5 4', demo: 'M25 20l15 8-15 8z',
-  principles: 'M25 27h24m0 0 5-6 5 6-5 6z',
+  library: 'M27 36l6-5 7 5z',
+  objectives: 'M9 40h8l10-13h12l10-13h8m-4-4 5 4-5 4', demo: 'M25 20l15 8-15 8z',
+  principles: 'M28 27h22m0 0 5-5 5 5-5 5z',
+};
+
+// Wash marks the working part or the result. Broken lines show references and limits.
+const wash = {
+  library: 'M17 11h32v34H17z',
+  objectives: 'M27 23l4 4-4 4-4-4z',
+  principles: 'M25 20q10-4 21 7-11 11-21 7-6-7 0-14z',
+  'needs-analysis': 'M43 15a9 9 0 1 1 0 18a9 9 0 0 1 0-18',
+  'stakeholder-analysis': 'M26 26h12l4 9H22z',
+  'user-scenarios': 'M45 38V12h9v26z',
+  'requirements-development': 'M16 9h30v39H16z',
+  'requirements-prioritisation': 'M48 40V10h8v30z',
+  'pairwise-comparison-chart': 'M25 10h13v13H25zM38 23h13v13H38z',
+  'functional-analysis': 'M28 24h13v13H28z',
+  'black-box': 'M19 15h27v29H19z',
+  'transparent-box': 'M24 24h7v10h-7zM36 24h7v10h-7z',
+  'fast-diagram': 'M26 23h12v13H26z',
+  scamper: 'M12 17l20-8 19 8-19 8z',
+  tjalve: 'M9 40V28h11v12zm31 0V28h11v12z',
+  brainwriting: 'M25 20h15v19H25z',
+  'morphological-matrix': 'M8 10h16v13H8zM24 23h16v12H24zM40 35h16v13H40z',
+  'assumption-mapping': 'M33 10h23v18H33z',
+  'killer-experiments': 'M25 29h14v9H25z',
+  'pugh-matrix': 'M24 11h16v36H24z',
+  'design-to-cost': 'M40 21V14h8v7z',
+  'value-engineering': 'M15 20l-8 17h16z',
+  dfma: 'M13 14l19-7 19 7-19 8z',
+};
+
+const guides = {
+  library: 'M9 47h48',
+  objectives: 'M17 46H58M27 33v13m12-16v16m10-26v26',
+  principles: 'M13 47h46m-25 0v-8m21 0v8',
+  'needs-analysis': 'M43 12v24m-12-12h24',
+  'user-scenarios': 'M11 43h43',
+  'requirements-development': 'M9 10h7m-7 37h7',
+  'black-box': 'M19 12H46m-27 35h27',
+  'transparent-box': 'M21 20h25v18H21z',
+  tjalve: 'M7 37h48',
+  'killer-experiments': 'M32 10v32',
+  'design-to-cost': 'M11 23h44',
+  dfma: 'M32 5v44',
 };
 
 export default function TechnicalSketch({ name }) {
@@ -49,6 +91,7 @@ export default function TechnicalSketch({ name }) {
   if (name === 'ocmf-classification') {
     return <svg className="technical-sketch" viewBox="0 0 128 54" aria-hidden="true" focusable="false">
       {diagrams[name].panels.map(({ code, label }, index) => <g key={code} transform={`translate(${index % 2 * 62 + 4} ${Math.floor(index / 2) * 23 + 5})`}>
+        <rect width="15" height="20" rx="2" fill="currentColor" opacity=".14" />
         <rect width="58" height="20" rx="2" fill="none" stroke="currentColor" />
         <path d="M15 0v20" fill="none" stroke="currentColor" />
         <text x="7.5" y="13" textAnchor="middle" fill="currentColor" fontSize="10" fontWeight="700">{code}</text>
@@ -56,13 +99,15 @@ export default function TechnicalSketch({ name }) {
       </g>)}
     </svg>;
   }
-  return <svg className="technical-sketch" viewBox="0 0 128 54" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <g transform="translate(11 0) scale(1.65 1)">
+  return <svg className="technical-sketch" viewBox="0 3 66 49" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <g transform="translate(1 0)">
+      {wash[name] && <path d={wash[name]} fill="currentColor" opacity=".15" />}
+      {guides[name] && <path d={guides[name]} stroke="currentColor" opacity=".4" strokeDasharray="2 2" />}
       <path d={sketches[name]} stroke="currentColor" />
       <path className="sketch-accent" d={accents[name]} />
 
-    {name === 'assumption-mapping' && <g fill="currentColor">
-      <circle cx="27" cy="36" r="1.7" /><circle cx="42" cy="18" r="1.7" /><circle cx="49" cy="38" r="1.7" />
+      {name === 'assumption-mapping' && <g fill="currentColor">
+        <circle cx="27" cy="36" r="1.7" /><circle cx="42" cy="18" r="1.7" /><circle cx="49" cy="38" r="1.7" />
       </g>}
     </g>
   </svg>;

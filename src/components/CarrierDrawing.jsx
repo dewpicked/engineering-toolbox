@@ -15,38 +15,44 @@ const placements = {
   experiment: [422, 169, 26],
 };
 
-function Wheel({ x, y, radius, bicycle = false }) {
+function Wheel({ x, y, radius, bicycle = false, compact = false }) {
   const rim = radius - (bicycle ? 3 : 6);
   return <g transform={`translate(${x} ${y})`}>
-    <circle r={radius} fill={paper} stroke={graphite} strokeWidth={bicycle ? 2 : 2.7} />
-    <circle r={rim} stroke="#607277" strokeWidth="1" />
-    <path d={`M-${rim} 0H${rim}M0 -${rim}V${rim}M-${rim * .71} -${rim * .71}L${rim * .71} ${rim * .71}M-${rim * .71} ${rim * .71}L${rim * .71} -${rim * .71}`} stroke={construction} strokeWidth=".65" />
-    <circle r={bicycle ? 3 : 5} fill={steel} stroke={graphite} strokeWidth="1" />
+    <circle r={radius} fill={paper} stroke={graphite} strokeWidth={compact ? 4 : bicycle ? 2 : 2.7} />
+    {!compact && <>
+      <circle r={rim} stroke="#607277" strokeWidth="1" />
+      <path d={`M-${rim} 0H${rim}M0 -${rim}V${rim}M-${rim * .71} -${rim * .71}L${rim * .71} ${rim * .71}M-${rim * .71} ${rim * .71}L${rim * .71} -${rim * .71}`} stroke={construction} strokeWidth=".65" />
+      <circle r={bicycle ? 3 : 5} fill={steel} stroke={graphite} strokeWidth="1" />
+    </>}
   </g>;
 }
 
-function Vehicle() {
+function Vehicle({ compact }) {
   return <g>
     <path d="M25 168v-30q2-9 12-13l18-6 28-29q7-7 19-7h68q20 2 25 16l8 40 5 5v21l-13 9H28z" fill={steel} />
     <path d="M63 120l26-26q4-4 14-4h23v30zM133 90h33q13 2 18 12l5 18h-56z" fill="#c4d6db" />
-    <path d="M70 115l18-18m54 17 20-20m-11 20 17-17M27 152l19-4 46-4h94" stroke="#9aafb3" strokeWidth="1.1" />
-    <path d="M59 123v25m70-25v44m62-43v20m-97-15h11m48 0h11m36 24h7m-178 9h11m62 9h53" strokeWidth="1.1" />
+    {!compact && <>
+      <path d="M70 115l18-18m54 17 20-20m-11 20 17-17M27 152l19-4 46-4h94" stroke="#9aafb3" strokeWidth="1.1" />
+      <path d="M59 123v25m70-25v44m62-43v20m-97-15h11m48 0h11m36 24h7m-178 9h11m62 9h53" strokeWidth="1.1" />
+    </>}
     <path d="M193 124h7l3 13h-9z" fill="#c79583" strokeWidth="1" />
     <path d="M207 157h16v-10h8" strokeWidth="3" />
-    <Wheel x={62} y={172} radius={22} />
-    <Wheel x={172} y={172} radius={22} />
+    <Wheel x={62} y={172} radius={22} compact={compact} />
+    <Wheel x={172} y={172} radius={22} compact={compact} />
   </g>;
 }
 
-function EBike() {
+function EBike({ compact }) {
   return <g>
-    <Wheel x={-48} y={-25} radius={25} bicycle />
-    <Wheel x={48} y={-25} radius={25} bicycle />
-    <path d="M-25-56 26-61 4-25-25-56-48-25 4-25M48-25 30-58 24-75l9-5h8M-23-54l-7-13m-13-1h21" stroke={graphite} strokeWidth="2.1" />
+    <Wheel x={-48} y={-25} radius={25} bicycle compact={compact} />
+    <Wheel x={48} y={-25} radius={25} bicycle compact={compact} />
+    <path d="M-25-56 26-61 4-25-25-56-48-25 4-25M48-25 30-58 24-75l9-5h8M-23-54l-7-13m-13-1h21" stroke={graphite} strokeWidth={compact ? '4' : '2.1'} />
     <path d="M9-26l22-33-5-3-24 32z" fill={sage} />
-    <path d="M4-25h-52m0-4 52-3m0 7 11 8h7M29-56l13 27" strokeWidth="1.05" />
-    <circle cx="4" cy="-25" r="6.5" fill={steel} strokeWidth="1.15" />
-    <path d="M-44-44q18 5 19 21m52 1q-2-10 5-18" stroke={construction} strokeWidth=".8" />
+    {!compact && <>
+      <path d="M4-25h-52m0-4 52-3m0 7 11 8h7M29-56l13 27" strokeWidth="1.05" />
+      <circle cx="4" cy="-25" r="6.5" fill={steel} strokeWidth="1.15" />
+      <path d="M-44-44q18 5 19 21m52 1q-2-10 5-18" stroke={construction} strokeWidth=".8" />
+    </>}
   </g>;
 }
 
@@ -72,7 +78,7 @@ function Leader({ x, y, target, label, accent }) {
   </g>;
 }
 
-function Mechanism({ variant, colors, labels }) {
+function Mechanism({ variant, colors, labels, web }) {
   const { accent, paper: marker } = colors;
   switch (variant) {
     case 'ramp':
@@ -89,7 +95,7 @@ function Mechanism({ variant, colors, labels }) {
           <text x="372" y="70" fill={accent} stroke="none">{labels.force}</text>
           <Dimension start={208} end={468} top={195} y={213} label={labels.clearance} accent={accent} />
         </g>}
-        {variant === 'ramp' && <Leader x={391} y={64} target={[359, 145]} label={labels.hinge} accent={accent} />}
+        {variant === 'ramp' && <Leader x={web ? 322 : 391} y={64} target={[359, 145]} label={labels.hinge} accent={accent} />}
       </g>;
     case 'platform':
       return <g stroke={accent}>
@@ -118,7 +124,7 @@ function Mechanism({ variant, colors, labels }) {
         <path d="M271 148v-9h9m38 9v-9h-8m59 9v-9h8m27 9v-9h-9m-89 21-7 23m92-23 32 22" />
         <path d="M340 161v24" strokeWidth="1.8" />
         <Arrow x={340} y={185} angle={90} accent={accent} />
-        <Leader x={346} y={215} target={[377, 154]} label={labels.module} accent={accent} />
+        <Leader x={web ? 316 : 346} y={web ? 221 : 215} target={[377, 154]} label={labels.module} accent={accent} />
       </g>;
     default:
       return <g stroke={accent}>
@@ -140,14 +146,23 @@ function Mechanism({ variant, colors, labels }) {
   }
 }
 
-export default function TrainingCarrier({ variant, colors, labels }) {
+export default function CarrierDrawing({ variant, colors, labels, web = false, compact = false, label }) {
   const [x, y, angle] = placements[variant];
   const artWidth = variant === 'ramp' || variant === 'experiment' ? 510 : 500;
-  return <svg viewBox={`10 43 ${artWidth} 194`} fill="none" stroke={graphite} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fontSize="16" fontFamily="Roboto">
-    <path d="M20 194h477m-455 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6" stroke={construction} strokeWidth=".75" />
-    <path d="M29 180h177M64 146v48m109-48v48" stroke={construction} strokeWidth=".7" strokeDasharray="3 5" opacity=".68" />
-    <Vehicle />
-    <g transform={`translate(${x} ${y}) rotate(${angle})`}><EBike /></g>
-    <Mechanism variant={variant} colors={colors} labels={labels} />
+  const webAttributes = web ? {
+    className: 'bike-carrier-sketch', width: 250, height: 112, focusable: 'false',
+    role: label ? 'img' : undefined, 'aria-label': label, 'aria-hidden': label ? undefined : true,
+  } : {};
+  return <svg {...webAttributes} viewBox={compact ? '17 56 411 146' : `10 43 ${artWidth} 194`}
+    fill="none" stroke={graphite} strokeWidth={compact ? '4' : web ? '2' : '1.6'}
+    strokeLinecap="round" strokeLinejoin="round" fontSize={web ? '22' : '16'} fontFamily={web ? undefined : 'Roboto'}>
+    {!compact && <>
+      <path d="M20 194h477m-455 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6m19 6 7-6" stroke={construction} strokeWidth=".75" />
+      <path d="M29 180h177M64 146v48m109-48v48" stroke={construction} strokeWidth=".7" strokeDasharray="3 5" opacity=".68" />
+    </>}
+    <Vehicle compact={compact} />
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}><EBike compact={compact} /></g>
+    {compact ? <path d="M225 143h188v7H225z" stroke={colors.accent} fill={colors.paper} /> :
+      <Mechanism variant={variant} colors={colors} labels={labels} web={web} />}
   </svg>;
 }

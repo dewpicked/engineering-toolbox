@@ -117,7 +117,7 @@ function Home() {
       </a>
     </div>
     <a className="demo-entry" href="/demo" data-category="Define functions">
-      <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch /></span>
+      <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch compact /></span>
       <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
