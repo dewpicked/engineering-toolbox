@@ -1,31 +1,21 @@
 {
   "labels": {
-    "cover": "Ett utbildningsfall i produktutveckling",
-    "phase": "Fas",
     "challenge": "Teknisk utmaning",
     "tool": "Så fungerar metoden",
     "exercise": "Diskutera innan ni går vidare",
     "discovery": "Vad Oscar upptäckte",
-    "application": "Tillämpat exempel",
-    "next": "Nästa fråga",
     "remaining": "Före detaljkonstruktion",
     "requirementsParts": [
       "Kapacitet, kraft och arbetsutrymme",
-      "Användning, hantering och passform",
-      "Fasthållning, hållbarhet och kostnad"
+      "Användning, passform och livscykelkrav"
     ],
     "conceptPairs": [
       "Ramp och assisterad lyftplattform",
       "Vippbar och modulär hållare"
     ],
-    "experimentPairs": [
-      "Simulerade prov: ramp och lyftplattform",
-      "Simulerade prov: vippbart och modulärt"
-    ],
     "preference": "Preferenser jämfört med referensen",
     "sensitivity": "Skulle andra prioriteringar ändra valet?",
     "notebookTitles": [
-      "Lastbehovet och den korta parkeringsrutan",
       "Funktionerna och gränserna som spelar roll",
       "Vad de första proven ändrade"
     ],
@@ -33,106 +23,73 @@
     "decisionTitle": "En riktning för nästa omgång",
     "reflectionSummary": "Oscar gick från rampönskemål till lastbehov, preliminära krav och fyra hållarkoncept. De simulerade proven ger skäl att gå vidare med B, den assisterade lyftplattformen, för verifiering."
   },
-  "phases": [
-    "Förstå problemet innan du skissar på en lösning.",
-    "Omsätt behovet i kriterier och funktioner som gruppen kan arbeta med.",
-    "Kombinera lösningsprinciper till alternativ som är värda att prova.",
-    "Prova de antaganden som kan ändra beslutet.",
-    "Använd underlaget för att välja nästa utvecklingsinsats.",
-    "Gör den valda inriktningen effektivare med funktionerna i behåll."
-  ],
   "chapters": {
     "needs-analysis": {
-      "challenge": "Gruppen har fått höra att tunga elcyklar är besvärliga att lasta ensam. Oscar behöver veta vem som har svårt, i vilken situation och vad ett bättre resultat skulle innebära.",
       "tool": "Gör om observationer till en behovsformulering som anger vem som berörs, vad som hindrar dem och vilket resultat de vill uppnå.",
-      "discovery": "Det preliminära behovet är att kunna lasta själv på en vanlig parkeringsplats. Styrka och tillgängligt utrymme kan spela roll. Oscar behöver fortfarande underlag från användarna.",
-      "discoveryTitle": "Behovet är att kunna lasta själv"
+      "discovery": "Det preliminära behovet är att kunna lasta själv på en vanlig parkeringsplats. Styrka och tillgängligt utrymme kan spela roll. Oscar behöver fortfarande underlag från användarna."
     },
     "stakeholder-analysis": {
       "challenge": "Det preliminära behovet beskriver den som lastar cykeln. Samma bil kan även användas av någon som aldrig rör hållaren. Vem kan bekräfta behovet och vems prioriteringar kan ändra uppdraget?",
       "tool": "Kartlägg vem som använder, monterar, tillverkar och servar produkten. Fråga vad varje grupp behöver av samma system och vilket underlag de kan bidra med.",
       "discovery": "Ägare vill lasta själva. Andra förare behöver komma åt bagaget och montörer behöver tydlig information om passform. En bättre lastmekanism kan skapa arbete någon annanstans.",
       "exercise": "Vem saknas i uppdraget? Nämn en person utöver cyklisten och en fråga du skulle ställa.",
-      "discoveryTitle": "Hållaren berör fler än cyklisten",
       "exerciseTitle": "Hitta en förbisedd intressent"
     },
     "user-scenarios": {
-      "challenge": "Intressentkartan pekar på lastning, bagageåtkomst och montering. Resan börjar innan cykeln når hållaren och slutar först när hållaren är tillbaka i förvaringen.",
       "tool": "Gå igenom hela resan och ändra sedan förutsättningarna. Jämför en kort ruta, ojämnt underlag, regn och användare med olika räckvidd och styrka.",
-      "discovery": "Den korta rutan blir ett eget scenario. En lång ramp kan minska lyftet och ändå ta för mycket plats. Kraft och arbetsutrymme behöver därför undersökas var för sig.",
-      "discoveryTitle": "Utrymmet behöver undersökas separat"
+      "discovery": "Den korta rutan blir ett eget scenario. En lång ramp kan minska lyftet och ändå ta för mycket plats. Kraft och arbetsutrymme behöver därför undersökas var för sig."
     },
     "ocmf-classification": {
       "challenge": "Gruppen har ett lastbehov och ett scenario med kort parkeringsruta. Uppdraget anger redan ”integrerad lastramp”. Oscar behöver avgöra vad formuleringen faktiskt binder gruppen till.",
       "tool": "Sortera varje utsaga efter dess avsikt. Mål beskriver vad som ska förbättras. Begränsningar är bindande. Medel är möjliga sätt att uppfylla de funktioner som behövs.",
       "discovery": "Behåll rampen som kandidat. Målet är lägre ansträngning, funktionen är att höja cykeln och bilens kultrycksgräns är bindande. Andra lösningsprinciper är fortfarande möjliga.",
       "exercise": "Är ”hållaren ska ha en integrerad lastramp” ett krav eller ett medel? Vilket underlag skulle göra valet bindande?",
-      "discoveryTitle": "Rampen finns kvar bland alternativen",
       "exerciseTitle": "Klassificera rampönskemålet"
     },
     "requirements-development": {
-      "challenge": "Gruppen förstår lastbehovet och gränsen för kultryck. Oscar behöver beskriva framgång så att ett prov kan upprepas utan att lösningsprincipen bestäms i förväg.",
       "tool": "Ge varje krav ett ursprung, ett mätbart kriterium och en verifieringsmetod. M markerar ett föreslaget grindkrav. T markerar ett önskvärt mål. Värdena är illustrativa.",
-      "discovery": "R2 provar hanteringskraft. R3 provar hur mycket utrymme som krävs bakom bilen. Exempelgränserna är preliminära. Tillämpliga krav och fordonsgränser behöver kontrolleras.",
-      "discoveryTitle": "Nu går det att prova vad som fungerar"
+      "discovery": "R2 provar hanteringskraft. R3 provar hur mycket utrymme som krävs bakom bilen. Exempelgränserna är preliminära. Tillämpliga krav och fordonsgränser behöver kontrolleras."
     },
     "requirements-prioritisation": {
-      "challenge": "En mekanism kan underlätta lastningen men göra hållaren tyngre, större eller dyrare. Oscar behöver skilja absoluta gränser från förbättringar som gruppen kan väga mot varandra.",
       "tool": "Kontrollera grindkraven innan preferenserna jämförs. Jämför kraft, massa, förvaring och kostnad mellan godtagbara koncept. Låga preferenspoäng och ett underkänt grindkrav leder till olika beslut.",
-      "discovery": "Ett bra pris eller små förvaringsmått kan inte väga upp ett underkänt grindkrav. När miniminivån är uppfylld kan lägre kraft eller mindre volym fortfarande avgöra valet.",
-      "discoveryTitle": "Grindkraven kommer först"
+      "discovery": "Ett bra pris eller små förvaringsmått kan inte väga upp ett underkänt grindkrav. När miniminivån är uppfylld kan lägre kraft eller mindre volym fortfarande avgöra valet."
     },
     "pairwise-comparison-chart": {
       "challenge": "Gruppen är överens om vilka grindkrav som gäller. Ägare och monteringspersonal har ändå olika syn på vad som ska förbättras därutöver. Hur kan Oscar göra skillnaderna konkreta nog att diskutera?",
       "tool": "Låt grupperna jämföra samma par var för sig. Ge en poäng per vinst. Här står A för lägre lastkraft, B för mindre förvaringsvolym och C för lägre tillverkningskostnad.",
       "discovery": "Ägarna rangordnar A, B, C. Monteringen rangordnar C, B, A. Skillnaden hjälper Oscar att välja vilka viktningar han ska pröva, utan att göra vinsterna till vikter.",
       "exercise": "Jämför lägre lastkraft, mindre förvaringsvolym och lägre tillverkningskostnad två i taget. Skulle en ägare och en monteringsledare välja lika?",
-      "discoveryTitle": "Samma kriterier ger olika rangordning",
       "exerciseTitle": "Jämför de tre förbättringarna"
     },
     "functional-analysis": {
-      "challenge": "Gruppen har grindkrav och preferenser. Oscar vet att cykeln måste nå transportläget. Han behöver fortfarande förstå vad som måste hända före, under och efter lyftet.",
       "tool": "Börja med det som passerar systemgränsen: cykel, användarens kraft och gränssnitt mot bilen. Beskriv sedan uppgifterna inne i systemet med verb och objekt.",
-      "discovery": "Strukturen skiljer på att hantera cykeln och att föra lasterna till bilen. Nästa jämförelse behöver principer för att höja, positionera, hålla fast och förvara.",
-      "discoveryTitle": "En funktion kan ha många lösningar"
+      "discovery": "Strukturen skiljer på att hantera cykeln och att föra lasterna till bilen. Nästa jämförelse behöver principer för att höja, positionera, hålla fast och förvara."
     },
     "morphological-matrix": {
-      "challenge": "Funktionerna är tillräckligt tydliga för att undersöka hur de kan uppfyllas. En ramp kan höja cykeln. Oscar behöver andra principer och kombinationer som fungerar som hela hållare.",
-      "tool": "Lista flera lösningsprinciper per funktion. Kombinera val som passar ihop till ett helt koncept med fordonsanslutning och sammanhängande lastväg. Markera antagandena.",
-      "discovery": "Fyra konceptkandidater är tänkta att uppfylla samma väsentliga funktioner på olika sätt. Skisserna visar hur och lämnar olika frågor om utrymme, hantering och stabilitet.",
-      "exercise": "Välj en funktion och föreslå två sätt att uppfylla den. Kombinera ett av dem med en princip för en annan funktion. Var kan de krocka?",
-      "discoveryTitle": "Fyra koncept med olika frågetecken",
-      "exerciseTitle": "Föreslå en annan mekanism"
+      "tool": "Lista flera lösningsprinciper per funktion. Kombinera val som passar ihop till ett helt koncept med fordonsanslutning och sammanhängande lastväg. Markera antagandena."
     },
     "assumption-mapping": {
       "challenge": "De fyra koncepten är fortfarande skisser. Oscar kan prova många detaljer, men behöver först veta vilket obekräftat antagande som kan ändra beslutet.",
       "tool": "Bedöm varje antagande efter konsekvens och styrkan i underlaget. Prova först antaganden där risken med att ha fel är stor och beläggen är svaga.",
       "discovery": "Prova först rampens utrymme, plattformens lyfthjälp, vippkonceptets stabilitet och modulkonceptets lastkraft. Passform och fasthållning för de valda cyklarna återstår för alla fyra.",
       "exercise": "Välj ett koncept. Vilket antagande skulle du prova först och hur skulle beslutet påverkas om det var fel?",
-      "discoveryTitle": "Prova det som kan ändra beslutet",
       "exerciseTitle": "Välj vilket antagande som ska prövas först"
     },
     "killer-experiments": {
       "challenge": "Antagandekartan ger Oscar en kort lista. Han vill göra ett litet försök som kan sortera bort en princip innan gruppen bygger en detaljerad prototyp.",
-      "tool": "Använd en rigg, representativ ballast och simulerade parkeringsrutor. Bestäm underkännandereglerna i förväg. Jämför kraft med R2 (80 N), utrymme med R3 (0,90 m) och kontrollera stabilitet vid lastning.",
-      "discovery": "I det simulerade provet klarar B lastsållningen. A tar för stor plats, C tappar ett stöd och D överskrider kraftgränsen. Passform, fasthållning och hållbarhet behöver fortfarande verifieras.",
-      "discoveryTitle": "B klarar den simulerade lastsållningen"
+      "tool": "Använd en rigg, representativ ballast och simulerade parkeringsrutor. Bestäm underkännandereglerna i förväg. Jämför kraft med R2 (80 N), utrymme med R3 (0,90 m) och kontrollera stabilitet vid lastning."
     },
     "pugh-matrix": {
+      "tool": "Den simulerade kravsållningen avgör vilka koncept som kan gå vidare. Pugh-poängen visar hur önskemålen uppfylls jämfört med den konventionella hållaren.",
       "challenge": "De simulerade provresultaten kan avgöra vilka koncept som går vidare. Preferensjämförelsen kan visa varför ett utsorterat koncept är värt att ompröva om användningsscenariot ändras.",
-      "tool": "Sålla mot grindkraven först. Använd den konventionella hållaren som referens för preferenserna. Markera bättre, likvärdigt, sämre eller oklart. Lämna det oklara utanför delsumman.",
       "discovery": "Ta B vidare preliminärt för ytterligare verifiering. Om scenariot med den korta rutan ändras och 1,50 m bakom bilen är godtagbart, jämför A med B igen.",
       "exercise": "Vilket koncept ska Oscar ta vidare till nästa prov? Vilket underlag stöder rekommendationen och vad skulle kunna ändra den?",
       "discoveryTitle": "B går vidare till nästa verifiering",
       "exerciseTitle": "Ge en preliminär rekommendation"
     },
     "value-engineering": {
-      "challenge": "Den preliminära lyftplattformen tillför ett länksystem och fler delar. Oscar vill minska resursåtgången samtidigt som han bevarar de funktioner som gjorde plattformen värd att prova.",
       "tool": "Koppla delar och monteringsmoment till funktionerna de utför. Leta efter lösningar som bevarar lyft, styrning, fasthållning och lastöverföring. Kontrollera effekterna på massa, kostnad och service.",
-      "discovery": "Håll förbättringarna på konceptnivå. Verifiera den kritiska prestandan med användare, cyklar och fordon. Uppdatera kostnads- och monteringskalkyler innan detaljkonstruktionen börjar.",
-      "exercise": "Välj en funktion i lyftplattformen. Hur kan Oscar lösa den med färre delar eller moment och vad måste han verifiera?",
-      "discoveryTitle": "Minska resursåtgången och bevara funktionerna",
-      "exerciseTitle": "Förenkla en väsentlig funktion"
+      "discovery": "Håll förbättringarna på konceptnivå. Verifiera den kritiska prestandan med användare, cyklar och fordon. Uppdatera kostnads- och monteringskalkyler innan detaljkonstruktionen börjar."
     }
   }
 }

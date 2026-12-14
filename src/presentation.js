@@ -18,99 +18,83 @@ const palette = {
   'Reduce uncertainty': { ink: '#885a4c', accent: '#77463a', paper: '#f5eae4' },
   'Evaluate and refine': { ink: '#6b5c82', accent: '#5c4975', paper: '#f0ebf5' },
 };
-const phaseCategories = [
-  'Understand needs', 'Define functions', 'Generate concepts', 'Reduce uncertainty',
-  'Evaluate and refine', 'Evaluate and refine',
-];
-const toolChapters = new Set([
-  'ocmf-classification', 'requirements-development', 'pairwise-comparison-chart', 'functional-analysis',
-  'morphological-matrix', 'killer-experiments', 'pugh-matrix',
-]);
-const milestones = ['user-scenarios', 'functional-analysis', 'killer-experiments'];
+const projectColors = palette['Define functions'];
 
 export function oscarPdfFilename(language) {
   return `Engineering-Toolbox-The-Adventures-of-Oscar-${language === 'sv' ? 'SV' : 'EN'}.pdf`;
 }
 
-function exhibitSlides(step, labels, tool) {
-  const { diagram, method } = step;
-  const exhibit = (title, rows, extra = {}) => ({ type: 'exhibit', title, diagram: { ...diagram, rows }, ...extra });
-  if (method === 'requirements-development') {
-    return [[0, 3], [3, 7], [7]].map(([start, end], i) =>
-      exhibit(labels.requirementsParts[i], diagram.rows.slice(start, end)));
+function chapterSlides(step, copy, labels) {
+  const { diagram, method, story } = step;
+  const exhibit = (title, extra = {}) => ({ type: 'exhibit', title, diagram, ...extra });
+  const result = () => exhibit(story.headline, { lead: copy.tool, takeaway: copy.discovery, bike: step.art?.variant });
+  const exercise = () => ({ type: 'discussion', title: copy.exerciseTitle, body: copy.exercise, context: copy.challenge, pose: story.pose });
+
+  switch (method) {
+    case 'stakeholder-analysis':
+    case 'ocmf-classification':
+    case 'pairwise-comparison-chart':
+    case 'assumption-mapping':
+      return [exercise(), result()];
+    case 'requirements-development':
+      return [[0, 3], [3]].map(([start, end], i) => exhibit(labels.requirementsParts[i], {
+        diagram: { ...diagram, rows: diagram.rows.slice(start, end) },
+        ...(i === 0 ? { lead: copy.tool, takeaway: copy.discovery } : {}),
+      }));
+    case 'functional-analysis':
+      return [result(), { type: 'notebook', title: labels.notebookTitles[0], notebook: story.notebook }];
+    case 'morphological-matrix':
+      return [
+        exhibit(story.headline, { lead: copy.tool }),
+        ...[0, 2].map((start, i) => ({
+          type: 'concepts', title: labels.conceptPairs[i], concepts: step.concepts.slice(start, start + 2),
+        })),
+      ];
+    case 'killer-experiments':
+      return [
+        { type: 'setup', title: story.headline, body: copy.tool, context: copy.challenge, bike: step.art?.variant },
+        exhibit(diagram.title),
+        { type: 'notebook', title: labels.notebookTitles[1], notebook: story.notebook },
+      ];
+    case 'pugh-matrix':
+      return [
+        exercise(),
+        exhibit(labels.preference),
+        { type: 'decision', title: copy.discoveryTitle, body: copy.discovery, context: step.learning, rationale: copy.tool },
+      ];
+    default:
+      return [result()];
   }
-  if (method === 'killer-experiments') {
-    return [0, 2].map((start, i) => exhibit(labels.experimentPairs[i], diagram.rows.slice(start, start + 2)));
-  }
-  if (method === 'morphological-matrix') {
-    return [
-      exhibit(diagram.title, diagram.rows),
-      ...[0, 2].map((start, i) => ({
-        type: 'concepts', title: labels.conceptPairs[i], concepts: step.concepts.slice(start, start + 2),
-      })),
-    ];
-  }
-  if (method === 'pugh-matrix') {
-    return [
-      exhibit(labels.preference, diagram.rows),
-      { type: 'statement', style: 'application', title: labels.sensitivity, body: step.learning, pose: 'results' },
-    ];
-  }
-  return [exhibit(diagram.title, diagram.rows, {
-    lead: toolChapters.has(method) ? undefined : tool,
-    bike: step.art?.variant,
-  })];
 }
 
-// Each descriptor becomes one page. The teaching sequence can vary by method.
 export function oscarTrainingSlides({ demo, methods, language }) {
-  const training = language === 'sv' ? swedish : english;
-  const { labels } = training;
-  const phases = Object.keys(demo.phases);
-  const slides = [
-    { type: 'cover', title: demo.title, subtitle: demo.caseTitle, colors: palette['Define functions'] },
-    { type: 'intro', title: demo.intro.heading, intro: demo.intro, colors: palette['Define functions'] },
-  ];
-  let lastPhase;
-  for (const [index, step] of demo.steps.entries()) {
-    const { phase, headline, pose, notebook } = step.story;
-    const phaseIndex = phases.indexOf(phase);
-    const phaseName = demo.phases[phase];
-    if (phase !== lastPhase) {
-      slides.push({
-        type: 'phase', title: phaseName, phaseIndex, phaseNames: Object.values(demo.phases),
-        body: training.phases[phaseIndex], colors: palette[phaseCategories[phaseIndex]],
-      });
-      lastPhase = phase;
-    }
-
+  const { labels, chapters } = language === 'sv' ? swedish : english;
+  const definitionNotebook = {
+    know: demo.steps.find(step => step.method === 'requirements-development').story.notebook.know,
+    assume: demo.steps.find(step => step.method === 'pairwise-comparison-chart').story.notebook.assume,
+  };
+  const chaptersInOrder = demo.steps.flatMap((step, index) => {
     const method = methods.find(entry => entry.id === step.method);
-    const copy = training.chapters[method.id];
-    const chapter = demo.stepCount.replace('{current}', index + 1).replace('{total}', demo.steps.length);
-    const colors = palette[method.category];
-    const shared = { chapter, phaseName, method: method.title, methodId: method.id, colors };
-    const sequence = [
-      { type: 'statement', style: 'challenge', title: headline, body: copy.challenge, pose },
-      ...(copy.exercise ? [{ type: 'discussion', title: copy.exerciseTitle, body: copy.exercise }] : []),
-      ...(toolChapters.has(method.id) ? [{
-        type: 'statement', style: 'tool', title: method.title, body: copy.tool,
-        bike: method.id === 'killer-experiments' ? step.art?.variant : undefined,
-      }] : []),
-      ...exhibitSlides(step, labels, copy.tool),
-      {
-        type: 'discovery', title: copy.discoveryTitle, body: copy.discovery,
-        next: demo.steps[index + 1]?.story.headline,
-      },
-    ];
-    const milestone = milestones.indexOf(method.id);
-    if (milestone !== -1) sequence.push({ type: 'notebook', title: labels.notebookTitles[milestone], notebook });
-    slides.push(...sequence.map(slide => ({ ...shared, ...slide })));
-  }
+    const meta = {
+      chapter: demo.stepCount.replace('{current}', index + 1).replace('{total}', demo.steps.length),
+      phaseName: demo.phases[step.story.phase],
+      method: method.title,
+      methodId: method.id,
+      colors: palette[method.category],
+    };
+    return chapterSlides(step, chapters[method.id], labels).map(slide => ({
+      ...meta,
+      ...slide,
+      ...(slide.type === 'notebook' && method.id === 'functional-analysis' ?
+        { notebook: { ...slide.notebook, ...definitionNotebook } } : {}),
+    }));
+  });
 
-  return [...slides,
-    { type: 'decision', title: labels.decisionTitle, body: labels.reflectionSummary, verify: demo.steps.at(-1).next,
-      colors: palette['Evaluate and refine'] },
-    { type: 'reflection', title: labels.reflectionTitle, body: demo.ending.reflection, colors: palette['Define functions'] },
+  return [
+    { type: 'cover', title: demo.title, subtitle: demo.caseTitle, colors: projectColors },
+    ...chaptersInOrder,
+    { type: 'reflection', title: labels.reflectionTitle, body: demo.ending.reflection, verify: demo.steps.at(-1).next,
+      colors: projectColors },
   ];
 }
 
@@ -118,7 +102,7 @@ function text(value, fontSize, options = {}) {
   return { text: String(value).replaceAll('→', '>'), fontSize, ...options };
 }
 
-function heading(value, color = petrol, fontSize = 42) {
+function heading(value, color = petrol, fontSize = 38) {
   return text(value, fontSize, { bold: true, color, margin: [0, 0, 0, 20] });
 }
 
@@ -145,7 +129,7 @@ function technicalTable({ columns, rows }, colors, methodId) {
     'value-engineering': [250, '*', 330],
   };
   return {
-    fontSize: 20,
+    fontSize: 19,
     lineHeight: 1,
     table: {
       headerRows: 1,
@@ -176,59 +160,50 @@ function technicalTable({ columns, rows }, colors, methodId) {
       vLineWidth: () => 0,
       paddingLeft: () => 12,
       paddingRight: () => 12,
-      paddingTop: () => 8,
-      paddingBottom: () => 8,
+      paddingTop: () => 7,
+      paddingBottom: () => 7,
     },
   };
 }
 
-function technicalExhibit(slide, art) {
-  const { diagram, colors, methodId, lead, bike } = slide;
-  const layout = [];
-  if (lead) layout.push(text(lead, 25, { margin: [0, 0, 0, 23] }));
-  if (diagram.type === 'table') layout.push(technicalTable(diagram, colors, methodId));
+function technicalExhibit(slide) {
+  const { diagram, colors, methodId } = slide;
+  if (diagram.type === 'table') return [technicalTable(diagram, colors, methodId)];
   if (diagram.type === 'classification') {
-    layout.push(...diagram.panels.map(({ code, label, detail }) => ({
+    return diagram.panels.map(({ code, label, detail }) => ({
       columns: [
-        { width: 76, text: code, fontSize: 33, bold: true, color: colors.accent },
-        { width: 210, text: label, fontSize: 26, bold: true },
-        { width: '*', text: detail, fontSize: 25 },
+        { width: 62, text: code, fontSize: 29, bold: true, color: colors.accent },
+        { width: 185, text: label, fontSize: 23, bold: true },
+        { width: '*', text: detail, fontSize: 22 },
       ],
-      margin: [0, 0, 0, 22],
-    })));
+      margin: [0, 0, 0, 12],
+    }));
   }
-  if (diagram.type === 'flow') {
-    layout.push(...diagram.tracks.map(({ nodes }) => ({
-      table: { widths: nodes.map(() => '*'), body: [
-        nodes.map((node, index) => ({
-          stack: [
-            text(index + 1, 33, { bold: true, color: colors.accent, margin: [0, 0, 0, 8] }),
-            text(typeof node === 'string' ? node : node.title, 26, { bold: true }),
-          ],
-          fillColor: colors.paper,
-        })),
-      ] },
-      layout: {
-        hLineWidth: () => 0,
-        vLineWidth: i => i === 0 || i === nodes.length ? 0 : 7,
-        vLineColor: () => page,
-        paddingLeft: () => 18,
-        paddingRight: () => 16,
-        paddingTop: () => 15,
-        paddingBottom: () => 20,
+  return diagram.tracks.flatMap(({ nodes }) => nodes.map((node, index) => ({
+    table: { widths: [46, '*'], body: [[
+      { text: String(index + 1), fontSize: 23, bold: true, color: colors.accent, fillColor: colors.paper },
+      {
+        text: typeof node === 'string' ? node : node.title,
+        fontSize: 22, bold: true, fillColor: index % 2 ? '#f0f2ed' : '#ffffff',
       },
-    })));
-  }
-  if (bike) layout.push(illustration(art.bike(bike, colors), [265, 118], { alignment: 'center', margin: [0, 13, 0, 0] }));
-  layout.push(text(diagram.caption, 18, { color: muted, margin: [0, 17, 0, 0] }));
-  return layout;
+    ]] },
+    layout: {
+      hLineWidth: () => 0,
+      vLineWidth: () => 0,
+      paddingLeft: () => 12,
+      paddingRight: () => 12,
+      paddingTop: () => 9,
+      paddingBottom: () => 9,
+    },
+    margin: [0, 0, 0, 3],
+  })));
 }
 
-function standardSlide(slide, label, content) {
+function standardSlide(slide, content, label) {
   const { colors, chapter, phaseName, method, title } = slide;
   return [
     text([phaseName, chapter, ...(title === method ? [] : [method])].join('   /   '), 18, { color: colors.accent, bold: true, margin: [0, 0, 0, 9] }),
-    text(label, 21, { color: muted, margin: [0, 0, 0, 7] }),
+    ...(label ? [text(label, 22, { color: muted, margin: [0, 0, 0, 7] })] : []),
     heading(title),
     rule(colors.accent),
     ...content,
@@ -239,89 +214,111 @@ function twoColumns(stack, art, columns = { left: '*', right: 235, gap: 64 }) {
   return { columns: [{ width: columns.left, stack }, { width: columns.right, stack: art }], columnGap: columns.gap };
 }
 
-function defaultPose(slide) {
-  return slide.style === 'tool' ? 'sketch' : 'think';
-}
-
 function renderSlide(slide, { labels, demo, art }) {
   const { colors, type, title, body } = slide;
   const oscar = (pose, fit) => illustration(art.oscar(pose), fit, { alignment: 'center' });
   const bike = (variant, fit) => illustration(art.bike(variant, colors), fit, { alignment: 'center' });
+  const takeaway = value => [
+    heading(labels.discovery, colors.accent, 23),
+    text(value, 22),
+  ];
+  const caption = diagram => text(diagram.caption, 17, { color: muted, margin: [0, 9, 0, 0] });
+  const paragraph = (value, bottom = 17) => text(value, 23, { margin: [0, 0, 0, bottom] });
 
   switch (type) {
     case 'cover':
-      return [text(brand.toUpperCase(), 25, { bold: true, color: colors.accent, margin: [0, 65, 0, 27] }),
-        twoColumns([
-          heading(title, petrol, 58),
-          heading(slide.subtitle, ink, 37),
-          text(labels.cover, 25, { color: muted }),
-        ], [oscar('welcome', [200, 220]), bike('scenario', [255, 115])], { left: '*', right: 300, gap: 45 })];
-    case 'intro':
-      return [heading(title), rule(colors.accent), twoColumns([
-        text(demo.intro.setup, 25, { margin: [0, 0, 0, 28] }),
-        text(demo.intro.brief, 29, { color: petrol, bold: true, margin: [0, 0, 0, 28] }),
-        text(demo.intro.pause, 25),
-      ], [oscar('think', [170, 190])])];
-    case 'phase':
       return [
-        text(`${labels.phase} ${slide.phaseIndex + 1} / ${slide.phaseNames.length}`, 23, { bold: true, color: colors.accent, margin: [0, 116, 0, 15] }),
-        heading(title, petrol, 63),
-        text(body, 29, { margin: [0, 0, 0, 60] }),
-        { columns: slide.phaseNames.map((name, i) => text(name, 22, {
-          alignment: 'center', bold: i === slide.phaseIndex, color: i === slide.phaseIndex ? colors.accent : muted,
-        })), columnGap: 5 },
+        text(brand.toUpperCase(), 19, { bold: true, color: colors.accent, margin: [0, 20, 0, 22] }),
+        heading(title, petrol, 41),
+        heading(slide.subtitle, ink, 28),
+        rule(colors.accent),
+        twoColumns([
+          paragraph(demo.intro.setup),
+          text(demo.intro.brief, 24, { color: petrol, bold: true, margin: [0, 0, 0, 17] }),
+          paragraph(demo.intro.pause),
+        ], [oscar('welcome', [174, 193]), bike('scenario', [255, 115])], { left: '*', right: 280, gap: 48 }),
+        text(Object.values(demo.phases).join('     /     '), 19, {
+          color: colors.accent, bold: true, margin: [0, 18, 0, 0],
+        }),
       ];
-    case 'statement': {
-      const image = slide.bike ? bike(slide.bike, [300, 138]) : oscar(slide.pose ?? defaultPose(slide), [134, 150]);
-      return standardSlide(slide, labels[slide.style], [{
-        ...twoColumns([text(body, 28)], [image], { left: '*', right: slide.bike ? 330 : 206, gap: 60 }),
-        margin: [0, 30, 0, 0],
-      }]);
-    }
     case 'discussion':
-      return standardSlide(slide, labels.exercise, [
-        text(body, 31, { color: colors.accent, bold: true, margin: [0, 32, 120, 0] }),
+      return standardSlide(slide, [
+        twoColumns([
+          heading(labels.challenge, colors.accent, 24),
+          paragraph(slide.context),
+        ], [
+          heading(labels.exercise, colors.accent, 24),
+          text(body, 24, { color: petrol, bold: true }),
+          ...(slide.pose ? [{ ...oscar(slide.pose, [99, 110]), margin: [0, 25, 0, 0] }] : []),
+        ], { left: '*', right: 540, gap: 68 }),
       ]);
-    case 'exhibit':
-      return standardSlide(slide, labels.application, technicalExhibit(slide, art));
+    case 'exhibit': {
+      const exhibit = technicalExhibit(slide);
+      if (slide.diagram.type === 'flow') {
+        return standardSlide(slide, [
+          twoColumns([
+            paragraph(slide.lead, 24),
+            ...takeaway(slide.takeaway),
+            { ...bike(slide.bike, [259, 115]), margin: [0, 20, 0, 0] },
+          ], [
+            heading(slide.diagram.title, colors.accent, 24),
+            ...exhibit, caption(slide.diagram),
+          ], { left: '*', right: 540, gap: 55 }),
+        ]);
+      }
+      return standardSlide(slide, [
+        ...(slide.lead ? [paragraph(slide.lead, 15)] : []),
+        ...exhibit,
+        caption(slide.diagram),
+        ...(slide.takeaway ? [{ stack: takeaway(slide.takeaway), margin: [0, 19, 0, 0] }] : []),
+      ]);
+    }
     case 'concepts':
-      return standardSlide(slide, demo.labels.concepts, [{
+      return standardSlide(slide, [{
         columns: slide.concepts.map(concept => ({ stack: [
-          heading(concept.title, colors.accent, 29),
+          heading(concept.title, colors.accent, 27),
           bike(concept.variant, [376, 164]),
-          text(concept.principle, 23, { margin: [0, 14, 0, 13] }),
+          text(concept.principle, 22, { margin: [0, 12, 0, 11] }),
+          text(concept.advantage + ' ' + concept.tradeoff, 21, { margin: [0, 0, 0, 9] }),
           text(concept.open, 22, { color: muted, italics: true }),
         ] })),
         columnGap: 55,
-      }]);
-    case 'discovery':
-      return standardSlide(slide, labels.discovery, [
-        text(body, 27, { margin: [0, 25, 115, 0] }),
-        ...(slide.next ? [
-          text(labels.next, 22, { color: colors.accent, bold: true, margin: [0, 42, 0, 6] }),
-          text(slide.next, 26, { color: petrol }),
-        ] : []),
+      }], demo.labels.concepts);
+    case 'setup':
+      return standardSlide(slide, [
+        twoColumns([paragraph(slide.context), heading(labels.tool, colors.accent, 24), paragraph(body)],
+          [bike(slide.bike, [330, 151])], { left: '*', right: 380, gap: 45 }),
+      ]);
+    case 'decision':
+      return standardSlide(slide, [
+        twoColumns([
+          heading(labels.decisionTitle, colors.accent, 24),
+          paragraph(body),
+          paragraph(slide.rationale),
+          oscar('results', [120, 132]),
+        ], [
+          heading(labels.sensitivity, colors.accent, 24),
+          paragraph(slide.context),
+        ], { left: '*', right: 600, gap: 58 }),
       ]);
     case 'notebook':
-      return standardSlide(slide, demo.labels.notebook, [{
+      return standardSlide(slide, [{
         columns: Object.entries(slide.notebook).map(([key, note]) => ({ stack: [
-          heading(demo.labels[key], colors.accent, 25),
-          text(note, 25),
+          heading(demo.labels[key], colors.accent, 23),
+          text(note, 23),
         ] })),
-        columnGap: 45,
-        margin: [0, 27, 0, 0],
-      }]);
-    case 'decision':
-      return [heading(title), rule(colors.accent), twoColumns([
-        text(body, 27, { margin: [0, 0, 0, 32] }),
-        heading(labels.remaining, colors.accent, 27),
-        text(slide.verify, 25),
-      ], [bike('platform', [290, 135])], { left: '*', right: 310, gap: 42 })];
+        columnGap: 36,
+      }], demo.labels.notebook);
     case 'reflection':
-      return [heading(title), rule(colors.accent), twoColumns([
-        text(demo.intro.brief, 25, { color: muted, margin: [0, 0, 0, 34] }),
-        text(body, 31, { bold: true, italics: true, color: petrol }),
-      ], [oscar('reflect', [158, 177])])];
+      return [
+        heading(title), rule(colors.accent),
+        twoColumns([
+          paragraph(labels.reflectionSummary),
+          heading(labels.remaining, colors.accent, 24),
+          paragraph(slide.verify),
+          text(body, 24, { bold: true, italics: true, color: petrol }),
+        ], [oscar('reflect', [149, 166]), bike('platform', [232, 107])]),
+      ];
     default:
       throw new Error('Unknown training slide: ' + type);
   }

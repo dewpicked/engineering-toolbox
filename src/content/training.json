@@ -1,31 +1,21 @@
 {
   "labels": {
-    "cover": "An engineering training case",
-    "phase": "Phase",
     "challenge": "Engineering challenge",
     "tool": "How the method works",
     "exercise": "Discuss before advancing",
     "discovery": "Engineering discovery",
-    "application": "Worked example",
-    "next": "Next question",
     "remaining": "Before detailed engineering",
     "requirementsParts": [
       "Capacity, force and working space",
-      "Use, handling and fit",
-      "Retention, durability and cost"
+      "Use, fit and lifecycle requirements"
     ],
     "conceptPairs": [
       "Ramp and assisted platform",
       "Tilting and modular carriers"
     ],
-    "experimentPairs": [
-      "Simulated trials: ramp and platform",
-      "Simulated trials: tilt and modular"
-    ],
     "preference": "Preferences against the reference",
     "sensitivity": "Would different priorities change the choice?",
     "notebookTitles": [
-      "The loading need and the short bay",
       "Functions and the limits that matter",
       "What the early trials changed"
     ],
@@ -33,106 +23,73 @@
     "decisionTitle": "A direction for the next round",
     "reflectionSummary": "Oscar went from a ramp request to a loading need, provisional requirements and four carrier concepts. The simulated trials support advancing B, the assisted platform, for further verification."
   },
-  "phases": [
-    "Understand the problem before sketching a solution.",
-    "Turn the need into criteria and functions the team can use.",
-    "Combine working principles into alternatives worth testing.",
-    "Test the assumptions that could change the decision.",
-    "Use the evidence to choose the next development investment.",
-    "Make the chosen direction more efficient while preserving its functions."
-  ],
   "chapters": {
     "needs-analysis": {
-      "challenge": "The team has reports of heavy e-bikes and awkward solo loading. Oscar needs to find out who struggles, in what setting and what a better outcome would look like.",
       "tool": "Turn observations into a need statement that names the people, their obstacle and the outcome worth improving.",
-      "discovery": "The draft need is independent loading in a typical parking space. Strength and available clearance may matter. Oscar still needs evidence from the people who use the carrier.",
-      "discoveryTitle": "Independent loading is the need"
+      "discovery": "The draft need is independent loading in a typical parking space. Strength and available clearance may matter. Oscar still needs evidence from the people who use the carrier."
     },
     "stakeholder-analysis": {
       "challenge": "The draft need describes the person loading a bike. The same vehicle may also be used by someone who never touches the carrier. Who can confirm the need, and whose priorities might change the brief?",
       "tool": "Map who uses, fits, builds and services the product. Ask what each group needs from the same system and what evidence they can contribute.",
       "discovery": "Independent loading matters to owners. Other drivers still need the boot, and installers need clear fit guidance. A better loading mechanism may create work elsewhere.",
       "exercise": "Who is missing from the brief? Name one person beyond the rider and one thing you would ask them.",
-      "discoveryTitle": "The carrier serves more than the rider",
       "exerciseTitle": "Find an overlooked stakeholder"
     },
     "user-scenarios": {
-      "challenge": "The stakeholder map points to loading, luggage access and fitting. A trip starts before the bike reaches the carrier and ends after the carrier is stored again.",
       "tool": "Walk through the complete trip, then change the conditions. Compare a short bay, uneven ground, rain and users with different reach and strength.",
-      "discovery": "The short bay becomes a separate scenario. A long ramp could reduce lifting and still take too much room. The team needs to keep effort and clearance visible as separate questions.",
-      "discoveryTitle": "Clearance is a separate question"
+      "discovery": "The short bay becomes a separate scenario. A long ramp could reduce lifting and still take too much room. The team needs to keep effort and clearance visible as separate questions."
     },
     "ocmf-classification": {
       "challenge": "The team has a loading need and a short-bay scenario. The brief already says “integrated loading ramp”. Oscar needs to decide what that statement commits the team to.",
       "tool": "Sort each statement according to its intent. Objectives describe what to improve. Constraints bind the solution. Means are possible ways to achieve the required functions.",
       "discovery": "Keep the ramp as a candidate. The aim is to reduce effort, the required function is to elevate the bike and the vehicle’s towbar load limit is binding. Other working principles remain open.",
       "exercise": "Is “the carrier shall have an integrated loading ramp” a requirement or a means? Explain what evidence would make that choice binding.",
-      "discoveryTitle": "The ramp stays in the concept set",
       "exerciseTitle": "Classify the ramp request"
     },
     "requirements-development": {
-      "challenge": "The team understands the loading need and the towbar limit. Oscar needs to express success in terms a test team can repeat without choosing the mechanism in advance.",
       "tool": "Give each requirement an origin, a measurable criterion and a verification method. M marks a proposed mandatory gate. T marks a desirable target. The figures are illustrative.",
-      "discovery": "R2 tests handling force. R3 tests the space needed behind the vehicle. Their example thresholds are provisional. The applicable obligations and vehicle limits still need checking.",
-      "discoveryTitle": "Success can now be tested"
+      "discovery": "R2 tests handling force. R3 tests the space needed behind the vehicle. Their example thresholds are provisional. The applicable obligations and vehicle limits still need checking."
     },
     "requirements-prioritisation": {
-      "challenge": "A mechanism can make the bike easier to load while making the carrier heavier, bulkier or more expensive. Oscar needs to separate hard limits from improvements the team can trade off.",
       "tool": "Check gates before comparing preferences. Compare effort, mass, storage and cost among eligible concepts. A low preference score and a failed gate lead to different decisions.",
-      "discovery": "An attractive result on price or storage cannot outweigh a failed gate. Once a concept passes the minimum, lower force or smaller storage volume can still make it preferable.",
-      "discoveryTitle": "Passing gates comes first"
+      "discovery": "An attractive result on price or storage cannot outweigh a failed gate. Once a concept passes the minimum, lower force or smaller storage volume can still make it preferable."
     },
     "pairwise-comparison-chart": {
       "challenge": "The team agrees which gates apply. Owners and assembly staff still disagree on what to improve beyond those gates. How can Oscar make the differences specific enough to discuss?",
       "tool": "Compare the same pairs separately in each group. Give one point per win. In this example A is lower effort, B is smaller folded volume and C is lower manufacturing cost.",
       "discovery": "Owners rank A, B, C. Assembly ranks C, B, A. The chart exposes disagreements. Oscar uses them to choose sensitivity checks rather than converting wins directly into weights.",
       "exercise": "Compare lower loading effort, smaller folded volume and lower manufacturing cost two at a time. Would an owner and an assembly lead make the same choices?",
-      "discoveryTitle": "The same criteria produce different rankings",
       "exerciseTitle": "Compare the three improvements"
     },
     "functional-analysis": {
-      "challenge": "The team has gates and preferences. Oscar knows the bike has to reach its transport position. He still needs to know what must happen before, during and after that lift.",
       "tool": "Start with what crosses the system boundary: bicycle, user effort and vehicle interface. Then describe the actions inside the system using verbs and objects.",
-      "discovery": "The structure separates handling the bike from transferring loads to the vehicle. The next comparison needs working principles for elevation, positioning, retention and storage.",
-      "discoveryTitle": "One function can have many solutions"
+      "discovery": "The structure separates handling the bike from transferring loads to the vehicle. The next comparison needs working principles for elevation, positioning, retention and storage."
     },
     "morphological-matrix": {
-      "challenge": "The functions are clear enough to explore how to fulfil them. A ramp can raise the bike. Oscar still needs other working principles and combinations that make sense as complete carriers.",
-      "tool": "List several working principles for each function. Combine compatible choices into a complete concept with a vehicle interface and continuous load path. Keep the assumptions visible.",
-      "discovery": "Four candidate concepts now address the same essential functions. Their sketches show how they might work. They leave different questions about clearance, handling and stability.",
-      "exercise": "Pick one function and suggest two ways to fulfil it. Combine one of them with a principle for a second function. Where might the two choices interfere?",
-      "discoveryTitle": "Four concepts, four sets of questions",
-      "exerciseTitle": "Propose a different mechanism"
+      "tool": "List several working principles for each function. Combine compatible choices into a complete concept with a vehicle interface and continuous load path. Keep the assumptions visible."
     },
     "assumption-mapping": {
       "challenge": "The four concepts are still sketches. Oscar could test many details, but first he needs to know which unsupported belief could change the decision.",
       "tool": "Map each assumption by consequence and strength of evidence. Test the assumptions with high consequences and weak evidence before refining details that can wait.",
       "discovery": "Test ramp space, platform assistance, tilt stability and modular loading force first. Fit and retention across the launch geometries remain open for all four concepts.",
       "exercise": "Choose one concept. What assumption would you test first, and how would being wrong change the decision?",
-      "discoveryTitle": "Test what could overturn the decision",
       "exerciseTitle": "Choose the first assumption to test"
     },
     "killer-experiments": {
       "challenge": "The assumption map gives Oscar a shortlist. He wants a small test that can rule out a working principle before the team spends time building a detailed prototype.",
-      "tool": "Use a rig, representative ballast and simulated parking bays. Set the rejection rules first. Compare force with R2 (80 N), footprint with R3 (0.90 m) and check stability during loading.",
-      "discovery": "In this simulated setup B clears the loading screen. A needs too much clearance, C loses support and D exceeds the force limit. Fit, retention and durability still need verification.",
-      "discoveryTitle": "B clears the simulated loading screen"
+      "tool": "Use a rig, representative ballast and simulated parking bays. Set the rejection rules first. Compare force with R2 (80 N), footprint with R3 (0.90 m) and check stability during loading."
     },
     "pugh-matrix": {
+      "tool": "The simulated gate screen decides which concepts can advance. The Pugh scores describe preferences against the conventional carrier.",
       "challenge": "The simulated test results can change eligibility. The preference comparison can show why a rejected concept might still be worth revisiting if the operating scenario changes.",
-      "tool": "Screen mandatory gates first. Use the conventional carrier as the reference for preferences. Mark better, similar, worse or unresolved. Keep unknown cells out of the known subtotal.",
       "discovery": "Advance B provisionally for further verification. If the short-bay scenario changes and 1.50 m clearance is acceptable, revisit A and compare it again with B.",
       "exercise": "Which concept should Oscar take into the next test? Explain what evidence supports your recommendation and what could change it.",
       "discoveryTitle": "B earns another round of verification",
       "exerciseTitle": "Make a provisional recommendation"
     },
     "value-engineering": {
-      "challenge": "The provisional platform adds a linkage and parts. Oscar wants to reduce resources while keeping the functions that made the platform worth testing.",
       "tool": "Map parts and assembly operations to the functions they deliver. Look for alternatives that preserve elevation, guidance, retention and load transfer. Confirm effects on mass, cost and service.",
-      "discovery": "Keep refinements at concept level. Verify the critical performance with users, bikes and vehicles and revisit cost and assembly estimates before detailed engineering.",
-      "exercise": "Choose one function of the platform. How could Oscar deliver it with fewer parts or operations, and what would he have to verify?",
-      "discoveryTitle": "Reduce resources and protect the functions",
-      "exerciseTitle": "Simplify one essential function"
+      "discovery": "Keep refinements at concept level. Verify the critical performance with users, bikes and vehicles and revisit cost and assembly estimates before detailed engineering."
     }
   }
 }

@@ -32,14 +32,16 @@ for (const language of ['en', 'sv']) {
 test('both training editions follow the demo order, keep analysis data and reveal exercise answers later', () => {
   const en = oscarTrainingSlides(getLocale('en'));
   const sv = oscarTrainingSlides(getLocale('sv'));
-  const signature = slides => slides.map(({ type, style, phaseIndex, methodId }) => [type, style, phaseIndex, methodId]);
+  const signature = slides => slides.map(({ type, methodId }) => [type, methodId]);
   assert.deepEqual(signature(en), signature(sv));
-  assert.equal(en.filter(slide => slide.type === 'phase').length, 6);
-  assert.ok(en.some(slide => slide.type === 'notebook'));
+  assert.ok(en.length >= 25 && en.length <= 35);
+  assert.equal(en.filter(slide => slide.type === 'notebook').length, 2);
   for (const language of ['en', 'sv']) {
     const locale = getLocale(language);
     const slides = oscarTrainingSlides(locale);
-    assert.deepEqual(slides.filter(slide => slide.style === 'challenge').map(slide => slide.methodId),
+    const methodsInOrder = slides.map(slide => slide.methodId)
+      .filter((method, index, list) => method && method !== list[index - 1]);
+    assert.deepEqual(methodsInOrder,
       locale.demo.steps.map(step => step.method));
     const chapterSizes = new Set();
     for (const step of locale.demo.steps) {
@@ -47,8 +49,7 @@ test('both training editions follow the demo order, keep analysis data and revea
       chapterSizes.add(chapter.length);
       const discussion = chapter.findIndex(slide => slide.type === 'discussion');
       const exhibit = chapter.findIndex(slide => slide.type === 'exhibit');
-      const discovery = chapter.findIndex(slide => slide.type === 'discovery');
-      assert.ok(exhibit > 0 && discovery > exhibit);
+      assert.ok(exhibit >= 0);
       if (discussion !== -1) {
         assert.ok(discussion < exhibit);
         assert.equal(chapter[discussion].diagram, undefined);
