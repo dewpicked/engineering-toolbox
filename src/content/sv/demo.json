@@ -1,27 +1,33 @@
 {
-  "title": "Bortom cykelhållaren",
-  "caseTitle": "Från behov till koncept",
-  "guidance": "Följ en dragkrokshållare från ett förslag om lastramp till ett preliminärt konceptbeslut.",
-  "linkDescription": "Följ utvecklingen av en elcykelhållare från ett lösningsförslag till ett konceptbeslut grundat på underlag.",
+  "title": "Oscars äventyr",
+  "caseTitle": "Bortom cykelhållaren",
+  "guidance": "Från behov till koncept. Följ Oscar när ett önskemål om en lastramp leder fram till ett preliminärt konceptbeslut.",
+  "linkDescription": "Följ Oscar från önskemålet om en lastramp till ett preliminärt koncept för en elcykelhållare.",
   "methodLabel": "Öppna metoden",
-  "previous": "Föregående metod",
-  "next": "Nästa metod",
+  "previous": "Föregående fråga",
+  "next": "Nästa fråga",
   "restart": "Börja om",
-  "stepCount": "Steg {current} av {total}",
+  "stepCount": "Kapitel {current} av {total}",
   "labels": {
-    "situation": "Situation",
-    "question": "Konstruktionsfråga",
-    "action": "Genomarbetat exempel",
+    "situation": "Vad vet vi hittills?",
+    "question": "Vad behöver vi ta reda på?",
+    "action": "Hur kan vi ta reda på det?",
     "output": "Resultat",
-    "learning": "Lärdom",
-    "next": "Koppling vidare",
+    "learning": "Vad har vi lärt oss?",
+    "next": "Oscars nästa fråga",
     "exhibit": "Visa tabell eller diagram",
     "concepts": "Alternativa koncept",
     "principle": "Lösningsprincip",
     "advantage": "Fördel",
     "tradeoff": "Avvägning",
     "open": "Öppen fråga",
-    "jump": "Gå till ett steg"
+    "jump": "Gå till ett kapitel",
+    "phases": "Projektets faser",
+    "method": "Metod",
+    "notebook": "Oscars konstruktionsanteckningar",
+    "know": "Vad vi vet",
+    "assume": "Vad vi antar",
+    "investigate": "Vad vi behöver undersöka"
   },
   "steps": [
     {
@@ -49,6 +55,16 @@
       "art": {
         "variant": "gap",
         "label": "Befintlig dragkrokshållare med en elcykel bakom bilen och en markerad lyfthöjd"
+      },
+      "story": {
+        "phase": "understand",
+        "headline": "Löser vi rätt problem?",
+        "reasoning": "Uppdraget låter färdigt, men Oscar har bara den kundrespons han fått återberättad. Med behovsanalys skiljer han lastproblemet från sin första lösningsidé.",
+        "notebook": {
+          "know": "Kunder har berättat att tunga elcyklar är svåra att lasta.",
+          "assume": "Styrka, lyftteknik och utrymme kan alla spela roll.",
+          "investigate": "Ta reda på vem som har svårt att lasta, när och hur ofta."
+        }
       }
     },
     {
@@ -85,6 +101,17 @@
           ]
         ],
         "caption": "Ett gemensamt behov kan ge olika framgångskriterier."
+      },
+      "story": {
+        "phase": "understand",
+        "headline": "Vilka utvecklar vi egentligen för?",
+        "reasoning": "Behovet från första kapitlet gäller den som lastar på egen hand. Oscar kartlägger vem som kan bekräfta det och vilka perspektiv som saknas. Bilen kan även användas av någon som aldrig lastar en cykel.",
+        "notebook": {
+          "know": "Andra som använder bilen behöver också komma åt bagaget.",
+          "assume": "Lasthjälp kan flytta arbetet från ägaren till montören eller servicepersonalen.",
+          "investigate": "Gå igenom användningen med ägare, andra förare och montörer."
+        },
+        "pose": "listen"
       }
     },
     {
@@ -113,6 +140,16 @@
       "art": {
         "variant": "scenario",
         "label": "Sidovy av fordon, dragkrokshållare och elcykel"
+      },
+      "story": {
+        "phase": "understand",
+        "headline": "Vad händer i verkligheten?",
+        "reasoning": "Med intressentkartan som stöd går Oscar igenom hela resan. Ett scenario kan visa när två rimliga behov, som enkel lastning och åtkomst till bagaget, krockar i praktiken.",
+        "notebook": {
+          "know": "Vi har tre scenarier att undersöka, bland annat ensam lastning i en kort parkeringsruta.",
+          "assume": "En lång ramp kan minska lyftet men kräva mer plats bakom bilen.",
+          "investigate": "Mät utrymmet bakom bilen på representativa parkeringsplatser."
+        }
       }
     },
     {
@@ -149,6 +186,18 @@
           }
         ],
         "caption": "Behåll rampen som kandidat och jämför den mot samma funktion och gränser som alternativen. För de fyra kategorierna, se Dym, Little och Orwin (2013), tabell 3.1, s. 42."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Är en ramp verkligen ett krav?",
+        "reasoning": "Scenarierna gjorde kraft, cykelgeometri och utrymme synliga. Med OCMF skiljer Oscar mellan önskat resultat, bindande gränser och vad hållaren måste göra. Rampen blir ett av flera sätt att höja cykeln.",
+        "notebook": {
+          "know": "Att höja cykeln är funktionen. Fordonets dokumenterade kultrycksgräns gäller.",
+          "assume": "Rampen kan underlätta, men vi vet ännu inte hur den fungerar i den korta rutan.",
+          "investigate": "Bestäm hur hanteringskraft och tillgängligt utrymme ska provas."
+        },
+        "pose": "think",
+        "reflection": "”Läser jag ett krav, eller har någon redan börjat konstruera åt mig?”"
       }
     },
     {
@@ -220,6 +269,16 @@
           ]
         ],
         "caption": "Endast illustrativa antaganden och mål. Värdena visar inte regeluppfyllelse."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Hur vet vi att lösningen fungerar?",
+        "reasoning": "Oscar omsätter OCMF-målet om lägre ansträngning och scenariernas begränsningar i kriterier som går att prova på samma sätt igen. Kultrycksgränsen kommer från fordonsdokumentationen. Provgränserna behöver fortfarande valideras.",
+        "notebook": {
+          "know": "R2 kommer från behovet att lasta själv. R3 kommer från scenariot med en kort parkeringsruta.",
+          "assume": "Gränserna för R2 på 80 N och R3 på 0,90 m är illustrativa.",
+          "investigate": "Kontrollera gränserna med användare och bekräfta vilka fordonsgränser och regelkrav som gäller."
+        }
       }
     },
     {
@@ -248,6 +307,16 @@
           ]
         ],
         "caption": "Grupper kan prioritera olika och ändå enas om samma obligatoriska krav."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Vad är viktigast?",
+        "reasoning": "Kravutkastet innehåller både grindkrav och mål som kan förbättras. Oscar skiljer dem åt så att ett lågt pris inte kan kompensera för bristande fasthållning, medan enklare hantering fortfarande har ett värde under kraftgränsen.",
+        "notebook": {
+          "know": "R2 och R3 är preliminära grindkrav i fallet. Lägre kraft inom gränsen kan ändå vara bättre.",
+          "assume": "En mekanism som sänker kraften kan öka massa, förvaringsvolym eller kostnad.",
+          "investigate": "Jämför de önskvärda förbättringarna med ägare och monteringspersonal."
+        }
       }
     },
     {
@@ -289,6 +358,16 @@
           ]
         ],
         "caption": "En poäng per vinst. Obligatoriska krav bedöms separat."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Vilka förbättringar väger tyngst för respektive grupp?",
+        "reasoning": "Prioriteringen gav Oscar kriterier men ingen gemensam rangordning. Därför jämför han dem parvis. Ägarna sätter hantering främst och monteringen sätter kostnad främst. Båda perspektiven följer med utan att vinster blir vikter.",
+        "notebook": {
+          "know": "Grupperna rangordnar samma förbättringar i omvänd ordning.",
+          "assume": "Vilken viktning gruppen kan enas om är fortfarande öppet.",
+          "investigate": "Undersök senare om andra prioriteringar ändrar rangordningen av koncepten."
+        }
       }
     },
     {
@@ -316,6 +395,17 @@
       "art": {
         "variant": "system",
         "label": "Elcykel och hållare med markerat arbetsutrymme bakom bilen"
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Vad måste produkten faktiskt göra?",
+        "reasoning": "När grindkrav och preferenser är dokumenterade går Oscar tillbaka till funktionen från OCMF. Med funktionsanalys följer han både cykeln och lasterna. Att lyfta är bara ett moment, tillsammans med bland annat säkring och avlastning.",
+        "notebook": {
+          "know": "Funktionsstrukturen skiljer cykelhanteringen från lastöverföringen till bilen.",
+          "assume": "Flera lösningsprinciper kan tänkas uppfylla varje funktion.",
+          "investigate": "Ta fram principer för att höja, positionera, hålla fast och förvara."
+        },
+        "pose": "sketch"
       }
     },
     {
@@ -386,7 +476,18 @@
           "open": "Kan användaren lasta och låsa varje modul själv?",
           "variant": "modular"
         }
-      ]
+      ],
+      "story": {
+        "phase": "explore",
+        "headline": "Hur många olika sätt finns det att lösa det här?",
+        "reasoning": "Oscar använder funktionerna från föregående kapitel som rader i matrisen. Han behåller rampen som koncept A och sätter ihop principer till B, C och D. För att få jämföras måste varje skiss visa hur lasterna förs över till bilen.",
+        "notebook": {
+          "know": "Fyra konceptkandidater har samma väsentliga funktioner och behöver en lastväg till bilen.",
+          "assume": "Det kan passa på papperet även om kraft, passform och stabilitet är osäkra.",
+          "investigate": "Peka ut vilka antaganden som skulle kunna fälla varje koncept."
+        },
+        "pose": "idea"
+      }
     },
     {
       "method": "assumption-mapping",
@@ -432,6 +533,16 @@
           ]
         ],
         "caption": "Betydelse avser följden om antagandet är felaktigt. Beläggen är svaga eller saknas i det illustrativa fallet."
+      },
+      "story": {
+        "phase": "learn",
+        "headline": "Vad antar vi egentligen?",
+        "reasoning": "Varje konceptkort slutar med en öppen fråga. Oscar bedömer hur allvarligt det vore att ha fel och hur starkt underlaget är. Då kan första proven handla om sådant som faktiskt kan ändra beslutet.",
+        "notebook": {
+          "know": "Skisserna beskriver mekanismerna. Hanteringen behöver fortfarande undersökas.",
+          "assume": "A kan rymmas i den korta rutan, B kan ge tillräcklig hjälp, C kan vara stabilt och D kan vara lätthanterligt.",
+          "investigate": "Bestäm underkännandekriterier för utrymme, kraft och stabilitet före provet."
+        }
       }
     },
     {
@@ -477,6 +588,18 @@
       "art": {
         "variant": "experiment",
         "label": "Principskiss av elcykelhållare med ramp, lyftplattform, vippa eller löstagbar modul"
+      },
+      "story": {
+        "phase": "learn",
+        "headline": "Hur kan vi ta reda på om idéerna fungerar?",
+        "reasoning": "Oscar gör om antagandena till små försök. Han använder provgränserna för R2 och R3 från kravframtagningen och kontrollerar om vippmodellen behåller stödet. Resultaten i berättelsen är simulerade.",
+        "notebook": {
+          "know": "I det simulerade provet klarar B R2 och R3. A ryms inte i den korta rutan, C tappar ett stöd och D överskrider R2.",
+          "assume": "B kan fungera annorlunda för andra användare, cykelgeometrier och fordonsgränssnitt.",
+          "investigate": "Jämför kvarvarande alternativ utifrån tidigare grindkrav och preferenser och planera uppföljningen."
+        },
+        "pose": "test",
+        "reflection": "Produktchefen undrar vad försöket ändrade. ”Cykeln var tillräckligt lätt att skjuta uppför rampen i simuleringen. Rampen behövde bara en bit av nästa parkeringsruta.”"
       }
     },
     {
@@ -563,6 +686,18 @@
           ]
         ],
         "caption": "+ / 0 / − = bättre / lika / sämre än referensen; ? = oklart. Oviktade exempelpoäng utelämnar okända värden och åsidosätter aldrig obligatoriska krav."
+      },
+      "story": {
+        "phase": "decide",
+        "headline": "Vilket koncept ska vi gå vidare med, och varför?",
+        "reasoning": "Oscar tar fram grindkraven och jämförelsekriterierna från kravprioriteringen. Den parvisa jämförelsen visade att rangordningen kan bero på vems prioriteringar som väger tyngst. Han provar olika vikter i jämförelsen mot en konventionell hållare.",
+        "notebook": {
+          "know": "B förtjänar nästa prov under de simulerade förhållandena. Preferenspoängen avgör inte om ett koncept klarar grindkraven.",
+          "assume": "Om 1,50 m bakom bilen visar sig godtagbart kan A bli ett trovärdigt alternativ igen.",
+          "investigate": "Verifiera B:s återstående grindkrav och jämför på nytt om utrymmesantagandet ändras."
+        },
+        "pose": "results",
+        "reflection": "”Jag rekommenderar att vi utvecklar B tillräckligt för att kunna prova det. Ändras kravet på kort parkeringsruta öppnar jag jämförelsen igen.”"
       }
     },
     {
@@ -599,7 +734,38 @@
           ]
         ],
         "caption": "Håll arbetet på konceptnivå. Specificera delar och toleranser när kritisk prestanda är verifierad."
+      },
+      "story": {
+        "phase": "optimise",
+        "headline": "Kan vi ge samma nytta med mindre resurser?",
+        "reasoning": "Det preliminära valet innebär ett länksystem och fler delar. Oscar går tillbaka till funktionsstrukturen och använder värdeanalys för att se vilka delar och moment som faktiskt bidrar till lyft, styrning, fasthållning eller lastöverföring.",
+        "notebook": {
+          "know": "B är en preliminär utvecklingsriktning. Förbättringsförslagen är fortfarande på konceptnivå.",
+          "assume": "Standardiserad lyfthjälp och integrerade styrningar kan sänka kostnaden om hantering, passform och serviceåtkomst bevaras.",
+          "investigate": "Verifiera prestanda och uppdatera kalkyler för kostnad och montering före detaljkonstruktion."
+        }
       }
     }
-  ]
+  ],
+  "phases": {
+    "understand": "Förstå",
+    "define": "Definiera",
+    "explore": "Utforska",
+    "learn": "Undersöka",
+    "decide": "Välja",
+    "optimise": "Förfina"
+  },
+  "orientation": "Berättelsen följer ett projekt. Oscar går tillbaka till tidigare beslut när underlaget ändras.",
+  "intro": {
+    "heading": "Möt Oscar",
+    "setup": "Oscar är mekanisk produktutvecklare hos en tillverkare av cykelhållare. Han gillar kluriga mekanismer, CAD och kaffe. På måndagsmorgonen kommer produktchefen med ett uppdrag.",
+    "brief": "”Våra kunder har svårt att lasta sina tunga elcyklar. Vi behöver en cykelhållare med integrerad lastramp.”",
+    "pause": "Oscar ser redan gångjärnen, aluminiumprofilerna och den smidiga vikleden framför sig. Han är på väg att öppna CAD när han hejdar sig. ”Är det verkligen en ramp kunden behöver?”"
+  },
+  "ending": {
+    "heading": "Tillbaka till måndagens uppdrag",
+    "summary": "”Utveckla en cykelhållare med integrerad lastramp.” Oscar tog uppdraget för givet tills intressenterna och scenarierna ringade in utmaningen: att kunna lasta själv på en vanlig parkeringsplats. R2 och R3 gjorde kraft och utrymme möjliga att prova. Funktionsstrukturen gav utrymme för en ramp, en assisterad lyftplattform, en vippbar hållare och en modulär hållare.",
+    "decision": "I de simulerade proven tog rampen för stor plats, vippmodellen tappade ett stöd och det modulära konceptet överskred kraftgränsen. B gick vidare till nästa verifieringsomgång. Lastning, utrymme, stabilitet, passform, fasthållning och hållbarhet behöver prövas med representativa användare, cyklar och fordon. Kalkyler för kostnad och montering behöver också uppdateras före detaljkonstruktion.",
+    "reflection": "”Jag hade kunnat börja rita en ramp i måndags. Nu förstår jag vad jag behöver konstruera och varför.”"
+  }
 }

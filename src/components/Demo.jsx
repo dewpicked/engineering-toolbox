@@ -4,9 +4,51 @@ import { useLocale } from '../LocaleContext.js';
 import BikeCarrierSketch from './BikeCarrierSketch.jsx';
 import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
+import Oscar from './Oscar.jsx';
+
+function ProjectPhases({ phases, active, label }) {
+  return <ol className="demo-phases" aria-label={label}>
+    {Object.entries(phases).map(([key, title]) =>
+      <li key={key} aria-current={key === active ? 'step' : undefined}>{title}</li>)}
+  </ol>;
+}
+
+function OscarNotebook({ labels, notes }) {
+  return <aside className="demo-notebook" aria-labelledby="oscar-notebook">
+    <h4 id="oscar-notebook">{labels.notebook}</h4>
+    <dl>{Object.entries(notes).map(([key, note]) => <div key={key}>
+      <dt>{labels[key]}</dt><dd>{note}</dd>
+    </div>)}</dl>
+  </aside>;
+}
+
+function StoryBookend({ content, closing = false }) {
+  return <section className={'demo-bookend' + (closing ? ' demo-ending' : '')}>
+    <div>
+      <h4>{content.heading}</h4>
+      {closing ? <>
+        <p>{content.summary}</p>
+        <p>{content.decision}</p>
+        <blockquote>{content.reflection}</blockquote>
+      </> : <>
+        <p>{content.setup}</p>
+        <blockquote>{content.brief}</blockquote>
+        <p>{content.pause}</p>
+      </>}
+    </div>
+    <Oscar pose={closing ? 'reflect' : 'welcome'} size={closing ? 'chapter' : 'opening'} />
+  </section>;
+}
+
+function DemoExhibit({ diagram, id }) {
+  const exhibit = <MethodDiagram diagram={diagram} methodId={id} headingLevel="h5" />;
+  return diagram.type === 'table' ? <details className="demo-exhibit">
+    <summary>{diagram.title}</summary>{exhibit}
+  </details> : exhibit;
+}
 
 export default function Demo() {
-  const { text, demo, methods } = useLocale();
+  const { text, demo, methods, diagrams } = useLocale();
   const [index, setIndex] = useState(() => {
     const stepNumber = Number(new URLSearchParams(location.search).get('step'));
     return Number.isInteger(stepNumber) && stepNumber >= 1 && stepNumber <= demo.steps.length ? stepNumber - 1 : 0;
@@ -20,9 +62,11 @@ export default function Demo() {
     stepHeading.current.focus();
   }
   const step = demo.steps[index];
+  const { story } = step;
   const method = methods.find(entry => entry.id === step.method);
-  const title = step.title ?? method.title;
   const last = index === demo.steps.length - 1;
+  const previous = demo.steps[index - 1]?.story.headline;
+  const next = demo.steps[index + 1]?.story.headline;
   const count = demo.stepCount
     .replace('{current}', index + 1)
     .replace('{total}', demo.steps.length);
@@ -37,37 +81,45 @@ export default function Demo() {
     <section className="demo-case" aria-labelledby="demo-case-title">
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>
       <article className="demo-slide" data-category={method.category} aria-labelledby="demo-slide-title">
+        <ProjectPhases phases={demo.phases} active={story.phase} label={demo.labels.phases} />
+        <p className="demo-orientation">{demo.orientation}</p>
         <label className="demo-step-picker">
           {demo.labels.jump}
           <select value={index} onChange={event => selectStep(Number(event.target.value))}>
-            {demo.steps.map(({ method }, position) => <option value={position} key={method}>
-              {position + 1}. {methods.find(entry => entry.id === method).title}
+            {demo.steps.map(({ method, story }, position) => <option value={position} key={method}>
+              {position + 1}. {story.headline}
             </option>)}
           </select>
         </label>
         <div className="demo-method-heading">
           <div>
             <p className="eyebrow">{count}</p>
-            <h3 id="demo-slide-title" ref={stepHeading} tabIndex={-1} aria-live="polite" aria-atomic="true">{title}</h3>
+            <h3 id="demo-slide-title" ref={stepHeading} tabIndex={-1} aria-live="polite" aria-atomic="true">{story.headline}</h3>
+            <p className="demo-method-name">{demo.labels.method} · {method.title}</p>
           </div>
           <span className="sketch-tile"><TechnicalSketch name={method.id} /></span>
         </div>
-        <div className="demo-explanation">
+        {index === 0 && <StoryBookend content={demo.intro} />}
+        <section className="demo-explanation">
           <div>
             <h4>{demo.labels.situation}</h4>
             <p>{step.situation}</p>
             <h4>{demo.labels.question}</h4>
             <p>{step.question}</p>
           </div>
-          {step.art && <BikeCarrierSketch {...step.art} />}
-        </div>
+          {story.pose && story.pose !== 'think' && <Oscar pose={story.pose} />}
+        </section>
+        {story.reflection && <blockquote className="demo-reflection">
+          {story.pose === 'think' && <Oscar pose={story.pose} size="small" />}
+          <p>{story.reflection}</p>
+        </blockquote>}
         <section className="demo-worked">
           <h4>{demo.labels.action}</h4>
+          <p className="demo-reasoning">{story.reasoning}</p>
+          {step.art && <BikeCarrierSketch {...step.art} />}
           <p>{step.action}</p>
-          {step.diagram.type === 'table' ? <details className="demo-exhibit">
-            <summary>{step.diagram.title}</summary>
-            <MethodDiagram diagram={step.diagram} methodId={'demo-' + step.method} headingLevel="h5" />
-          </details> : <MethodDiagram diagram={step.diagram} methodId={'demo-' + step.method} headingLevel="h5" />}
+          <DemoExhibit diagram={step.diagram} id={'demo-' + step.method} />
+          {step.method === 'ocmf-classification' && <DemoExhibit diagram={diagrams[step.method]} id="demo-ocmf-example" />}
           {step.concepts && <section className="demo-concepts">
             <h4>{demo.labels.concepts}</h4>
             <div className="demo-concept-grid">
@@ -87,17 +139,24 @@ export default function Demo() {
           <h4>{demo.labels.output}</h4>
           <p>{step.output}</p>
         </div>
-        <div className="demo-takeaways">
-          <div><h4>{demo.labels.learning}</h4><p>{step.learning}</p></div>
-          <div><h4>{demo.labels.next}</h4><p>{step.next}</p></div>
-        </div>
+        <section className="demo-takeaways"><h4>{demo.labels.learning}</h4><p>{step.learning}</p></section>
+        <OscarNotebook labels={demo.labels} notes={story.notebook} />
+        {next && <section className="demo-next-question">
+          <h4>{demo.labels.next}</h4><p>{step.next}</p><p><strong>{next}</strong></p>
+        </section>}
+        {last && <>
+          <section className="demo-next-question"><h4>{demo.labels.investigate}</h4><p>{step.next}</p></section>
+          <StoryBookend content={demo.ending} closing />
+        </>}
       </article>
       <div className="demo-controls">
         <button type="button" className="button secondary" onClick={() => selectStep(index - 1)} disabled={index === 0}>
-          <span aria-hidden="true">←</span> {demo.previous}
+          <span aria-hidden="true">←</span>
+          <span>{demo.previous}{previous && <small>{previous}</small>}</span>
         </button>
         <button type="button" className="button" onClick={() => selectStep(last ? 0 : index + 1)}>
-          {last ? demo.restart : demo.next} <span aria-hidden="true">{last ? '↺' : '→'}</span>
+          <span>{last ? demo.restart : demo.next}{next && <small>{next}</small>}</span>
+          <span aria-hidden="true">{last ? '↺' : '→'}</span>
         </button>
       </div>
       <a className="demo-method-link" href={methodUrl(method.id, '/demo?step=' + (index + 1))}>{demo.methodLabel} · {method.title}</a>

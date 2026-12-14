@@ -90,3 +90,26 @@ test('OCMF links the method library, objectives and demonstration in both langua
     assert.ok(objectives.find(objective => objective.id === 'understand').recommendations.some(entry => entry.method === id));
   }
 });
+
+test('Oscar’s chapters have matching phases, translated questions and a complete notebook', () => {
+  const { demo: en } = getLocale('en');
+  const { demo: sv } = getLocale('sv');
+  const phases = ['understand', 'define', 'explore', 'learn', 'decide', 'optimise'];
+  for (const demo of [en, sv]) {
+    assert.deepEqual(Object.keys(demo.phases), phases);
+    assert.deepEqual([...new Set(demo.steps.map(step => step.story.phase))], phases);
+    assert.ok(demo.intro.brief && demo.ending.decision && demo.ending.reflection);
+    assert.equal(new Set(demo.steps.map(step => step.story.headline)).size, demo.steps.length);
+  }
+  for (const [index, { story }] of en.steps.entries()) {
+    const translated = sv.steps[index].story;
+    assert.equal(translated.phase, story.phase);
+    assert.equal(translated.pose, story.pose);
+    assert.notEqual(translated.headline, story.headline);
+    assert.notEqual(translated.reasoning, story.reasoning);
+    for (const key of ['know', 'assume', 'investigate']) {
+      assert.ok(story.notebook[key]?.trim() && translated.notebook[key]?.trim(), key);
+      assert.notEqual(translated.notebook[key], story.notebook[key]);
+    }
+  }
+});

@@ -1,27 +1,33 @@
 {
-  "title": "Beyond the Bike Rack",
-  "caseTitle": "From need to concept",
-  "guidance": "Follow a towbar bicycle carrier from a requested ramp to a provisional concept decision.",
-  "linkDescription": "Follow an e-bike carrier project from an initial solution proposal to an evidence-informed concept decision.",
+  "title": "The Adventures of Oscar",
+  "caseTitle": "Beyond the Bike Rack",
+  "guidance": "From need to concept. Follow Oscar as a request for a loading ramp turns into a provisional concept decision.",
+  "linkDescription": "Follow Oscar from a request for a loading ramp to a provisional e-bike carrier concept.",
   "methodLabel": "Open method",
-  "previous": "Previous method",
-  "next": "Next method",
+  "previous": "Previous question",
+  "next": "Next question",
   "restart": "Restart demo",
-  "stepCount": "Step {current} of {total}",
+  "stepCount": "Chapter {current} of {total}",
   "labels": {
-    "situation": "Situation",
-    "question": "Engineering question",
-    "action": "Worked example",
+    "situation": "What do we know so far?",
+    "question": "What do we need to find out?",
+    "action": "How can we find out?",
     "output": "Engineering output",
-    "learning": "Key learning",
-    "next": "Next connection",
+    "learning": "What have we learned?",
+    "next": "Oscar’s next question",
     "exhibit": "Open the worked exhibit",
     "concepts": "Alternative concepts",
     "principle": "Working principle",
     "advantage": "Advantage",
     "tradeoff": "Trade-off",
     "open": "Open question",
-    "jump": "Jump to a step"
+    "jump": "Jump to a chapter",
+    "phases": "Project phases",
+    "method": "Method",
+    "notebook": "Oscar’s Engineering Notebook",
+    "know": "What we know",
+    "assume": "What we assume",
+    "investigate": "What we need to investigate"
   },
   "steps": [
     {
@@ -49,6 +55,16 @@
       "art": {
         "variant": "gap",
         "label": "Existing towbar carrier with an e-bike behind the vehicle and a vertical lifting gap"
+      },
+      "story": {
+        "phase": "understand",
+        "headline": "Are we solving the right problem?",
+        "reasoning": "The request sounds like a finished brief, but the only evidence Oscar has is the customer feedback relayed to him. He uses Needs Analysis to separate the loading difficulty from his first sketch.",
+        "notebook": {
+          "know": "Customers have reported difficulty loading heavy e-bikes.",
+          "assume": "Strength, lifting technique and clearance may each contribute.",
+          "investigate": "Find out who struggles, in which situations and how often."
+        }
       }
     },
     {
@@ -85,6 +101,17 @@
           ]
         ],
         "caption": "A shared need can produce different success criteria."
+      },
+      "story": {
+        "phase": "understand",
+        "headline": "Who are we really designing for?",
+        "reasoning": "The draft need from chapter 1 describes solo loading. Oscar maps who can confirm it and whose priorities it leaves out. The same car might be used by someone who never loads a bike.",
+        "notebook": {
+          "know": "Other vehicle users also need access to the luggage compartment.",
+          "assume": "A loading aid may shift effort from the owner to the installer or service team.",
+          "investigate": "Walk through use with owners, other drivers and installers."
+        },
+        "pose": "listen"
       }
     },
     {
@@ -113,6 +140,16 @@
       "art": {
         "variant": "scenario",
         "label": "Side elevation of the vehicle, towbar carrier and e-bike"
+      },
+      "story": {
+        "phase": "understand",
+        "headline": "What happens in real life?",
+        "reasoning": "Oscar uses the stakeholder map to follow the whole trip. A scenario can show where two reasonable needs, such as easy loading and access to luggage, collide in practice.",
+        "notebook": {
+          "know": "We have three scenarios to check, including solo loading in a short bay.",
+          "assume": "A long ramp might trade less lifting for more space behind the car.",
+          "investigate": "Check how much rear space is available in representative parking bays."
+        }
       }
     },
     {
@@ -149,6 +186,18 @@
           }
         ],
         "caption": "Keep the ramp as a candidate and compare it with alternatives against the same function and limits. For the four categories, see Dym, Little and Orwin (2013), Table 3.1, p. 42."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Is a ramp really a requirement?",
+        "reasoning": "The scenarios made effort, bike geometry and space visible. Oscar uses OCMF to separate what success looks like, which limits bind and what the carrier must do. The ramp can then be compared as one means of elevating the bike.",
+        "notebook": {
+          "know": "Elevating the bike is the function. The vehicle’s documented towbar limit is binding.",
+          "assume": "A ramp may help, but its performance in the short bay is still unknown.",
+          "investigate": "Define trial conditions for handling effort and usable space."
+        },
+        "pose": "think",
+        "reflection": "“Am I reading a requirement, or has someone already started designing the product for me?”"
       }
     },
     {
@@ -220,6 +269,16 @@
           ]
         ],
         "caption": "Illustrative assumptions and targets only. These numbers do not establish compliance."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "What does success look like?",
+        "reasoning": "Oscar turns the OCMF objective of lower effort and the scenario constraints into criteria a test team can repeat. The towbar limit comes from the vehicle documentation. The trial thresholds still need validation.",
+        "notebook": {
+          "know": "R2 comes from the solo-loading need. R3 comes from the short-bay scenario.",
+          "assume": "The R2 limit of 80 N and R3 clearance of 0.90 m are illustrative.",
+          "investigate": "Check thresholds with users and confirm the applicable vehicle limits and obligations."
+        }
       }
     },
     {
@@ -248,6 +307,16 @@
           ]
         ],
         "caption": "The groups can disagree on preferences while sharing the same mandatory gates."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "What matters most?",
+        "reasoning": "The draft requirements include both pass/fail gates and targets worth improving. Oscar separates them so a cheap concept cannot make up for failing retention, while extra ease of use can still matter below the force ceiling.",
+        "notebook": {
+          "know": "R2 and R3 are provisional gates in this case. Lower effort within the limit can still be preferable.",
+          "assume": "A low-effort mechanism may add mass, storage volume or cost.",
+          "investigate": "Compare discretionary improvements with owners and assembly staff."
+        }
       }
     },
     {
@@ -289,6 +358,16 @@
           ]
         ],
         "caption": "One point per win. Mandatory gates are assessed separately."
+      },
+      "story": {
+        "phase": "define",
+        "headline": "Which improvements matter more to each group?",
+        "reasoning": "Oscar compares preferences in pairs because the prioritisation gave him criteria, but no shared ranking. Owners put handling first and assembly puts cost first. He carries both perspectives forward without turning wins into weights.",
+        "notebook": {
+          "know": "The two groups rank the same improvements in opposite orders.",
+          "assume": "Which preference weighting the team will endorse remains open.",
+          "investigate": "Check later whether changing preferences changes the concept ranking."
+        }
       }
     },
     {
@@ -316,6 +395,17 @@
       "art": {
         "variant": "system",
         "label": "E-bike and carrier with rear working clearance marked"
+      },
+      "story": {
+        "phase": "define",
+        "headline": "What must the product actually do?",
+        "reasoning": "With gates and preferences recorded, Oscar returns to the OCMF function and uses Functional Analysis to follow both the bike and the loads. Lifting is only one part of a trip that includes securing and unloading.",
+        "notebook": {
+          "know": "The function structure separates bicycle handling from transfer of loads to the vehicle.",
+          "assume": "Several working principles might deliver each function.",
+          "investigate": "Generate compatible principles for elevation, position, retention and storage."
+        },
+        "pose": "sketch"
       }
     },
     {
@@ -386,7 +476,18 @@
           "open": "Can users load and lock each module alone?",
           "variant": "modular"
         }
-      ]
+      ],
+      "story": {
+        "phase": "explore",
+        "headline": "How many different ways could we solve this?",
+        "reasoning": "Oscar puts functions from the previous chapter in the rows of the matrix. He keeps the ramp as concept A and combines compatible principles into B, C and D. A sketch has to show where the loads go before it earns a place in the comparison.",
+        "notebook": {
+          "know": "Four candidate concepts share the same essential functions and need a vehicle load path.",
+          "assume": "Compatibility on paper leaves force, fit and stability open.",
+          "investigate": "Identify the assumptions that could rule out each concept."
+        },
+        "pose": "idea"
+      }
     },
     {
       "method": "assumption-mapping",
@@ -432,6 +533,16 @@
           ]
         ],
         "caption": "Importance reflects the effect of being wrong. Evidence remains weak or absent in this illustrative case."
+      },
+      "story": {
+        "phase": "learn",
+        "headline": "What are we assuming rather than knowing?",
+        "reasoning": "Each concept card ends with an open question. Oscar maps those uncertainties against their consequence and evidence, so the first tests focus on things that could actually change the decision.",
+        "notebook": {
+          "know": "The sketches describe mechanisms. Handling performance still needs evidence.",
+          "assume": "A may fit the short bay, B may provide enough assistance, C may stay stable and D may be manageable.",
+          "investigate": "Set rejection rules for clearance, force and stability before testing."
+        }
       }
     },
     {
@@ -477,6 +588,18 @@
       "art": {
         "variant": "experiment",
         "label": "Concept sketch of an e-bike carrier with ramp, assisted platform, tilt or detachable module"
+      },
+      "story": {
+        "phase": "learn",
+        "headline": "How can we find out if our ideas work?",
+        "reasoning": "Oscar turns the assumptions into small experiments. He uses the R2 and R3 trial limits from Requirements Development and observes whether the tilt mock-up remains supported. The results in this story are simulated.",
+        "notebook": {
+          "know": "In this simulated setup, B clears R2 and R3. A’s short-bay assumption fails, C loses support and D exceeds R2.",
+          "assume": "B may behave differently across users, bike geometries and vehicle interfaces.",
+          "investigate": "Compare the surviving option using the earlier gates and preferences and plan follow-up verification."
+        },
+        "pose": "test",
+        "reflection": "The product manager asks what the trial changed. “The ramp was easy enough to push up in the simulation. It just needed part of the next parking space.”"
       }
     },
     {
@@ -563,6 +686,18 @@
           ]
         ],
         "caption": "+ / 0 / − = better / similar / worse than reference; ? = unresolved. Unweighted illustrative totals exclude unknown cells and never override the gate screen."
+      },
+      "story": {
+        "phase": "decide",
+        "headline": "Which concept should we pursue, and why?",
+        "reasoning": "Oscar brings back the gate list and the preference criteria from Requirements Prioritisation. PCC showed that the ranking could depend on whose priorities dominate. He tries alternative weights as sensitivity checks against the conventional carrier.",
+        "notebook": {
+          "know": "B merits the next trial under the demonstrated short-bay conditions. The preference totals do not establish eligibility.",
+          "assume": "If 1.50 m clearance proves acceptable, A may become a credible alternative again.",
+          "investigate": "Validate B’s remaining gates and compare again if the clearance assumption changes."
+        },
+        "pose": "results",
+        "reflection": "“I recommend developing B far enough to test it. If the short-bay requirement changes, I’ll reopen the comparison.”"
       }
     },
     {
@@ -599,7 +734,38 @@
           ]
         ],
         "caption": "Keep the work at concept level. Specify parts and tolerances after the critical performance is verified."
+      },
+      "story": {
+        "phase": "optimise",
+        "headline": "Can we deliver the same value more efficiently?",
+        "reasoning": "The provisional choice brings a linkage and extra parts. Oscar revisits the function structure and Value Engineering asks which parts and operations actually support elevation, guidance, retention or load transfer.",
+        "notebook": {
+          "know": "B is a provisional direction for development. The proposed refinements are still at concept level.",
+          "assume": "Standard assistance and integrated guides may lower cost if handling, fit and service access are preserved.",
+          "investigate": "Verify performance and update cost and assembly estimates before detailed design."
+        }
       }
     }
-  ]
+  ],
+  "phases": {
+    "understand": "Understand",
+    "define": "Define",
+    "explore": "Explore",
+    "learn": "Learn",
+    "decide": "Decide",
+    "optimise": "Optimise"
+  },
+  "orientation": "This case follows one project. Oscar revisits earlier decisions when the evidence changes.",
+  "intro": {
+    "heading": "Meet Oscar",
+    "setup": "Oscar is a mechanical product development engineer at a bicycle carrier manufacturer. He likes clever mechanisms, CAD and coffee. On Monday morning, his product manager brings him an assignment.",
+    "brief": "“Our customers are struggling to load their heavy e-bikes. We need a bicycle carrier with an integrated loading ramp.”",
+    "pause": "Oscar is already picturing hinges, aluminium profiles and a neat folding joint. He is about to open CAD when he stops. “Is a ramp really what the customer needs?”"
+  },
+  "ending": {
+    "heading": "Back to Monday’s brief",
+    "summary": "“Develop a bicycle carrier with an integrated loading ramp.” Oscar took that brief at face value until the stakeholder and scenario work revealed the real challenge: independent loading in a typical bay. R2 and R3 made effort and space testable. The function structure left room for a ramp, an assisted platform, a tilting carrier and a modular carrier.",
+    "decision": "In the simulated trials the ramp needed too much space, the tilt mock-up lost support and the modular concept exceeded the force limit. B earned the next round of verification. Representative users, bikes and vehicles still need to confirm loading, clearance, stability, fit, retention and durability. Cost and assembly estimates also need updating before detailed engineering.",
+    "reflection": "“I could have started designing a ramp on Monday. Now I understand what I need to design and why.”"
+  }
 }
