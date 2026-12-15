@@ -23,7 +23,7 @@ function Mark({ x, y, cross = false }) {
 export function BoundsMap({ axisLabels }) {
   const xD = n => 32 + 121 * (n - dMin) / (dMax - dMin);
   const xT = n => 193 + 121 * (n - tMin) / (tMax - tMin);
-  return <svg className="sara-chart" viewBox="0 0 342 140" aria-hidden="true" focusable="false">
+  return <svg className="sarah-chart" viewBox="0 0 342 140" fontFamily="Roboto" aria-hidden="true" focusable="false">
     <g fill={ink} fontSize="12">
       <text x="32" y="13">{axisLabels[0]}</text><text x="193" y="13">{axisLabels[1]}</text>
       {Object.entries(families).map(([id, family], i) => {
@@ -57,7 +57,7 @@ export function Tradeoff({ kind, axis, label }) {
   const start = force ? min : lowTrack;
   const yTicks = force ? [50, 55, 60, 65, 70, 75] : [25, 27, 28, 30, 32];
   const xTicks = force ? [130, 150, 170, 190] : [420, 450, 480, 510];
-  return <svg className="sara-chart" viewBox="0 0 326 207" aria-hidden="true" focusable="false">
+  return <svg className="sarah-chart" viewBox="0 0 326 207" fontFamily="Roboto" fontSize="13" fill={ink} aria-hidden="true" focusable="false">
     <rect x={x(start)} y={force ? y(limit) : y(hi)} width={304 - x(start)} height={force ? y(lo) - y(limit) : y(limit) - y(hi)} fill="#e8f1ed" />
     {yTicks.map(n => <g key={n}><path d={`M42 ${y(n)}H304`} stroke={grey} strokeWidth=".65" /><text x="35" y={y(n) + 4} textAnchor="end">{n}</text></g>)}
     {xTicks.map(n => <g key={n}><path d={`M${x(n)} 158v4`} stroke={ink} /><text x={x(n)} y="177" textAnchor="middle">{n}</text></g>)}
@@ -86,7 +86,7 @@ export function Region({ kind, axes }) {
   };
   const fills = { user: '#e8f1ed', pack: '#eaf0f5', shop: '#f5eddc', overlap: '#dcebe3', screened: '#e8f1ed' };
   const discrete = ['shop','overlap','screened'].includes(kind);
-  return <svg className="sara-chart" viewBox="0 0 326 227" aria-hidden="true" focusable="false">
+  return <svg className="sarah-chart" viewBox="0 0 326 227" fontFamily="Roboto" fontSize="13" fill={ink} aria-hidden="true" focusable="false">
     <polygon points={points(regions[kind], x, y)} fill={fills[kind]} stroke={ink} strokeDasharray={kind === 'screened' ? '4 3' : undefined} strokeWidth="1.25" />
     {[420, 450, 480, 510].map(t => <g key={t}>
       <path d={`M50 ${y(t)}H298`} stroke={grey} strokeWidth=".7" />

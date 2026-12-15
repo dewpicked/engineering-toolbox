@@ -5,6 +5,7 @@ import pdfMake from 'pdfmake/build/pdfmake.js';
 import fonts from 'pdfmake/build/vfs_fonts.js';
 import { getLocale } from '../src/locales.js';
 import { buildOscarPresentation, oscarPageSize, oscarPdfFilename, oscarTrainingSlides, trainingMono } from '../src/presentation.js';
+import { buildSarahPresentation, sarahPdfFilename } from '../src/sarah/presentation.js';
 
 pdfMake.addVirtualFileSystem(fonts);
 pdfMake.addVirtualFileSystem({ [trainingMono]: readFileSync(new URL('../src/pdf/SourceCodePro-Regular.ttf', import.meta.url)).toString('base64') });
@@ -19,6 +20,27 @@ const art = {
     return `<svg viewBox="0 0 ${size}"><path d="M5 5h20v20z"/></svg>`;
   },
 };
+
+const svg = viewBox => `<svg viewBox="${viewBox}"><path d="M5 5h20v20z"/></svg>`;
+const sarahArt = {
+  sarah: art.oscar,
+  trolley: (_, folded) => svg(folded ? '30 99 125 71' : '28 23 130 147'),
+  principle: art.principle,
+  bounds: () => svg('0 0 342 140'),
+  tradeoff: () => svg('0 0 326 207'),
+  region: () => svg('0 0 326 227'),
+};
+
+for (const language of ['en', 'sv']) {
+  test(`Sarah’s ${language} export fits its widescreen slides without continuation pages`, async () => {
+    const definition = buildSarahPresentation(getLocale(language), sarahArt);
+    const pdf = (await pdfMake.createPdf(definition).getBuffer()).toString('latin1');
+    assert.equal([...pdf.matchAll(/\/Type \/Page\b/g)].length, definition.content.length);
+    assert.equal([...pdf.matchAll(/\/MediaBox \[0 0 1280 720\]/g)].length, definition.content.length);
+    assert.match(definition.info.title, /Set-Based Sarah/);
+    assert.equal(sarahPdfFilename(language), 'Engineering-Toolbox-Set-Based-Sarah-' + language.toUpperCase() + '.pdf');
+  });
+}
 
 for (const language of ['en', 'sv']) {
   test(`the ${language} training PDF renders exactly one widescreen page per teaching slide`, async () => {

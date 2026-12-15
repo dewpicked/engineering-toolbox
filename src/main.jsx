@@ -1,8 +1,8 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, principleUrl, resolveRoute, saraUrl } from './catalog.js';
+import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
 import Demo from './components/Demo.jsx';
-import { SaraEntrySketch } from './sara/Illustrations.jsx';
+import { SarahEntrySketch } from './sarah/Illustrations.jsx';
 import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
 import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
@@ -14,7 +14,7 @@ import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
 
 const route = resolveRoute(location.pathname);
-const SaraStory = lazy(() => import('./sara/SaraStory.jsx'));
+const SarahStory = lazy(() => import('./sarah/SarahStory.jsx'));
 
 function Mark() {
   return <span className="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>;
@@ -30,7 +30,7 @@ function App() {
     const titles = {
       library: text.library,
       demo: locale.demo.title,
-      sara: text.saraStory.title,
+      sarah: text.sarahStory.title,
       objectives: text.objectives,
       method: locale.methods.find(entry => entry.id === route.data?.id)?.title,
       recommendations: locale.objectives.find(entry => entry.id === route.data?.id)?.title,
@@ -52,6 +52,7 @@ function App() {
     { page: 'objectives', detail: 'recommendations', href: '/objectives', label: text.objectives },
     { page: 'principles', detail: 'principle', href: principleUrl(), label: principles.title },
     { page: 'demo', href: '/demo', label: text.oscarStory },
+    { page: 'sarah', href: sarahUrl(), label: text.sarahStory.navigation },
   ];
   return <LocaleContext.Provider value={locale}>
     <a href="#main" className="skip">{text.skip}</a>
@@ -79,7 +80,7 @@ function Page() {
     case 'home': return <Home />;
     case 'library': return <Library />;
     case 'demo': return <Demo />;
-    case 'sara': return <Suspense fallback={<p role="status">{text.saraStory.loading}</p>}><SaraStory /></Suspense>;
+    case 'sarah': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><SarahStory /></Suspense>;
     case 'objectives': return <Objectives />;
     case 'principles': return <PrinciplesOverview />;
     case 'principle': return <PrincipleArticle article={principles.articles.find(article => article.id === route.data.id)} />;
@@ -125,9 +126,9 @@ function Home() {
       <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
-    <a className="demo-entry" href={saraUrl()} title={text.saraStory.action} data-category="Define functions">
-      <SaraEntrySketch />
-      <span className="demo-entry-copy"><strong>{text.saraStory.entry}</strong><span>{text.saraStory.description}</span></span>
+    <a className="demo-entry" href={sarahUrl()} title={text.sarahStory.action} data-category="Define functions">
+      <SarahEntrySketch />
+      <span className="demo-entry-copy"><strong>{text.sarahStory.entry}</strong><span>{text.sarahStory.description}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
     <section id="about" className="about-section" aria-labelledby="about-title">

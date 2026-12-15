@@ -5,6 +5,7 @@ import BikeCarrierSketch from './BikeCarrierSketch.jsx';
 import TechnicalSketch from './TechnicalSketch.jsx';
 import MethodDiagram from './MethodDiagram.jsx';
 import Oscar from './Oscar.jsx';
+import PresentationDownload from './PresentationDownload.jsx';
 import { RelatedPrinciple } from './Principles.jsx';
 
 function ProjectPhases({ phases, active, label }) {
@@ -46,32 +47,6 @@ function DemoExhibit({ diagram, id }) {
   return diagram.type === 'table' ? <details className="demo-exhibit">
     <summary>{diagram.title}</summary>{exhibit}
   </details> : exhibit;
-}
-
-function PresentationDownload({ locale }) {
-  const { download, preparing, error } = locale.demo.presentation;
-  const [status, setStatus] = useState('idle');
-
-  async function exportPdf() {
-    setStatus('preparing');
-    try {
-      const { downloadOscarPdf } = await import('../presentationPdf.jsx');
-      await downloadOscarPdf(locale);
-      setStatus('idle');
-    } catch {
-      setStatus('error');
-    }
-  }
-
-  return <>
-    <button className="button secondary demo-pdf-download" type="button" onClick={exportPdf} disabled={status === 'preparing'} aria-busy={status === 'preparing'}>
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
-      </svg>
-      {status === 'preparing' ? preparing : download}
-    </button>
-    {status === 'error' && <p role="alert">{error}</p>}
-  </>;
 }
 
 export default function Demo() {

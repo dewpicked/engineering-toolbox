@@ -9,7 +9,7 @@ const expressions = {
   decide: [2, 'M68 81q5-5 10 0m24 0q5-5 10 0', 'M82 100q11 9 21-1'],
 };
 
-export function SaraPortrait({ pose = 'welcome', opening = false }) {
+export function SarahPortrait({ pose = 'welcome', opening = false }) {
   const [tilt, eyes, smile] = expressions[pose];
   const notebook = ['compare', 'sketch', 'decide'].includes(pose);
   return <svg className={'oscar-portrait' + (opening ? ' oscar-opening' : '')} viewBox="0 0 180 202" aria-hidden="true" focusable="false">
@@ -68,7 +68,7 @@ const frames = {
 
 export function TrolleyDrawing({ family = 'A', folded = false, compact = false }) {
   const wheels = folded ? [61, 110] : [58, 123];
-  return <svg className={compact ? undefined : 'sara-trolley'} viewBox={folded ? '30 99 125 71' : '28 23 130 147'} width="130" height={folded ? 71 : 147} aria-hidden="true" focusable="false"
+  return <svg className={compact ? undefined : 'sarah-trolley'} viewBox={folded ? '30 99 125 71' : '28 23 130 147'} width="130" height={folded ? 71 : 147} aria-hidden="true" focusable="false"
     stroke="#34464b" strokeWidth={compact ? 3 : 1.65} fill="none" strokeLinecap="round" strokeLinejoin="round">
     <path d="M34 163h115m-113 4 5-4m6 4 5-4m6 4 5-4m50 4 5-4m6 4 5-4" stroke="#88989a" strokeWidth=".85" />
     {!compact && <path d="M45 151h92m-79 9v-21m65 21v-21" stroke="#88989a" strokeWidth=".8" strokeDasharray="3 4" />}
@@ -93,8 +93,8 @@ export function TrolleyDrawing({ family = 'A', folded = false, compact = false }
   </svg>;
 }
 
-export function SaraEntrySketch() {
-  return <span className="sketch-tile demo-entry-sketch sara-entry-sketch" aria-hidden="true">
-    <SaraPortrait /><TrolleyDrawing compact />
+export function SarahEntrySketch() {
+  return <span className="sketch-tile demo-entry-sketch sarah-entry-sketch" aria-hidden="true">
+    <SarahPortrait /><TrolleyDrawing compact />
   </span>;
 }

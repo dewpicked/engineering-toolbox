@@ -1,0 +1,60 @@
+.sarah-case .sarah-chapter-numbers li { padding: 0; }
+.sarah-chapter-overview { margin-bottom: .65rem; }
+.sarah-chapter-overview summary { cursor: pointer; color: var(--blue); font-weight: 700; min-height: 32px; }
+.sarah-chapter-overview ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .3rem .85rem; padding-bottom: .55rem; }
+.sarah-chapter-overview a { display: block; padding-block: .28rem; color: var(--blue); }
+.sarah-chapter-overview a[aria-current] { text-decoration: underline; font-weight: 700; }
+.sarah-case .demo-phases a {
+  display: grid;
+  place-items: center;
+  min-width: 35px;
+  min-height: 36px;
+  padding-inline: .35rem;
+}
+.sarah-case .demo-orientation { color: var(--muted); }
+.sarah-case .demo-bookend { margin-top: .65rem; }
+.sarah-answers, .sarah-exhibits, .sarah-output { margin-top: 1rem; }
+.sarah-answers > section + section { margin-top: .75rem; }
+.sarah-region-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.sarah-figure { margin: 0; max-width: 100%; }
+.sarah-figure h4 { margin: 0 0 .45rem; }
+.sarah-chart {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-inline: auto;
+  font-size: 13px;
+  fill: var(--blue);
+}
+.sarah-map > .sarah-figure { max-width: 36rem; }
+.sarah-map > :not(:first-child) { margin-top: .55rem; }
+.sarah-table .diagram-table :is(th, td) { min-width: 6rem; }
+.sarah-table .diagram-table td { min-width: min(9rem, 40vw); }
+.sarah-case .demo-concept { margin-top: 0; }
+.sarah-mechanism {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: .45rem;
+  margin-block: .4rem;
+  text-align: center;
+  font-size: .79rem;
+  color: var(--muted);
+}
+.sarah-mechanism .sarah-trolley { display: block; width: min(100%, 138px); height: 105px; margin-inline: auto; }
+.sarah-family figcaption { color: var(--muted); font-size: .85rem; }
+.sarah-outcomes { display: grid; gap: .5rem; }
+.sarah-outcomes > div { border-top: 1px solid var(--line); padding-top: .45rem; }
+.sarah-outcomes dt { color: var(--blue); font-weight: 700; }
+.sarah-outcomes dd { color: var(--muted); }
+.sarah-practice { margin-top: .95rem; }
+.sarah-case .related-method ul, .sarah-references ul { display: grid; gap: .35rem; margin-block: .35rem; }
+.sarah-references a { color: var(--blue); text-decoration: underline; }
+@media (max-width: 620px) {
+  .sarah-region-grid { grid-template-columns: minmax(0, 1fr); }
+}

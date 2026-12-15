@@ -1,4 +1,4 @@
-import data from '../content/sara-case.json' with { type: 'json' };
+import data from '../content/sarah-case.json' with { type: 'json' };
 
 export const trolley = data;
 const { requirements: limits, model, families, supply, trials } = data;

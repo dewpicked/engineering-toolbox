@@ -90,7 +90,7 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 @media (max-width: 850px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 835px) {
+@media (max-width: 940px) {
   .header-layout { grid-template-columns: 1fr auto; gap: 4px 12px; padding-block: 8px 5px; }
   .header-layout .language-select { grid-area: 1 / 2; min-height: 44px; }
   .main-nav { grid-column: 1 / -1; justify-content: flex-start; }
@@ -529,9 +529,9 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .bike-carrier-sketch { display: block; width: min(100%, 250px); height: auto; color: var(--sketch-ink); }
 .demo-entry .demo-entry-sketch { width: 108px; height: 54px; }
 .demo-entry-sketch .bike-carrier-sketch { width: 98px; }
-.demo-entry .sara-entry-sketch { display: flex; justify-content: center; gap: 1px; }
-.sara-entry-sketch .oscar-portrait { width: 43%; height: auto; }
-.sara-entry-sketch > svg:last-child { width: 38%; height: 45px; }
+.demo-entry .sarah-entry-sketch { display: flex; justify-content: center; gap: 1px; }
+.sarah-entry-sketch .oscar-portrait { width: 43%; height: auto; }
+.sarah-entry-sketch > svg:last-child { width: 38%; height: 45px; }
 .demo-explanation { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .demo-explanation > div { flex: 1 1 16rem; }
 .demo-worked > .bike-carrier-sketch { margin: .35rem auto; }

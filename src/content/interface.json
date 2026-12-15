@@ -4,14 +4,15 @@
     "navigation": "Main navigation",
     "oscarStory": "Oscar’s Story",
     "language": "Language",
-    "saraStory": {
-      "entry": "Meet Set-Based Sara",
-      "title": "The Adventures of Set-Based Sara",
+    "sarahStory": {
+      "entry": "Meet Set-Based Sarah",
+      "title": "The Adventures of Set-Based Sarah",
       "caseTitle": "The Folding Trolley Challenge",
       "subtitle": "Explore broadly. Learn deliberately. Commit with confidence.",
-      "description": "Follow Sara as she explores competing solutions, discovers technical trade-offs and narrows the design space through evidence.",
-      "action": "Explore Sara’s story",
-      "loading": "Loading Sara’s story…"
+      "description": "Follow Sarah as she explores competing solutions, discovers technical trade-offs and narrows the design space through evidence.",
+      "action": "Explore Sarah’s story",
+      "loading": "Loading Sarah’s story…",
+      "navigation": "Sarah’s Story"
     },
     "carrierSketch": {
       "force": "Loading force",
@@ -84,7 +85,7 @@
     "backResults": "Back to library results",
     "backRecommendations": "Back to recommendations",
     "backDemo": "Back to demo",
-    "backSara": "Back to Sara’s story",
+    "backSarah": "Back to Sarah’s story",
     "promptInputs": "Replace these placeholders before sending the prompt",
     "promptPreview": "View prompt and fill-ins"
   },
@@ -93,14 +94,15 @@
     "navigation": "Huvudnavigation",
     "oscarStory": "Oscars berättelse",
     "language": "Språk",
-    "saraStory": {
-      "entry": "Möt mängdbaserade Sara",
-      "title": "Mängdbaserade Saras äventyr",
+    "sarahStory": {
+      "entry": "Möt Set-Based Sarah",
+      "title": "Set-Based Sarahs äventyr",
       "caseTitle": "Utmaningen med den hopfällbara transportvagnen",
-      "subtitle": "Utforska brett. Lär med avsikt. Välj med underlag.",
-      "description": "Följ Sara när hon utforskar konkurrerande lösningar, upptäcker tekniska avvägningar och avgränsar lösningsrymden steg för steg.",
-      "action": "Utforska Saras berättelse",
-      "loading": "Läser in Saras berättelse…"
+      "subtitle": "Undersök flera alternativ. Ta fram underlag. Välj när du vet tillräckligt.",
+      "description": "Följ Sarah när hon prövar olika lösningsprinciper, reder ut tekniska avvägningar och steg för steg avgränsar lösningsrymden.",
+      "action": "Läs Sarahs berättelse",
+      "loading": "Läser in Sarahs berättelse…",
+      "navigation": "Sarahs berättelse"
     },
     "carrierSketch": {
       "force": "Lastkraft",
@@ -179,7 +181,7 @@
     "backResults": "Tillbaka till biblioteksresultaten",
     "backRecommendations": "Tillbaka till metodförslagen",
     "backDemo": "Tillbaka till demon",
-    "backSara": "Tillbaka till Saras berättelse",
+    "backSarah": "Tillbaka till Sarahs berättelse",
     "promptInputs": "Ersätt de här platshållarna innan du skickar instruktionen",
     "promptPreview": "Visa instruktion och platshållare"
   }

@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { methodContext, methodUrl, principleUrl, resolveRoute, saraUrl } from '../src/catalog.js';
+import { methodContext, methodUrl, principleUrl, resolveRoute, sarahUrl } from '../src/catalog.js';
 import { getLocale } from '../src/locales.js';
-import { aEnvelope, trolley, compatibleTrack, foldedWidth, obstacleForce, tipAngle } from '../src/sara/case.js';
-import en from '../src/content/sara.json' with { type: 'json' };
-import sv from '../src/content/sv/sara.json' with { type: 'json' };
-import { caseText } from '../src/sara/format.js';
+import { aEnvelope, trolley, compatibleTrack, foldedWidth, obstacleForce, tipAngle } from '../src/sarah/case.js';
+import en from '../src/content/sarah.json' with { type: 'json' };
+import sv from '../src/content/sv/sarah.json' with { type: 'json' };
+import { caseText } from '../src/sarah/format.js';
 
-test('Sara has ten shareable chapters and complete matching translations', () => {
-  assert.equal(resolveRoute(saraUrl()).page, 'sara');
+test('Sarah has ten shareable chapters and complete matching translations', () => {
+  assert.equal(resolveRoute(sarahUrl()).page, 'sarah');
+  assert.equal(resolveRoute('/sara').page, 'sarah');
+  assert.deepEqual(methodContext('?from=%2Fsara%3Fchapter%3Dintersection'),
+    { href: '/sara?chapter=intersection', label: 'backSarah' });
   assert.equal(resolveRoute('/demo').page, 'demo');
   assert.equal(en.chapters.length, 10);
   assert.deepEqual(sv.chapters.map(({ id }) => id), en.chapters.map(({ id }) => id));
@@ -16,15 +19,16 @@ test('Sara has ten shareable chapters and complete matching translations', () =>
   assert.equal(new Set(en.chapters.map(({ pose }) => pose)).size, 8);
   for (const language of ['en', 'sv']) {
     const { principles, text } = getLocale(language);
-    const sara = language === 'sv' ? sv : en;
+    const sarah = language === 'sv' ? sv : en;
     const format = caseText(language);
-    const content = [...sara.chapters.flatMap(x => x.answers), ...Object.values(sara.tables).flat(2), ...Object.values(sara.figure).flat()];
+    const content = [...sarah.chapters.flatMap(x => x.answers), ...Object.values(sarah.tables).flat(2), ...Object.values(sarah.figure).flat()];
     assert.ok(content.every(value => !/\{\w+\}/.test(format(value))));
-    assert.ok(text.backSara);
-    for (const chapter of sara.chapters) {
-      const url = saraUrl(chapter.id);
+    assert.ok(text.backSarah);
+    assert.ok(text.sarahStory.navigation.includes('Sarah'));
+    for (const chapter of sarah.chapters) {
+      const url = sarahUrl(chapter.id);
       assert.equal(new URL(url, 'https://example.test').searchParams.get('chapter'), chapter.id);
-      assert.deepEqual(methodContext('?from=' + encodeURIComponent(url)), { href: url, label: 'backSara' });
+      assert.deepEqual(methodContext('?from=' + encodeURIComponent(url)), { href: url, label: 'backSarah' });
       assert.equal(chapter.answers.length, 5);
       assert.ok(chapter.answers.every(Boolean));
       for (const id of chapter.links) {

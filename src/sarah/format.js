@@ -1,5 +1,13 @@
 import { aEnvelope, trolley, foldedWidth, compatibleTrack } from './case.js';
 
+export function intersectionRows(language) {
+  const number = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+  return aEnvelope.compatibleSizes.map(size => {
+    const [low, high] = compatibleTrack(size);
+    return [String(size), number.format(Math.ceil(low * 10) / 10) + '–' + number.format(Math.floor(high * 10) / 10)];
+  });
+}
+
 export function caseText(language) {
   const { requirements: r, model, families, supply, trials, commitment } = trolley;
   const [a, alternate] = aEnvelope.screenedPairs;

@@ -1,7 +1,7 @@
 {
   "intro": {
     "heading": "Meet the engineer",
-    "bio": "Sara is a mechanical product development engineer at a service equipment manufacturer. She likes getting a relationship to make sense and gets even more interested when it doesn’t.",
+    "bio": "Sarah is a mechanical product development engineer at a service equipment manufacturer. She likes getting a relationship to make sense and gets even more interested when it doesn’t.",
     "brief": "We need a lightweight aluminium trolley with a folding frame, large wheels and a telescopic handle.",
     "note": "Fictional teaching case. Requirements and targets are assumed. The analysis is simplified and every trial result is simulated."
   },
@@ -11,7 +11,7 @@
     "How can we find out?",
     "How has the design space changed?",
     "What is our next question?",
-    "Sara’s Design Space Map",
+    "Sarah’s Design Space Map",
     "Chapter",
     "Jump to a chapter",
     "Previous",
@@ -294,11 +294,11 @@
         "set-based-design"
       ],
       "title": "Why choose already?",
-      "scene": "“Can we start CAD on the aluminium frame this afternoon?” Jonas asks. Sara sketches a hinge, a sliding rail and a folding deck. She is curious about which one will fail her favourite idea first.",
+      "scene": "“Can we start CAD on the aluminium frame this afternoon?” Jonas asks. Sarah sketches a hinge, a sliding rail and a folding deck. She is curious about which one will fail her favourite idea first.",
       "answers": [
         "Mobile service technicians need to move tools, equipment and spares from the van to the job. The brief already asks for aluminium, a folding frame, large wheels and a telescopic handle. Those are proposed means. The outcome is convenient transport with credible load capacity, stability, handling, storage and cost.",
         "What would we lose by specifying one frame before we understand how wheel size, balance and storage interact?",
-        "In point-based development, the team selects an initial design and revises it when it encounters a problem. That can work well for a familiar, low-uncertainty job. For this trolley Sara keeps families open and plans to learn which parts of each family can work. “First, let’s find out which concepts are actually possible.”",
+        "In point-based development, the team selects an initial design and revises it when it encounters a problem. That can work well for a familiar, low-uncertainty job. For this trolley Sarah keeps families open and plans to learn which parts of each family can work. “First, let’s find out which concepts are actually possible.”",
         "The aluminium frame remains a candidate. Material, linkage, wheel size and handle geometry are still open.",
         "What must any acceptable trolley actually do?"
       ]
@@ -319,7 +319,7 @@
       "answers": [
         "The need and the proposed means are separate. OCMF sorts lower trolley mass and cost as objectives, the van opening as a constraint, moving and supporting payload as functions, and aluminium and a telescopic handle as means.",
         "Which values are provisional gates for this project, and which only help compare viable options?",
-        "Sara records each boundary with a verification context. The handling force is a horizontal pull at axle height against a square sill under the specified axle load. Lateral stability is a separate, static centred-load tilt check. The folded envelope includes wheels and guards. Lower mass and factory cost are objectives. Structural proof, safe retention and durability still need separate verification.",
+        "Sarah records each boundary with a verification context. The handling force is a horizontal pull at axle height against a square sill under the specified axle load. Lateral stability is a separate, static centred-load tilt check. The folded envelope includes wheels and guards. Lower mass and factory cost are objectives. Structural proof, safe retention and durability still need separate verification.",
         "The criteria bound the design space. They leave the trolley’s wheel diameter, wheel track, tube section and handle geometry open.",
         "Which different architectures could deliver the same functions?"
       ]
@@ -334,7 +334,7 @@
       ],
       "links": [],
       "title": "Map the design space",
-      "scene": "Sara puts four folded sketches on the wall. “Four families,” she says, “and so far precisely zero finished trolleys.”",
+      "scene": "Sarah puts four folded sketches on the wall. “Four families,” she says, “and so far precisely zero finished trolleys.”",
       "answers": [
         "Every family needs to carry equipment and close into the same storage bay. A family groups mechanisms with a common architecture. A single design point would fix one set of dimensions, material and geometry within it.",
         "Which ranges are worth investigating, and where have we learned nothing yet?",
@@ -353,7 +353,7 @@
       ],
       "links": [],
       "title": "Discover the technical relationships",
-      "scene": "“A bigger wheel is free,” says Jonas. Sara holds the sketch against the outline of the van bay. “It would be, if we could park half a wheel outside.”",
+      "scene": "“A bigger wheel is free,” says Jonas. Sarah holds the sketch against the outline of the van bay. “It would be, if we could park half a wheel outside.”",
       "answers": [
         "A larger wheel can climb a sill more easily. It also occupies more vertical space when the assumed folding geometry is held fixed. A wider track improves static lateral stability and uses up folded width.",
         "How large are these effects, and which limits help target the experiments?",
@@ -373,7 +373,7 @@
         "concurrent-engineering"
       ],
       "title": "Work concurrently",
-      "scene": "Sara sends the common drawing datum with the ranges. “Please send me a boundary, and tell me what would make it move.”",
+      "scene": "Sarah sends the common drawing datum with the ranges. “Please send me a boundary, and tell me what would make it move.”",
       "answers": [
         "The team now uses diameter d and centre-to-centre track t on the same loaded, fixed-axle version of A. For this architecture the deployed and stowed track are equal.",
         "What can each team establish now, and what should it leave open?",
@@ -393,12 +393,12 @@
         "set-based-design"
       ],
       "title": "Integrate by intersection",
-      "scene": "Procurement likes the largest wheel in stock. Assembly likes the widest jig setting. Sara overlays the drawings. Neither preference can settle the complete product.",
+      "scene": "Procurement likes the largest wheel in stock. Assembly likes the widest jig setting. Sarah overlays the drawings. Neither preference can settle the complete product.",
       "answers": [
         "Usability supplies a lower wheel diameter from force and lower track from stability. Packaging caps folded height and couples track to tyre width. The supplier offers discrete wheel sizes and manufacturing limits the jig track.",
         "What remains after applying all three regions to the same fixed-axle A configuration?",
         "For this catalogue series, nominal tyre width grows by {wheelSlope} mm per mm of diameter from {wheelDatumWidth} mm at {wheelDatumDiameter} mm. Folded width is t + tyre width + {guard} mm for the two guards together. At {exampleD} mm wheel diameter, the {exampleT} mm track is inside the jig range and meets the static stability screen, but the pair folds to {blockedWidth} mm and misses R02. Plot each discipline on the same axes and keep only their shared region and the stock lines that cross it.",
-        "Compatible stock sizes in the analytical overlap are {compatibleSizes} mm. B’s original folding stack has no overlap with the handling screen. Sara asks whether the wheel bracket can nest inside the folded rails. She changes the architecture detail, not the storage or stability gate.",
+        "Compatible stock sizes in the analytical overlap are {compatibleSizes} mm. B’s original folding stack has no overlap with the handling screen. Sarah asks whether the wheel bracket can nest inside the folded rails. She changes the architecture detail, not the storage or stability gate.",
         "Which parts of this calculated overlap survive inexpensive physical checks?"
       ]
     },
@@ -414,7 +414,7 @@
         "killer-experiments"
       ],
       "title": "Investigate what we don’t know",
-      "scene": "Sara borrows a force gauge and a scrap threshold. She asks to spend one afternoon finding out where the model is optimistic.",
+      "scene": "Sarah borrows a force gauge and a scrap threshold. She asks to spend one afternoon finding out where the model is optimistic.",
       "answers": [
         "The intersection is conditional on ideal force, static balance and nominal packaging. The original B package has empty overlap, but a recessed bracket may change that. D has an unresolved folded width.",
         "Which tests could remove an entire region or reopen a previously excluded arrangement?",
@@ -432,7 +432,7 @@
       ],
       "links": [],
       "title": "Narrow the design space",
-      "scene": "At the review Sara circles the word “unresolved”. “Red ink is cheaper than a test,” she says, “but it does not do the same job.”",
+      "scene": "At the review Sarah circles the word “unresolved”. “Red ink is cheaper than a test,” she says, “but it does not do the same job.”",
       "answers": [
         "The team has two screened A pairs, an improved B packaging configuration, one screened C point and a geometric lower bound on D’s investigated architecture.",
         "What does each result let us remove, retain or reopen?",
@@ -452,11 +452,11 @@
         "pugh-matrix"
       ],
       "title": "When do we commit?",
-      "scene": "“So which trolley are we developing?” asks the product manager. This time Sara flips to a drawing rather than reaching for another notebook.",
+      "scene": "“So which trolley are we developing?” asks the product manager. This time Sarah flips to a drawing rather than reaching for another notebook.",
       "answers": [
         "A and C each have evidence at screened points. B is unresolved and D as studied cannot fit. A meets current customer handling and packaging screens, can use familiar tooling and has a concept cost estimate nearer the objective.",
         "Is the evidence sufficient to fund A’s detailed development while retaining options at subsystem level?",
-        "Sara uses a short comparison of feasible candidates against A on handling, mass, estimated cost and production effort. C is slightly lighter at its screened point, but needs a dedicated panel process and exceeds the cost objective. A’s measured force is slightly lower. The comparison informs resourcing. It does not substitute for any mandatory gate or settle release compliance.",
+        "Sarah uses a short comparison of feasible candidates against A on handling, mass, estimated cost and production effort. C is slightly lighter at its screened point, but needs a dedicated panel process and exceeds the cost objective. A’s measured force is slightly lower. The comparison informs resourcing. It does not substitute for any mandatory gate or settle release compliance.",
         "Commit to the pivoting tubular architecture for detailed development. Start from {preferredD} mm wheels and {preferredT} mm track, with {alternateD} mm wheels and {alternateT} mm track as the other screened combination. Retain the compatible track relationship, candidate sections and joint alternatives. Freeze wheel supplier and exact geometry after tolerance, off-centre stability, handle ergonomics and lifecycle checks.",
         "What should the next project be able to learn even if it never builds this trolley?"
       ]
@@ -473,7 +473,7 @@
         "concurrent-engineering"
       ],
       "title": "Knowledge that survives the project",
-      "scene": "“We thought we needed to choose the right trolley,” Sara says. “We needed to understand which trolleys could work, why they could work, and where their limitations were.”",
+      "scene": "“We thought we needed to choose the right trolley,” Sarah says. “We needed to understand which trolleys could work, why they could work, and where their limitations were.”",
       "answers": [
         "The business has a justified architecture commitment and a record of how it got there. The results are conditional on this fictional project’s loading, configuration and storage assumptions.",
         "How do we keep the knowledge useful when the next van, payload or market is different?",
@@ -482,5 +482,66 @@
         "Start the next project by asking which assumptions still apply and which deserve a new test."
       ]
     }
-  ]
+  ],
+  "navigation": {
+    "journey": "Sarah’s development journey",
+    "overview": "Chapter overview",
+    "back": "Back to chapter overview",
+    "phases": [
+      "Boundaries",
+      "Exploration",
+      "Integration",
+      "Experiments",
+      "Commitment"
+    ]
+  },
+  "presentation": {
+    "titles": [
+      "One starting design or several families?",
+      "Mandatory boundaries and desired targets",
+      "Four ways to fold the trolley",
+      "A first map of parameter ranges",
+      "Two trade-offs shape the search",
+      "Share ranges in Concurrent Engineering",
+      "Three constraints in one coordinate system",
+      "Integrate by Intersection",
+      "Screening the tubular frame A",
+      "What the B, C and D trials reveal",
+      "What remains in the design space?",
+      "Commit to the architecture in stages",
+      "Knowledge for the next project",
+      "References and discussion"
+    ],
+    "discussion": "Discuss",
+    "model": "Simplified model",
+    "simulated": "Simulated trial results",
+    "next": "Next question",
+    "narrowing": "Only the marked points were tested. Larger wheels and a wider track can still conflict with the folded-width limit.",
+    "gates": "R01–R05 are provisional requirements. T01 and T02 are desired targets. Full verification remains open.",
+    "pair": "The pair that fails folded width",
+    "reuse": "Which decision would you revisit if the next service van had a wider storage bay?",
+    "experimentA": [
+      "At the same {preferredT} mm track, {smallSizes} mm fail R03. The two larger pairs clear the simulated first check of payload, storage, force and static lateral stability.",
+      "{earlyCycles} simulated fold cycles at the A reference pair without observed failure. R05 requires {cycles} cycles."
+    ],
+    "testHeader": [
+      "Wheel d / track t (mm)",
+      "Pull force (N)",
+      "R03 limit (N)"
+    ],
+    "tradeoff": "Larger wheels reduce sill force and consume folded height. Wider track raises the static tip angle and consumes folded width.",
+    "result": "Effect on the design space",
+    "questions": [
+      "When is a discipline’s nominal range too uncertain to use as a boundary?",
+      "What additional test could change the choice between A and C?",
+      "What would make the team revisit B?"
+    ],
+    "tradeoffResult": "Model bounds for A. Wheel diameter about {analyticalMin}–{aMax} mm, track at least about {minTrack} mm.",
+    "regionTitles": [
+      "Usability · R03 and R04",
+      "Packaging · R02",
+      "Jig and stock wheels"
+    ],
+    "regionNote": "All panels use the same fixed-axle A and the same scales. Vertical lines mark discrete stock sizes."
+  }
 }

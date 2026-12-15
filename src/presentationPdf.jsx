@@ -1,15 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import pdfMake from 'pdfmake/build/pdfmake.js';
-import fonts from 'pdfmake/build/vfs_fonts.js';
+import { createTrainingPdf } from './pdf/trainingPdf.js';
 import CarrierDrawing from './components/CarrierDrawing.jsx';
-import mono from './pdf/SourceCodePro-Regular.ttf?inline';
 import Oscar from './components/Oscar.jsx';
 import PrincipleDiagram from './components/PrincipleDiagram.jsx';
-import { buildOscarPresentation, oscarPdfFilename, trainingMono } from './presentation.js';
-
-pdfMake.addVirtualFileSystem(fonts);
-pdfMake.addVirtualFileSystem({ [trainingMono]: mono.split(',')[1] });
-pdfMake.addFonts({ TrainingMono: { normal: trainingMono } });
+import { buildOscarPresentation, oscarPdfFilename } from './presentation.js';
 
 const art = {
   oscar: pose => renderToStaticMarkup(<Oscar pose={pose} />),
@@ -20,7 +14,7 @@ const art = {
 };
 
 export function createOscarPdf(locale) {
-  return pdfMake.createPdf(buildOscarPresentation(locale, art));
+  return createTrainingPdf(buildOscarPresentation(locale, art));
 }
 
 export function downloadOscarPdf(locale) {

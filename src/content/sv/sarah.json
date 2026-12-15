@@ -1,0 +1,547 @@
+{
+  "intro": {
+    "heading": "Möt konstruktören",
+    "bio": "Sarah är mekanikkonstruktör hos en tillverkare av serviceutrustning. Hon gillar när sambanden går ihop och blir ännu mer nyfiken när de inte gör det.",
+    "brief": "Vi behöver en lätt aluminiumvagn med hopfällbar ram, stora hjul och teleskophandtag.",
+    "note": "Fiktivt utbildningsfall med antagna krav och mål, förenklade beräkningar och simulerade provresultat."
+  },
+  "ui": [
+    "Vad vet vi hittills?",
+    "Vad behöver vi ta reda på?",
+    "Hur kan vi ta reda på det?",
+    "Vad har ändrats i lösningsrymden?",
+    "Vad undersöker vi härnäst?",
+    "Sarahs Design Space Map",
+    "Kapitel",
+    "Hoppa till ett kapitel",
+    "Föregående",
+    "Nästa",
+    "Fördjupning",
+    "Metodgrund och referenser",
+    "Undersökta kombinationer",
+    "Alternativ i modellen",
+    "Uteslutet i angivet område",
+    "Vald arkitektur",
+    "Oklart eller ännu ej undersökt",
+    "Genomförbar under provade villkor",
+    "Utreds inte vidare",
+    "Fiktivt underlag"
+  ],
+  "principles": [
+    "Kartlägg lösningsrymden",
+    "Integrate by Intersection",
+    "Pröva genomförbarheten innan du låser ett val"
+  ],
+  "referenceIntro": "Berättelsen tillämpar tre principer från litteraturen om Set-Based Concurrent Engineering. Vagnfallet, beräkningsmodellerna och provresultaten är framtagna för Engineering Toolbox.",
+  "families": [
+    [
+      "Vikbar rörram",
+      "Ledade rör fälls mot lastplanet. Teamet undersöker profiler av både stål och aluminium."
+    ],
+    [
+      "Teleskopram",
+      "Skenorna skjuts in i varandra. Överlapp och spel påverkar rörelse och styvhet."
+    ],
+    [
+      "Vikbar panelstruktur",
+      "De bärande panelerna fälls ihop längs en gångjärnslinje."
+    ],
+    [
+      "Saxmekanism",
+      "Korsade länkar fäller upp ramen och viker ihop den kring en gemensam led."
+    ]
+  ],
+  "figure": {
+    "initial": [
+      "Lösningsrymden före provning",
+      "Streckade konturer visar vilka hjuldiametrar och spårvidder teamet valt att undersöka. Områden utanför konturerna ingår inte i studien."
+    ],
+    "force": [
+      "Dragkraft över en tröskel",
+      "Horisontell kraft F (N)",
+      "Modellen antar ett stelt hjul, en {stepHeight} mm hög tröskel och {leadingLoad} N vertikal axellast. F = W√(2rh − h²)/(r − h), där W är axellasten, r hjulradien och h tröskelhöjden. R03 tillåter högst {force} N."
+    ],
+    "stability": [
+      "Statisk sidotippning",
+      "Tippvinkel θ (°)",
+      "Lasten är centrerad och tyngdpunkten ligger {cgHeight} mm över marken. θ = arctan(t/(2z)), där z är tyngdpunktshöjden. R04 kräver minst {tipAngle}°."
+    ],
+    "axes": [
+      "Hjuldiameter d (mm)",
+      "Spårvidd t (mm)"
+    ],
+    "intersection": [
+      "Gemensamt parameterområde för A",
+      "Användbarhet · R03 och R04",
+      "Förvaringsmått · R02",
+      "Tillverkning · fixtur och standardhjul",
+      "Gemensamt område enligt modellen",
+      "Diagrammen gäller samma utförande av A med fast axel och har samma skalor. Lodräta linjer markerar lagerförda hjuldiametrar. Krysset vid {exampleD}/{exampleT} mm visar en kombination som överskrider breddkravet.",
+      "Intervallen bygger på nominella mått och avrundas inåt. Provade kombinationer redovisas i nästa kapitel."
+    ],
+    "narrowed": [
+      "A efter prov och gallring",
+      "Fyllda punkter visar provade måttpar som klarade den första kontrollen. Kryssen visar de två provade hjulstorlekar som föll på kraftkravet. Det streckade området är modellens överlapp. Endast de markerade punkterna har provats."
+    ],
+    "trolley": [
+      "Utfälld",
+      "Hopfälld"
+    ]
+  },
+  "headers": {
+    "requirements": [
+      "ID",
+      "Gräns eller mål",
+      "Hur det bedöms"
+    ],
+    "initial": [
+      "Familj",
+      "Hjuldiameter d (mm)",
+      "Spårvidd t (mm)"
+    ],
+    "exchange": [
+      "Grupp",
+      "Vad gruppen delar",
+      "Återstår att undersöka"
+    ],
+    "trials": [
+      "Fråga och alternativ",
+      "Prov och godkänt kriterium",
+      "Simulerat utfall och följd"
+    ],
+    "archive": [
+      "Spara detta underlag",
+      "När behöver det omprövas?"
+    ],
+    "commitment": [
+      "Jämförelse vid provade punkter",
+      "A · referens",
+      "C · panel"
+    ],
+    "intersection": [
+      "Lagerhjul d (mm)",
+      "Spårvidd t inom modellens överlapp (mm)"
+    ]
+  },
+  "tables": {
+    "requirements": [
+      [
+        "R01",
+        "{payload} kg nyttolast",
+        "Kontrollera att vagnen bär den centrerade provlasten. Verifiera hållfasthet och lastsäkring separat."
+      ],
+      [
+        "R02",
+        "≤ {length} × {width} × {height} mm (L × B × H)",
+        "Mät hela den hopfällda vagnen, inklusive hjul och skydd."
+      ],
+      [
+        "R03",
+        "≤ {force} N dragkraft",
+        "Dra horisontellt i axelhöjd mot en {stepHeight} mm hög tröskel med {leadingLoad} N vertikal axellast."
+      ],
+      [
+        "R04",
+        "≥ {tipAngle}° statisk sidotippvinkel",
+        "Prova på tippbräda med centrerad nyttolast och tyngdpunkten {cgHeight} mm över marken."
+      ],
+      [
+        "R05",
+        "{cycles} fällcykler",
+        "Kontrollera att mekanismen fungerar, att den går fritt och att låset håller. Fullständig provning återstår."
+      ],
+      [
+        "T01",
+        "≤ {massTarget} kg egenvikt",
+        "Målvärde. Väg den kompletta vagnen."
+      ],
+      [
+        "T02",
+        "≤ {costTarget} € uppskattad tillverkningskostnad",
+        "Målvärde. Jämför processkalkyler vid samma antagna produktionsvolym."
+      ]
+    ],
+    "exchange": [
+      [
+        "Konstruktion",
+        "Fyrkantsrör på {sections} mm med {wall} mm godstjocklek i första urvalet",
+        "Förband, stöttålighet och utmattning"
+      ],
+      [
+        "Produktion",
+        "{jig} mm spårvidd i aktuell fixtur",
+        "Toleranser och montagetid"
+      ],
+      [
+        "Användbarhet och förvaring",
+        "Kraft R03, stabilitet R04 samt längd, bredd och höjd enligt R02",
+        "Användning i fält och last utanför mitten"
+      ],
+      [
+        "Inköp och leverantörer",
+        "Lagerförda hjul på {stock} mm samt nominella däckbredder",
+        "Leveranstoleranser, pris och möjliga alternativa leverantörer"
+      ]
+    ],
+    "trials": [
+      [
+        "A · dragkraft för olika hjulstorlekar",
+        "Dra i axelhöjd enligt R03. Högst {force} N. Använd {preferredT} mm spårvidd för hjulen {smallAndPreferred} mm.",
+        "{forceSeries}. {smallSizes} mm klarar inte R03 i det provade fallet."
+      ],
+      [
+        "A · sidostabilitet, last och förvaring",
+        "Prova {preferredD}/{preferredT} och {alternateD}/{alternateT} mm på tippbräda enligt R04, med {payload} kg ballast enligt R01 och i vikjigg enligt R02.",
+        "{aChecks}. Båda kombinationerna går vidare efter den första kontrollen."
+      ],
+      [
+        "A · tidigt fällprov",
+        "Fäll ihop och fäll upp referensutförandet upprepade gånger. Kontrollera kärvning och låsfel. R05 kräver {cycles} cykler.",
+        "{earlyCycles} simulerade cykler utan observerat fel. R05 återstår att verifiera."
+      ],
+      [
+        "B · infällt hjulfäste och glidskenor",
+        "Kontrollera R02 och R03 efter att fästet fällts in. Kör skenorna med torrt damm och titta efter kärvning.",
+        "{bTrial}. Förvaringsmåttet går att lösa med det infällda fästet. Skenorna behöver utredas vidare."
+      ],
+      [
+        "C · panel och gångjärn",
+        "Prova en kombination av hjuldiameter och spårvidd enligt R01–R04. Verktyg och långtidsprov ligger utanför den första kontrollen.",
+        "{cTrial}. Kombinationen klarar de provade villkoren."
+      ],
+      [
+        "D · hopfälld bredd för den symmetriska saxen",
+        "Måttsätt de två länksidorna och ledpaketet i vikjiggen. R02 tillåter högst {width} mm.",
+        "{linkHalf} + {linkHalf} + {jointStack} = {dWidth} mm. Redan minimibredden överskrider R02."
+      ]
+    ],
+    "archive": [
+      [
+        "Sambanden mellan hjuldiameter och dragkraft samt mellan spårvidd och stabilitet",
+        "Ny tröskel, annan axellast, tyngdpunkt eller lastplacering."
+      ],
+      [
+        "Kompatibla måttpar och minimibredden som uteslöt D",
+        "Ny bil, hjulserie, fällgeometri eller ledarkitektur."
+      ],
+      [
+        "Infällt B-fäste och observerad kärvning",
+        "Ny skenkonstruktion, annan tätning eller annan mängd smuts i drift."
+      ],
+      [
+        "C klarade gallringen men utreds inte vidare",
+        "Ny volym, annan panelprocess eller tillgängliga verktyg."
+      ],
+      [
+        "Öppna prov för A",
+        "R05, transportlås, hållfasthet, dynamisk stabilitet, ergonomi och toleranser före frisläppning."
+      ]
+    ],
+    "commitment": [
+      [
+        "Dragkraft enligt R03",
+        "{aForce} N",
+        "{cForce} N"
+      ],
+      [
+        "Vagnens massa T01",
+        "{aMass} kg",
+        "{cMass} kg"
+      ],
+      [
+        "Kalkyl T02",
+        "{aCost} €",
+        "{cCost} €"
+      ],
+      [
+        "Tillverkning",
+        "Befintlig rörfixtur",
+        "Eget panelverktyg"
+      ]
+    ]
+  },
+  "outcomes": [
+    [
+      "A",
+      "screened",
+      "Underlaget stödjer de provade måttparen {preferredD}/{preferredT} och {alternateD}/{alternateT} mm. Mellanliggande kombinationer återstår att verifiera."
+    ],
+    [
+      "B",
+      "unknown",
+      "Det infällda fästet kan ge rätt förvaringsmått. Kärvning i skenorna gör funktionen osäker."
+    ],
+    [
+      "C",
+      "paused",
+      "Den provade kombinationen klarar första kontrollen. Panelverktyg och fortsatt provning konkurrerar om projektets resurser."
+    ],
+    [
+      "D",
+      "excluded",
+      "Den undersökta symmetriska saxen blir minst {dWidth} mm bred. R02 tillåter högst {width} mm."
+    ]
+  ],
+  "chapters": [
+    {
+      "id": "why-choose",
+      "pose": "welcome",
+      "phase": 0,
+      "visuals": [
+        "comparison"
+      ],
+      "links": [
+        "set-based-design"
+      ],
+      "title": "Varför låsa ett val redan nu?",
+      "scene": "”Kan vi börja med CAD-modellen för aluminiumramen i eftermiddag?” frågar Jonas. Sarah skissar ett gångjärn, en glidskena och ett vikbart lastplan. Hon undrar vilken skiss som först får henne att ompröva sin favorit.",
+      "answers": [
+        "Servicepersonal på fältet behöver få med sig verktyg, utrustning och reservdelar från servicebilen till arbetsplatsen. Aluminium, vikbar ram, stora hjul och teleskophandtag är förslag på hur vagnen kan utformas. Uppgiften är att göra transporten smidig och samtidigt få ihop lastkapacitet, stabilitet, hantering, förvaring och kostnad.",
+        "Vad riskerar vi att missa om vi väljer ram innan vi förstått hur hjulstorlek, stabilitet och förvaringsmått påverkar varandra?",
+        "Med Point-Based Design utgår teamet från en lösning och ändrar den när problem uppstår. Det kan fungera väl för en känd uppgift med liten osäkerhet. Sarah arbetar här enligt Set-Based Design och undersöker flera alternativa lösningsprinciper innan hon låser konstruktionen. ”Först tar vi reda på vilka lösningar som faktiskt är möjliga.”",
+        "Aluminiumramen finns kvar som ett alternativ. Material, mekanism, hjulstorlek och handtagsgeometri är fortfarande öppna.",
+        "Vad måste varje godtagbar vagn klara?"
+      ]
+    },
+    {
+      "id": "boundaries",
+      "pose": "think",
+      "phase": 0,
+      "visuals": [
+        "requirements"
+      ],
+      "links": [
+        "ocmf-classification",
+        "requirements-development"
+      ],
+      "title": "Sätt gränserna för vagnen",
+      "scene": "Vid servicebilen pekar en tekniker på förvaringsfacket. ”Den där öppningen är det enda i uppdraget som vägrar förhandla.”",
+      "answers": [
+        "Med OCMF Classification sorterar Sarah uppdragets innehåll i fyra kategorier. Lägre massa och kostnad är mål. Bilens öppning begränsar måtten. Att bära och förflytta lasten är funktioner. Aluminium och teleskophandtag är möjliga medel.",
+        "Vilka gränser måste alla alternativ klara, och vilka mål hjälper oss att jämföra dem?",
+        "Sarah anger hur varje krav ska verifieras. Dragkraften mäts horisontellt i axelhöjd mot en tröskel med rät kant och vid angiven axellast. Sidostabiliteten provas statiskt med centrerad last. Förvaringsmåtten omfattar hjul och skydd. Lägre massa och kostnad är önskade mål. Hållfasthet, lastsäkring och livslängd behöver verifieras separat.",
+        "Kraven sätter gränserna. Hjuldiameter, spårvidd, rörprofil och handtagsgeometri kan fortfarande variera.",
+        "Vilka arkitekturer skulle kunna uppfylla samma funktioner?"
+      ]
+    },
+    {
+      "id": "map-the-space",
+      "pose": "compare",
+      "phase": 1,
+      "visuals": [
+        "families",
+        "initial"
+      ],
+      "links": [],
+      "title": "Kartlägg lösningsrymden",
+      "scene": "Sarah sätter upp fyra skisser av hopfällda vagnar. ”Fyra familjer”, säger hon. ”Och hittills exakt noll färdiga vagnar.”",
+      "answers": [
+        "Varje familj ska bära utrustningen och rymmas i samma förvaringsfack. Inom samma familj delar lösningarna grundarkitektur. En punkt i lösningsrymden motsvarar en bestämd kombination av mått, material och geometri.",
+        "Vilka intervall är värda att undersöka, och var saknar vi helt underlag?",
+        "Teamet skissar ledade rör, teleskopskenor, vikbara bärande paneler och korslagda länkar. Sarahs Design Space Map visar de intervall för hjuldiameter och spårvidd som undersöks först. Rörprofil och ledplacering i A, överlapp och spel i B, material och gångjärnslinje i C samt länkarnas längd och leder i D är fortfarande öppna.",
+        "Kartan visar vad teamet ska undersöka. Vilka kombinationer som fungerar återstår att fastställa.",
+        "Vilka samband kan hjälpa oss att utesluta kombinationer innan vi bygger dem?"
+      ]
+    },
+    {
+      "id": "trade-offs",
+      "pose": "sketch",
+      "phase": 1,
+      "visuals": [
+        "force",
+        "stability"
+      ],
+      "links": [],
+      "title": "Se vilka trade-offs som styr",
+      "scene": "”Ett större hjul kostar oss inget”, säger Jonas. Sarah håller skissen mot konturen av facket. ”Om vi ställer halva hjulet utanför bilen, kanske.”",
+      "answers": [
+        "Större hjul gör det lättare att passera en tröskel. Med samma fällgeometri kräver de också mer höjd. Större spårvidd förbättrar den statiska sidostabiliteten och tar samtidigt mer plats på bredden. Sådana avvägningar mellan två egenskaper är det vi här menar med en trade-off.",
+        "Hur stora är effekterna, och vilka gränser bör vi prova först?",
+        "Beräkna momenten kring tröskelkanten när hjulet först tar i. Den horisontella dragkraftens hävarm är r − h och den vertikala axellastens hävarm är √(2rh − h²). Här är r hjulradien och h tröskelhöjden. För en stel vagn med centrerad last ges tan θ vid statisk tippning av halva spårvidden delad med den gemensamma tyngdpunktshöjden. Modellerna bortser från stötar, däckdeformation, glidning, sned last och användarens arbetssätt.",
+        "Kraftmodellen ger cirka {analyticalMin} mm som nedre hjuldiameter för A. R02 sätter en övre gräns på {aMax} mm. Den statiska stabilitetsmodellen ger cirka {minTrack} mm som nedre spårvidd. Teamet använder gränserna för att välja provpunkter.",
+        "Kan grupperna beskriva sitt underlag i samma variabler innan ramen låses?"
+      ]
+    },
+    {
+      "id": "work-concurrently",
+      "pose": "discuss",
+      "phase": 2,
+      "visuals": [
+        "exchange"
+      ],
+      "links": [
+        "concurrent-engineering"
+      ],
+      "title": "Dela intervall i Concurrent Engineering",
+      "scene": "Sarah skickar ritningen med gemensamma referensmått. ”Skicka en gräns och säg vad som skulle kunna flytta den.”",
+      "answers": [
+        "Alla utgår från samma lastade vagn A med fast axel. Hjuldiametern betecknas d och spårvidden t mäts mellan hjulens centrumplan. Spårvidden är densamma utfälld och hopfälld.",
+        "Vad kan varje grupp avgöra nu, och vad behöver fortsätta vara öppet?",
+        "I Concurrent Engineering arbetar grupperna parallellt och delar sitt underlag innan någon låser ett beroende beslut. Användbarhetsgruppen anger nedre gränser enligt R03 och R04. Konstruktion undersöker fyrkantsrör på {sections} mm med {wall} mm godstjocklek för den antagna lastvägen. Förband och utmattning återstår. Produktionen kan fixturera spårvidder på {jig} mm. Inköp delar katalogdiametrar, nominella däckbredder och två leverantörsalternativ för standardprofiler. Inbyggnadsansvarig anger hela förvaringsutrymmet inklusive skydd. Varje intervall får en ansvarig, tydliga antaganden och en planerad kontroll.",
+        "Grupperna kan ta fram underlag för rör, hjul och leder samtidigt. Det återstår att kontrollera att delarna fungerar tillsammans.",
+        "Vilka kombinationer av hjuldiameter och spårvidd klarar alla gruppernas gränser?"
+      ]
+    },
+    {
+      "id": "intersection",
+      "pose": "discover",
+      "phase": 2,
+      "visuals": [
+        "intersection"
+      ],
+      "links": [
+        "set-based-design"
+      ],
+      "title": "Integrate by Intersection",
+      "scene": "Inköp föredrar det största lagerhjulet. Monteringen föredrar det bredaste fixturläget. Sarah lägger diagrammen ovanpå varandra för att se om önskemålen fungerar ihop.",
+      "answers": [
+        "Kraftkravet ger en minsta hjuldiameter och stabilitetskravet en minsta spårvidd. Förvaringsutrymmet begränsar höjden och kopplar spårvidden till däckbredden. Hjul finns i bestämda lagerstorlekar och fixturen har ett eget arbetsintervall.",
+        "Vilka kombinationer återstår när vi tittar på samma A-vagn med fast axel?",
+        "Integrate by Intersection innebär att beskriva varje grupps villkor i samma koordinater och söka det område där alla villkor uppfylls samtidigt. I katalogserien växer den nominella däckbredden med {wheelSlope} mm per mm diameter från {wheelDatumWidth} mm vid {wheelDatumDiameter} mm. Hopfälld bredd är spårvidd plus däckbredd plus {guard} mm för båda skydden. Kombinationen {exampleD} mm hjul och {exampleT} mm spårvidd ligger inom fixturens intervall och klarar stabilitetsgränsen i modellen. Den blir {blockedWidth} mm bred och överskrider R02.",
+        "Lagerförda diametrar i modellens gemensamma område är {compatibleSizes} mm. Med den ursprungliga fällgeometrin i B går förvaringsmåttet och kraftkravet inte ihop. Sarah undersöker om hjulfästet kan fällas in mellan skenorna. Kraven gäller även för det nya utförandet.",
+        "Vilka delar av modellens gemensamma område håller i enkla prov?"
+      ]
+    },
+    {
+      "id": "experiments",
+      "pose": "test",
+      "phase": 3,
+      "visuals": [
+        "trials"
+      ],
+      "links": [
+        "assumption-mapping",
+        "killer-experiments"
+      ],
+      "title": "Prova det som kan ändra beslutet",
+      "scene": "Sarah lånar en kraftmätare och en överbliven tröskelbit. Hon vill använda eftermiddagen till att ta reda på var modellen är för optimistisk.",
+      "answers": [
+        "Modellområdet bygger på idealiserad dragkraft, statisk balans och nominella mått. Ett infällt fäste kan förändra B:s fällgeometri. D:s hopfällda bredd behöver kontrolleras.",
+        "Vilket enkelt prov skulle kunna utesluta en hel del av lösningsrymden eller öppna en tidigare utesluten kombination?",
+        "Börja med antaganden som kan få stora följder om de är fel. Med Killer Experiments söker teamet tidiga prov som kan slå ut ett alternativ. Det använder en enkel rigg för dragkraften, en tippbräda med centrerad ballast för stabiliteten, en vikjigg för förvaringsmåtten och ett dammprov för B:s glidskenor. Håll övriga villkor lika när det går och dokumentera vad varje resultat innebär för lösningsrymden.",
+        "De simulerade proven höjer den minsta hjulstorleken i A som klarar kraftkravet. Det infällda fästet öppnar nya måttkombinationer i B och skenorna behöver utredas. Länkarna och lederna i det undersökta D-utförandet tar för stor plats på bredden.",
+        "Vilka alternativ kan vi lägga åt sidan, och var behöver vi bättre underlag?"
+      ]
+    },
+    {
+      "id": "narrow",
+      "pose": "compare",
+      "phase": 3,
+      "visuals": [
+        "narrowed"
+      ],
+      "links": [],
+      "title": "Begränsa lösningsrymden",
+      "scene": "Vid genomgången ringar Sarah in ”oklart”. ”Rödpenna är billigare än ett prov”, säger hon, ”men den gör inte samma jobb.”",
+      "answers": [
+        "Två måttpar för A har klarat den första provningen. För B finns en ny fällgeometri, för C finns ett provat utförande och för det undersökta D finns en beräknad minimibredd.",
+        "Vilka kombinationer kan vi utesluta, behålla eller ta upp på nytt?",
+        "R03 utesluter de provade hjulstorlekarna {smallSizes} mm i A för angiven tröskel och axellast. Ett hjul och en spårvidd kan ligga inom varsitt intervall men tillsammans överskrida bredden. Med det infällda fästet ryms B nominellt, men skenorna kärvade i ett dammprov. C klarar första kontrollen i ett provat utförande. D:s undersökta symmetriska länkar och ledpaket ger minst {dWidth} mm hopfälld bredd. Andra saxarkitekturer ingick inte i studien.",
+        "A har stöd för de provade kombinationerna under de angivna villkoren. C klarade de provade villkoren men prioriteras bort eftersom panelverktyg och provning kräver egna resurser. B är fortfarande oklart, och det undersökta D-utförandet överskrider R02.",
+        "Vad kan vi välja nu, och vad behöver vara öppet?"
+      ]
+    },
+    {
+      "id": "commit",
+      "pose": "decide",
+      "phase": 4,
+      "visuals": [
+        "commitment"
+      ],
+      "links": [
+        "pugh-matrix"
+      ],
+      "title": "När räcker underlaget för ett val?",
+      "scene": "”Vilken vagn ska vi utveckla då?” frågar produktchefen. Den här gången bläddrar Sarah fram en ritning i stället för att ta fram ett nytt block.",
+      "answers": [
+        "A och C har underlag från de första proven. B behöver utredas vidare och det undersökta D-utförandet är för brett. A klarar de provade kraven på hantering och förvaring, kan byggas med kända verktyg och ligger närmare kostnadsmålet i kalkylen.",
+        "Räcker underlaget för att finansiera detaljutvecklingen av A och samtidigt hålla vissa delsystemval öppna?",
+        "Sarah jämför de provade utförandena med A som referens för dragkraft, massa, kostnad och tillverkning. C är något lättare, behöver en egen panelprocess och ligger över kostnadsmålet. A har något lägre dragkraft i provet. Jämförelsen ger underlag för resursbeslutet. Obligatoriska krav verifieras för sig.",
+        "Välj den ledade rörramen för detaljutveckling. Utgå från {preferredD} mm hjul och {preferredT} mm spårvidd. Behåll även det provade måttparet {alternateD}/{alternateT} mm. Dokumentera sambandet mellan hjul och tillåten spårvidd och håll rörprofiler och leder öppna. Lås hjulleverantör och exakta mått efter toleranskontroll, stabilitet med sned last, handtagsergonomi och livslängdsprov.",
+        "Vad kan nästa projekt ta med sig även om det aldrig bygger just den här vagnen?"
+      ]
+    },
+    {
+      "id": "keep-the-knowledge",
+      "pose": "welcome",
+      "phase": 4,
+      "visuals": [
+        "archive"
+      ],
+      "links": [
+        "set-based-design",
+        "concurrent-engineering"
+      ],
+      "title": "Spara kunskapen för nästa projekt",
+      "scene": "”Vi trodde att vi skulle välja rätt vagn”, säger Sarah. ”Vi behövde förstå vilka vagnar som kan fungera, varför och var deras begränsningar finns.”",
+      "answers": [
+        "Företaget har ett motiverat arkitekturval och kan följa vägen dit. Resultaten gäller för det fiktiva projektets antaganden om last, konfiguration och förvaring.",
+        "Vilken kunskap kan vi använda igen om nästa servicebil, last eller marknad ser annorlunda ut?",
+        "Spara gränserna och deras antaganden, kompatibla måttpar, kraft- och stabilitetsmodeller, kärvningen i B samt begränsningar hos verktyg och leverantörer. Skriv upp vad som återstår att verifiera och vilket beslut varje kontroll kan göra aktuellt igen. Ett bredare förvaringsfack eller en annan tillverkningsprocess kan göra panel- eller saxvarianten intressant på nytt.",
+        "Nästa team får både ett vagnförslag och underlag för att förstå vilka andra lösningar som kan fungera under andra förutsättningar.",
+        "Inled nästa projekt med att kontrollera vilka av dagens antaganden som fortfarande gäller."
+      ]
+    }
+  ],
+  "navigation": {
+    "journey": "Sarahs utvecklingsarbete",
+    "overview": "Kapitelöversikt",
+    "back": "Till kapitelöversikten",
+    "phases": [
+      "Ramar",
+      "Utforskning",
+      "Samordning",
+      "Provning",
+      "Beslut"
+    ]
+  },
+  "presentation": {
+    "titles": [
+      "Ett startförslag eller flera lösningsfamiljer?",
+      "Obligatoriska krav och önskade mål",
+      "Fyra sätt att fälla ihop vagnen",
+      "Intervall ger en första karta",
+      "Två trade-offs styr urvalet",
+      "Dela intervall i Concurrent Engineering",
+      "Tre villkor i samma koordinatsystem",
+      "Integrate by Intersection",
+      "Provning av rörramen A",
+      "Vad försöken med B, C och D visar",
+      "Vilka alternativ finns kvar?",
+      "Lås arkitekturen stegvis",
+      "Kunskap för nästa projekt",
+      "Litteratur och undervisningsfrågor"
+    ],
+    "discussion": "Diskutera",
+    "model": "Förenklad modell",
+    "simulated": "Simulerade provresultat",
+    "next": "Nästa fråga",
+    "narrowing": "Endast de markerade punkterna har provats. Större hjul och bredare spårvidd kan ändå krocka med breddkravet.",
+    "gates": "R01–R05 är preliminära krav. T01 och T02 är önskade mål. Full verifiering återstår.",
+    "pair": "Den kombination som faller på bredden",
+    "reuse": "Vilket av dagens beslut skulle du öppna igen om nästa servicebil har ett bredare förvaringsfack?",
+    "experimentA": [
+      "Vid samma spårvidd {preferredT} mm faller {smallSizes} mm på R03. De två större måttparen klarar den simulerade första kontrollen av last, utrymme, kraft och statisk sidostabilitet.",
+      "{earlyCycles} simulerade fällcykler för A:s referenskombination utan observerat fel. R05 kräver {cycles} cykler."
+    ],
+    "testHeader": [
+      "Hjul d / spårvidd t (mm)",
+      "Dragkraft (N)",
+      "Gräns R03 (N)"
+    ],
+    "tradeoff": "Större hjul sänker tröskelkraften men tar plats på höjden. Större spårvidd höjer den statiska tippvinkeln men ökar bredden.",
+    "result": "Konsekvens för lösningsrymden",
+    "questions": [
+      "När är en teknikgrupps nominella intervall för osäkert för att användas som gräns?",
+      "Vilket ytterligare prov skulle kunna ändra valet mellan A och C?",
+      "Vad skulle få teamet att ta upp B igen?"
+    ],
+    "tradeoffResult": "Modellgränser för A. Hjuldiameter cirka {analyticalMin}–{aMax} mm, spårvidd minst cirka {minTrack} mm.",
+    "regionTitles": [
+      "Användbarhet · R03 och R04",
+      "Förvaringsmått · R02",
+      "Fixtur och standardhjul"
+    ],
+    "regionNote": "Diagrammen gäller samma utförande av A med fast axel och har samma skalor. Lodräta linjer markerar lagerförda hjuldiametrar."
+  }
+}

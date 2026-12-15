@@ -152,7 +152,7 @@ function illustration(svg, fit, options = {}) {
   return { svg, fit, ...options };
 }
 
-function technicalTable({ columns, rows }, colors, methodId) {
+function technicalTable({ columns, rows }, colors, methodId, options = {}) {
   const isPugh = methodId === 'pugh-matrix';
   const isRequirements = methodId === 'requirements-development';
   const isAssumptionMap = methodId === 'assumption-mapping';
@@ -165,12 +165,12 @@ function technicalTable({ columns, rows }, colors, methodId) {
     'value-engineering': [250, '*', 330],
   };
   return {
-    fontSize: 19,
+    fontSize: options.fontSize ?? 19,
     lineHeight: 1,
     table: {
       headerRows: 1,
       dontBreakRows: true,
-      widths: widths[methodId] ?? columns.map(() => '*'),
+      widths: options.widths ?? widths[methodId] ?? columns.map(() => '*'),
       body: [
         columns.map((title, c) => ({
           text: title, bold: !isPugh || c === 0, color: colors.accent,
@@ -475,11 +475,18 @@ export function buildOscarPresentation(locale, art) {
   const { demo, language, text: { carrierSketch: sketch } } = locale;
   const { labels } = language === 'sv' ? swedish : english;
   const slides = oscarTrainingSlides(locale);
+  return trainingPresentation({
+    title: demo.title + ' – ' + demo.caseTitle, language, slides,
+    render: slide => renderSlide(slide, { labels, sketch, demo, art }),
+  });
+}
+
+function trainingPresentation({ title, language, slides, render }) {
   return {
     pageSize: oscarPageSize,
     pageMargins: [margin, 48, margin, 64],
     defaultStyle: { font: 'Roboto', color: ink, lineHeight: 1.07 },
-    info: { title: demo.title + ' – ' + demo.caseTitle, author: brand, language },
+    info: { title, author: brand, language },
     background: current => ({ canvas: [
       { type: 'rect', x: 0, y: 0, w: 1280, h: 720, color: page },
       { type: 'rect', x: margin, y: 30, w: 40, h: 3, color: slides[current - 1]?.colors.accent ?? petrol },
@@ -497,7 +504,9 @@ export function buildOscarPresentation(locale, art) {
     }),
     content: slides.map((slide, i) => ({
       ...(i > 0 ? { pageBreak: 'before' } : {}),
-      stack: renderSlide(slide, { labels, sketch, demo, art }),
+      stack: render(slide),
     })),
   };
 }
+
+export { brand, heading, illustration, palette, rule, standardSlide, technicalTable, text, trainingPresentation, twoColumns };
