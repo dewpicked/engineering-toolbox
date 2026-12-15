@@ -529,6 +529,9 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .bike-carrier-sketch { display: block; width: min(100%, 250px); height: auto; color: var(--sketch-ink); }
 .demo-entry .demo-entry-sketch { width: 108px; height: 54px; }
 .demo-entry-sketch .bike-carrier-sketch { width: 98px; }
+.demo-entry .sara-entry-sketch { display: flex; justify-content: center; gap: 1px; }
+.sara-entry-sketch .oscar-portrait { width: 43%; height: auto; }
+.sara-entry-sketch > svg:last-child { width: 38%; height: 45px; }
 .demo-explanation { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .demo-explanation > div { flex: 1 1 16rem; }
 .demo-worked > .bike-carrier-sketch { margin: .35rem auto; }

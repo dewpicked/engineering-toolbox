@@ -1,0 +1,38 @@
+{
+  "requirements": {
+    "payload": 60,
+    "folded": { "length": 700, "width": 540, "height": 335 },
+    "force": 65,
+    "tipAngle": 28,
+    "cycles": 5000,
+    "massTarget": 13,
+    "costTarget": 95
+  },
+  "model": {
+    "stepHeight": 10,
+    "leadingLoad": 110,
+    "cgHeight": 420,
+    "guardAllowance": 20,
+    "wheelWidthDatum": { "diameter": 140, "width": 32, "slope": 0.5 },
+    "plot": { "diameter": [130, 195], "track": [420, 510] }
+  },
+  "families": {
+    "A": { "diameter": [140, 190], "track": [430, 500], "stack": 155 },
+    "B": { "diameter": [140, 180], "track": [430, 480], "stack": 195, "recessedStack": 155 },
+    "C": { "diameter": [130, 180], "track": [440, 500], "stack": 165 },
+    "D": { "diameter": [140, 185], "track": [440, 510], "linkHalf": 255, "jointStack": 48 }
+  },
+  "supply": { "diameters": [145, 155, 165, 175, 185], "A_track": [440, 475], "A_sections": [25, 30], "A_wall": [1.5, 2] },
+  "trials": {
+    "A": [
+      { "d": 145, "t": 450, "force": 72 },
+      { "d": 155, "t": 450, "force": 67 },
+      { "d": 165, "t": 450, "force": 61, "length": 681, "angle": 28.1, "mass": 12.6, "cost": 88, "payloadHeld": 60, "cycles": 800 },
+      { "d": 175, "t": 465, "force": 59, "length": 681, "angle": 28.9, "payloadHeld": 60 }
+    ],
+    "B": { "d": 165, "t": 455, "force": 63, "dustStalls": 1 },
+    "C": { "d": 165, "t": 455, "force": 63, "length": 690, "angle": 28.4, "mass": 12.2, "cost": 103, "payloadHeld": 60 },
+    "D": { "foldedWidth": 558 }
+  },
+  "commitment": { "family": "A", "wheelCandidates": [165, 175], "trackCandidates": [450, 465], "preferredTrial": 2 }
+}

@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, principleUrl, resolveRoute } from './catalog.js';
+import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, principleUrl, resolveRoute, saraUrl } from './catalog.js';
 import Demo from './components/Demo.jsx';
+import { SaraEntrySketch } from './sara/Illustrations.jsx';
 import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
 import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
@@ -13,6 +14,7 @@ import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
 
 const route = resolveRoute(location.pathname);
+const SaraStory = lazy(() => import('./sara/SaraStory.jsx'));
 
 function Mark() {
   return <span className="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>;
@@ -28,6 +30,7 @@ function App() {
     const titles = {
       library: text.library,
       demo: locale.demo.title,
+      sara: text.saraStory.title,
       objectives: text.objectives,
       method: locale.methods.find(entry => entry.id === route.data?.id)?.title,
       recommendations: locale.objectives.find(entry => entry.id === route.data?.id)?.title,
@@ -76,6 +79,7 @@ function Page() {
     case 'home': return <Home />;
     case 'library': return <Library />;
     case 'demo': return <Demo />;
+    case 'sara': return <Suspense fallback={<p role="status">{text.saraStory.loading}</p>}><SaraStory /></Suspense>;
     case 'objectives': return <Objectives />;
     case 'principles': return <PrinciplesOverview />;
     case 'principle': return <PrincipleArticle article={principles.articles.find(article => article.id === route.data.id)} />;
@@ -119,6 +123,11 @@ function Home() {
     <a className="demo-entry" href="/demo" data-category="Define functions">
       <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch compact /></span>
       <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
+      <span className="demo-entry-arrow" aria-hidden="true">→</span>
+    </a>
+    <a className="demo-entry" href={saraUrl()} title={text.saraStory.action} data-category="Define functions">
+      <SaraEntrySketch />
+      <span className="demo-entry-copy"><strong>{text.saraStory.entry}</strong><span>{text.saraStory.description}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
     <section id="about" className="about-section" aria-labelledby="about-title">

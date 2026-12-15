@@ -16,6 +16,7 @@ export function searchMethods(query, category = '', entries = methods, categoryL
 export function resolveRoute(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/') return { page: 'home', title: 'Engineering Toolbox' };
+  if (path === saraUrl()) return { page: 'sara', title: 'The Adventures of Set-Based Sara' };
   if (path === '/demo') return { page: 'demo', title: 'Demo' };
   if (path === '/methods') return { page: 'library', title: 'Method Library' };
   if (path === '/objectives') return { page: 'objectives', title: 'I want to…' };
@@ -70,6 +71,10 @@ export function principleUrl(id) {
   return id ? '/principles/' + id : '/principles';
 }
 
+export function saraUrl(chapter) {
+  return chapter ? '/sara?' + new URLSearchParams({ chapter }) : '/sara';
+}
+
 export function methodContext(search) {
   const from = new URLSearchParams(search).get('from');
   if (from?.startsWith('/methods?') || from === '/methods') {
@@ -80,6 +85,9 @@ export function methodContext(search) {
   }
   if (from && /^\/demo\?step=[1-9]\d*$/.test(from)) {
     return { href: from, label: 'backDemo' };
+  }
+  if (from && /^\/sara\?chapter=[a-z]+(?:-[a-z]+)*$/.test(from)) {
+    return { href: from, label: 'backSara' };
   }
   if (principles.articles.some(article => from === principleUrl(article.id))) {
     return { href: from, label: 'backPrinciple' };

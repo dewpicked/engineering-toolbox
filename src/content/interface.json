@@ -4,6 +4,15 @@
     "navigation": "Main navigation",
     "oscarStory": "Oscar’s Story",
     "language": "Language",
+    "saraStory": {
+      "entry": "Meet Set-Based Sara",
+      "title": "The Adventures of Set-Based Sara",
+      "caseTitle": "The Folding Trolley Challenge",
+      "subtitle": "Explore broadly. Learn deliberately. Commit with confidence.",
+      "description": "Follow Sara as she explores competing solutions, discovers technical trade-offs and narrows the design space through evidence.",
+      "action": "Explore Sara’s story",
+      "loading": "Loading Sara’s story…"
+    },
     "carrierSketch": {
       "force": "Loading force",
       "clearance": "Clearance behind vehicle",
@@ -75,6 +84,7 @@
     "backResults": "Back to library results",
     "backRecommendations": "Back to recommendations",
     "backDemo": "Back to demo",
+    "backSara": "Back to Sara’s story",
     "promptInputs": "Replace these placeholders before sending the prompt",
     "promptPreview": "View prompt and fill-ins"
   },
@@ -83,6 +93,15 @@
     "navigation": "Huvudnavigation",
     "oscarStory": "Oscars berättelse",
     "language": "Språk",
+    "saraStory": {
+      "entry": "Möt mängdbaserade Sara",
+      "title": "Mängdbaserade Saras äventyr",
+      "caseTitle": "Utmaningen med den hopfällbara transportvagnen",
+      "subtitle": "Utforska brett. Lär med avsikt. Välj med underlag.",
+      "description": "Följ Sara när hon utforskar konkurrerande lösningar, upptäcker tekniska avvägningar och avgränsar lösningsrymden steg för steg.",
+      "action": "Utforska Saras berättelse",
+      "loading": "Läser in Saras berättelse…"
+    },
     "carrierSketch": {
       "force": "Lastkraft",
       "clearance": "Utrymme bakom bilen",
@@ -160,6 +179,7 @@
     "backResults": "Tillbaka till biblioteksresultaten",
     "backRecommendations": "Tillbaka till metodförslagen",
     "backDemo": "Tillbaka till demon",
+    "backSara": "Tillbaka till Saras berättelse",
     "promptInputs": "Ersätt de här platshållarna innan du skickar instruktionen",
     "promptPreview": "Visa instruktion och platshållare"
   }
