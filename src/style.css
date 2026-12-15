@@ -235,6 +235,22 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .related-method { margin-top: .75rem; }
 .related-method a { color: var(--blue); text-decoration: underline; }
 
+.oscar-invitation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  margin-top: var(--space);
+  padding: .7rem .85rem;
+  border-inline-start: 2px solid var(--blue);
+  border-radius: var(--control-radius);
+  background: var(--wash);
+  font-size: var(--copy-size);
+}
+.oscar-invitation h2 { color: var(--blue); font-size: 1rem; font-weight: 750; }
+.oscar-invitation p { max-width: 77ch; margin-top: .2rem; color: var(--muted); line-height: 1.5; }
+.oscar-invitation a { display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
+
 .demo-entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

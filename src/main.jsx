@@ -8,6 +8,7 @@ import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
+import Oscar from './components/Oscar.jsx';
 import { PrincipleArticle, PrinciplesOverview } from './components/Principles.jsx';
 import { LocaleContext, useLocale } from './LocaleContext.js';
 import { getLocale, readLanguage, saveLanguage } from './locales.js';
@@ -121,6 +122,14 @@ function Home() {
         <span className="entry-action">{text.principlesAction} <span aria-hidden="true">→</span></span>
       </a>
     </div>
+    <section className="oscar-invitation" aria-labelledby="oscar-invitation-title">
+      <Oscar pose="welcome" size="small" />
+      <div>
+        <h2 id="oscar-invitation-title">{text.oscarInvitation.title}</h2>
+        <p>{text.oscarInvitation.description}</p>
+        <a href="/demo?step=1">{text.oscarInvitation.action} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
     <a className="demo-entry" href="/demo" data-category="Define functions">
       <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch compact /></span>
       <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
