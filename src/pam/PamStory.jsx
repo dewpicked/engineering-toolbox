@@ -59,6 +59,27 @@ function GateExamples({ language }) {
   </table>;
 }
 
+function LegacyAssessmentDownload({ language }) {
+  let backup;
+  try {
+    backup = localStorage.getItem('engineering-toolbox-gate-assessments-v1');
+  } catch {
+    return null;
+  }
+  if (!backup) return null;
+  function download() {
+    const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'engineering-toolbox-assessments.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return <button type="button" className="button secondary" onClick={download}>
+    {language === 'sv' ? 'Hämta tidigare lokala bedömningar (JSON)' : 'Download previous local assessments (JSON)'}
+  </button>;
+}
+
 function Dashboard({ language, index, title }) {
   const { views, areas, status } = dashboard[language];
   if (!views[index]) return null;
@@ -86,7 +107,7 @@ export default function PamStory() {
     </header>
     <p className="pam-note">{copy.educationalNote}</p>
     {jump}
-    <section className="pam-related"><a href="/demo">{demo.title} →</a><a href="/stage-gate-checker">Stage-Gate Checker →</a></section>
+    <section className="pam-related"><a href="/demo">{demo.title} →</a></section>
     <section className="pam-refs"><h2 className="section-title">{copy.sources}</h2><p>{copy.attribution}</p>
       <ul>{references.map(([label, url]) => <li key={url}><a href={url}>{label}</a></li>)}</ul>
     </section>
@@ -112,7 +133,7 @@ export default function PamStory() {
           <a href={'/demo?step=' + chapter.oscar[0]}>{copy.oscar} →</a>
           {index === 2 && <a href={principleUrl('concurrent-engineering')}>Concurrent Engineering →</a>}
           {index === 5 && <a href="/sarah">{text.sarahStory.navigation} →</a>}
-          {index >= 6 && index <= 8 && <a href="/stage-gate-checker">Stage-Gate Checker →</a>}
+          {index === 6 && <LegacyAssessmentDownload language={language} />}
         </section>
         <nav className="pam-pagination" aria-label={copy.chapters}>
           <a className="button secondary" href={index ? pamUrl(chapters[index - 1].id) : pamUrl()}>← {index ? copy.previous : copy.overview}</a>

@@ -193,7 +193,7 @@
       [
         "A · side tilt, payload and storage",
         "Tilt board per R04, {payload} kg ballast per R01 and folding jig per R02. Test {preferredD}/{preferredT} and {alternateD}/{alternateT} mm.",
-        "{aChecks}. Both pairs stay in the screened set."
+        "{aChecks}. Both pairs stay in the screened set. At 28.1° against 28°, the nominal margin is only 0.1°. Track width, load position and build variation affect stability. Resolve measurement uncertainty and validate representative loads before release."
       ],
       [
         "A · early folding check",
@@ -522,7 +522,7 @@
     "pair": "The pair that fails folded width",
     "reuse": "Which decision would you revisit if the next service van had a wider storage bay?",
     "experimentA": [
-      "At the same {preferredT} mm track, {smallSizes} mm fail R03. The two larger pairs clear the simulated first check of payload, storage, force and static lateral stability.",
+      "At 28.1° against 28°, the nominal margin is only 0.1°. Track width, load position and build variation affect stability. Resolve measurement uncertainty and validate representative loads before release.",
       "{earlyCycles} simulated fold cycles at the A reference pair without observed failure. R05 requires {cycles} cycles."
     ],
     "testHeader": [

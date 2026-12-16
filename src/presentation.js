@@ -334,7 +334,7 @@ function renderSlide(slide, { labels, sketch, demo, art }) {
           bike('scenario', [480, 186]),
         ], { left: '*', right: 467, gap: 55 }),
         { ...rule(line, 12), margin: [0, 14, 0, 12] },
-        text(Object.values(demo.phases).join('   /   '), 16, {
+        text(demo.methodChoiceSlide, 16, {
           color: colors.accent, characterSpacing: .45, bold: true,
         }),
       ];

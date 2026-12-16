@@ -193,7 +193,7 @@
       [
         "A · sidostabilitet, last och förvaring",
         "Prova {preferredD}/{preferredT} och {alternateD}/{alternateT} mm på tippbräda enligt R04, med {payload} kg ballast enligt R01 och i vikjigg enligt R02.",
-        "{aChecks}. Båda kombinationerna går vidare efter den första kontrollen."
+        "{aChecks}. Båda kombinationerna går vidare efter den första kontrollen. 28,1° mot kravet 28° ger bara 0,1° nominell marginal. Spårvidd, lastplacering och tillverkningsvariation påverkar stabiliteten. Utred mätosäkerheten och validera med representativa laster före frisläppning."
       ],
       [
         "A · tidigt fällprov",
@@ -522,7 +522,7 @@
     "pair": "Den kombination som faller på bredden",
     "reuse": "Vilket av dagens beslut skulle du öppna igen om nästa servicebil har ett bredare förvaringsfack?",
     "experimentA": [
-      "Vid samma spårvidd {preferredT} mm faller {smallSizes} mm på R03. De två större måttparen klarar den simulerade första kontrollen av last, utrymme, kraft och statisk sidostabilitet.",
+      "28,1° mot kravet 28° ger bara 0,1° nominell marginal. Spårvidd, lastplacering och tillverkningsvariation påverkar stabiliteten. Utred mätosäkerheten och validera med representativa laster före frisläppning.",
       "{earlyCycles} simulerade fällcykler för A:s referenskombination utan observerat fel. R05 kräver {cycles} cykler."
     ],
     "testHeader": [

@@ -500,6 +500,7 @@
     ],
     "prompt": "Extract testable assumptions from [concept and evidence]. Rank by consequence if false and strength of evidence, and suggest one way to resolve each priority assumption.",
     "references": [
+      "The Toolbox applies Strategyzer’s assumptions mapping to technical risks. Strategyzer, How assumptions mapping can focus your teams on running experiments that matter.",
       "Eric Ries, The Lean Startup, Crown Business, 2011, leap-of-faith assumptions and validated learning."
     ],
     "whenNot": "If a critical unknown and the evidence needed to resolve it are already clear, plan the test directly. Revisit the map if new uncertainties emerge.",
@@ -529,6 +530,7 @@
     ],
     "prompt": "Propose a focused test for [critical assumption]. Define the decision, rejection threshold, representative conditions, measurements and what would make the result inconclusive.",
     "references": [
+      "Killer Experiments is the Toolbox label for a focused engineering test of a critical assumption. See Strategyzer’s guidance on hypothesis testing. Strategyzer, How to test your idea: start with the most critical hypotheses.",
       "Douglas C. Montgomery, Design and Analysis of Experiments, Wiley."
     ],
     "whenNot": "If the test cannot represent the suspected failure mechanism or the team lacks a meaningful rejection threshold, refine the hypothesis or test setup first.",
@@ -565,7 +567,7 @@
     "prompt": "Build a Pugh matrix for [concepts] relative to [datum]. Screen against [mandatory requirements], then use [criteria and agreed weights] to rate viable concepts. Explain each −1, 0 or +1 rating. Mark unknowns as ? and show how they affect the possible total. If weights are missing, propose a way to agree them before scoring. Check plausible alternative weights and flag any ranking changes.",
     "references": [
       "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering, Addison-Wesley, 1991.",
-      "NASA Systems Engineering Handbook, §6.8 Decision Analysis, for mandatory criteria and weighted trade-off matrices."
+      "Weighting is a practical adaptation. NASA Systems Engineering Handbook, §6.8 Decision Analysis, for mandatory criteria and weighted trade-off matrices. NASA/SP-2016-6105 Rev 2."
     ],
     "relatedMethod": "requirements-prioritisation",
     "whenNot": "If the concepts do not yet have comparable descriptions or critical criteria lack evidence, clarify the concepts or test the unknowns first. Screen mandatory requirements separately.",

@@ -776,6 +776,8 @@
     "decide": "Välja",
     "optimise": "Förfina"
   },
+  "methodChoice": ["Oscar använder ett urval av metoder för att illustrera hur de kan stödja produktutveckling och tekniska beslut.", "I ett verkligt projekt beror valet av metoder och i vilken ordning de används på problemställningen, den tillgängliga kunskapen och vilka osäkerheter som behöver utredas. Vissa metoder kan behöva användas flera gånger, medan andra kanske inte behövs alls."],
+  "methodChoiceSlide": "Välj och återbesök metoder när problemet, underlaget och osäkerheterna förändras.",
   "orientation": "Ett utbildningsfall som följer Oscar i utvecklingen av en elcykelhållare. Han omprövar tidigare beslut när nya underlag kommer fram.",
   "intro": {
     "heading": "Möt Oscar",

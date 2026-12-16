@@ -777,6 +777,8 @@
     "decide": "Decide",
     "optimise": "Optimise"
   },
+  "methodChoice": ["Oscar uses a selection of engineering methods throughout this story to illustrate how they can support product development and engineering decisions.", "In a real project, the choice and sequence of methods depend on the problem, the available knowledge and the uncertainties that need to be resolved. Some methods may be revisited several times, while others may not be needed at all."],
+  "methodChoiceSlide": "Choose and revisit methods as the problem, evidence and uncertainties evolve.",
   "orientation": "An educational case study following Oscar through one e-bike carrier project. He revisits earlier decisions as the evidence changes.",
   "intro": {
     "heading": "Meet Oscar",

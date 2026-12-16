@@ -104,7 +104,7 @@ export default function Demo() {
           </div>
           <span className="sketch-tile"><TechnicalSketch name={method.id} /></span>
         </div>
-        {index === 0 && <StoryBookend content={demo.intro} />}
+        {index === 0 && <><StoryBookend content={demo.intro} />{demo.methodChoice.map(line => <p className="demo-orientation" key={line}>{line}</p>)}</>}
         <section className="demo-explanation">
           <div>
             <h4>{demo.labels.situation}</h4>

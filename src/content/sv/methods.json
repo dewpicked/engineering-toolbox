@@ -310,6 +310,10 @@
     "whenNot": "Om varje delfunktion bara har en möjlig lösningsprincip, skissa systemet direkt. Om delfunktionerna är tätt kopplade, undersök fungerande kombinationer och gränssnitt innan ni blandar principer mellan raderna."
   },
   "assumption-mapping": {
+    "references": [
+      "Toolboxen tillämpar Strategyzers kartläggning av antaganden på tekniska risker. Strategyzer, How assumptions mapping can focus your teams on running experiments that matter.",
+      "Eric Ries, The Lean Startup, Crown Business, 2011, leap-of-faith assumptions and validated learning."
+    ],
     "title": "Kartläggning av antaganden",
     "purpose": "Synliggör osäkra påståenden och identifiera vilka som mest kan påverka beslutet.",
     "when": "Inför ett beslut där beläggen är olika starka och konsekvenserna varierar.",
@@ -333,6 +337,10 @@
     "whenNot": "Om den kritiska osäkerheten och vilket underlag som behövs redan är tydliga, planera provet direkt. Gå tillbaka till kartan om nya osäkerheter uppstår."
   },
   "killer-experiments": {
+    "references": [
+      "Killer Experiments är toolboxens benämning på ett fokuserat tekniskt prov av ett kritiskt antagande. Se Strategyzers vägledning om hypotesprövning. Strategyzer, How to test your idea: start with the most critical hypotheses.",
+      "Douglas C. Montgomery, Design and Analysis of Experiments, Wiley."
+    ],
     "title": "Avgörande experiment",
     "purpose": "Pröva ett kritiskt antagande med ett fokuserat test som kan utesluta ett koncept.",
     "when": "När konstruktionen bygger på ett viktigt, osäkert och prövbart påstående.",
@@ -356,6 +364,10 @@
     "whenNot": "Om provet inte kan representera den misstänkta felmekanismen eller om ett meningsfullt gränsvärde saknas, förtydliga hypotesen eller förbättra provuppställningen först."
   },
   "pugh-matrix": {
+    "references": [
+      "Stuart Pugh, Total Design: Integrated Methods for Successful Product Engineering, Addison-Wesley, 1991.",
+      "Viktningen är en praktisk anpassning. NASA Systems Engineering Handbook, NASA/SP-2016-6105 Rev 2, §6.8 Decision Analysis."
+    ],
     "title": "Pugh-matris",
     "purpose": "Jämför koncept mot en referens med gemensamma kriterier. Använd den viktade varianten när kriterierna är olika viktiga.",
     "when": "När koncepten går att jämföra relativt men precisa uppskattningar saknas.",

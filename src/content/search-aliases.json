@@ -1,0 +1,23 @@
+{
+  "needs-analysis": ["need statement", "behovsformulering"],
+  "stakeholder-analysis": ["stakeholder mapping", "intressentkartläggning"],
+  "user-scenarios": ["use cases", "användningsfall"],
+  "ocmf-classification": ["requirements classification", "kravklassificering"],
+  "requirements-development": ["requirements decomposition", "kravnedbrytning"],
+  "requirements-prioritisation": ["criteria weighting", "kravviktning"],
+  "pairwise-comparison-chart": ["pairwise ranking", "parvis jämförelse"],
+  "functional-analysis": ["functional decomposition", "funktionsnedbrytning"],
+  "black-box": ["system boundary", "systemgräns"],
+  "transparent-box": ["internal flows", "interna flöden"],
+  "fast-diagram": ["function logic", "funktionslogik"],
+  "scamper": ["concept generation", "konceptgenerering"],
+  "tjalve": ["structural variation", "strukturvariation"],
+  "brainwriting": ["written ideation", "skriftlig idégenerering"],
+  "morphological-matrix": ["alternative solutions", "solution principles", "lösningsprinciper", "alternativa lösningar"],
+  "assumption-mapping": ["uncertainty reduction", "osäkerhet", "osäkerhetsreduktion"],
+  "killer-experiments": ["technical feasibility", "assumption testing", "teknisk genomförbarhet", "antagandeprövning"],
+  "pugh-matrix": ["concept screening", "concept evaluation", "konceptsållning", "konceptutvärdering"],
+  "design-to-cost": ["cost optimisation", "cost optimization", "kostnadsoptimering"],
+  "value-engineering": ["cost reduction", "kostnadsreduktion"],
+  "dfma": ["design for manufacture", "design for manufacturing", "design for assembly", "tillverkningsbarhet", "monteringsvänlighet"]
+}

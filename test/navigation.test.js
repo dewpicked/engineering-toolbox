@@ -47,3 +47,22 @@ test('method links preserve library filters, objective and demo contexts', () =>
   assert.deepEqual(methodContext('?from=%2F%2Fexample.test'), { href: '/methods', label: 'library' });
   assert.deepEqual(methodContext('?from=%2Fobjectives%2Fmissing'), { href: '/methods', label: 'library' });
 });
+
+test('bilingual aliases rank the intended method in both interfaces and respect filters', () => {
+  for (const language of ['sv', 'en']) {
+    const { methods, text } = getLocale(language);
+    for (const [query, id] of [
+      ['Concept evaluation', 'pugh-matrix'], ['Konceptutvärdering', 'pugh-matrix'],
+      ['Tillverkningsbarhet', 'dfma'], ['Design for assembly', 'dfma'],
+      ['Teknisk genomförbarhet', 'killer-experiments'], ['Assumption testing', 'killer-experiments'],
+      ['Osäkerhet', 'assumption-mapping'], ['Functional decomposition', 'functional-analysis'],
+      ['Kravklassificering', 'ocmf-classification'], ['Behovsanalys', 'needs-analysis'],
+    ]) {
+      const groups = libraryGroups({ query, category: '' }, methods, text.categories);
+      assert.equal(groups[0].methods[0].id, id);
+      const excluded = methods.find(method => method.category !== groups[0].category).category;
+      assert.ok(libraryGroups({ query, category: excluded }, methods, text.categories)
+        .every(group => group.methods.every(method => method.id !== id)));
+    }
+  }
+});

@@ -11,16 +11,15 @@ import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
 import MethodCard from './components/MethodCard.jsx';
 import MethodDetail from './components/MethodDetail.jsx';
-import Oscar from './components/Oscar.jsx';
 import { PrincipleArticle, PrinciplesOverview } from './components/Principles.jsx';
 import { LocaleContext, useLocale } from './LocaleContext.js';
 import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
 
 const route = resolveRoute(location.pathname);
+if (route.redirect) location.replace(route.redirect);
 const SarahStory = lazy(() => import('./sarah/SarahStory.jsx'));
 const PamStory = lazy(() => import('./pam/PamStory.jsx'));
-const GateChecker = lazy(() => import('./gates/GateChecker.jsx'));
 
 function Mark() {
   return <span className="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>;
@@ -38,7 +37,6 @@ function App() {
       demo: locale.demo.title,
       sarah: text.sarahStory.title,
       pam: text.pam.title,
-      gateChecker: 'Stage-Gate Checker',
       objectives: text.objectives,
       method: locale.methods.find(entry => entry.id === route.data?.id)?.title,
       recommendations: locale.objectives.find(entry => entry.id === route.data?.id)?.title,
@@ -60,7 +58,6 @@ function App() {
     { page: 'library', detail: 'method', href: '/methods', label: text.library },
     { page: 'objectives', detail: 'recommendations', href: '/objectives', label: text.objectives },
     { page: 'principles', detail: 'principle', href: principleUrl(), label: principles.title },
-    { page: 'gateChecker', href: '/stage-gate-checker', label: 'Stage-Gate Checker' },
   ];
   return <LocaleContext.Provider value={locale}>
     <a href="#main" className="skip">{text.skip}</a>
@@ -87,7 +84,6 @@ function Page() {
     case 'demo': return <Demo />;
     case 'sarah': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><SarahStory /></Suspense>;
     case 'pam': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><PamStory /></Suspense>;
-    case 'gateChecker': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><GateChecker /></Suspense>;
     case 'objectives': return <Objectives />;
     case 'principles': return <PrinciplesOverview />;
     case 'principle': return <PrincipleArticle article={principles.articles.find(article => article.id === route.data.id)} />;
@@ -128,17 +124,9 @@ function Home() {
         <span className="entry-action">{text.principlesAction} <span aria-hidden="true">→</span></span>
       </a>
     </div>
-    <section className="oscar-invitation" aria-labelledby="oscar-invitation-title">
-      <Oscar pose="welcome" size="small" />
-      <div>
-        <h2 id="oscar-invitation-title">{text.oscarInvitation.title}</h2>
-        <p>{text.oscarInvitation.description}</p>
-        <a href="/demo?step=1">{text.oscarInvitation.action} <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-    <a className="demo-entry" href="/demo" data-category="Define functions">
+    <a className="demo-entry" href="/demo?step=1" data-category="Define functions">
       <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch compact /></span>
-      <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{demo.linkDescription}</span></span>
+      <span className="demo-entry-copy"><strong>{text.oscarInvitation.title}</strong><span>{demo.title} · {text.oscarInvitation.description}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
     <a className="demo-entry" href={sarahUrl()} title={text.sarahStory.action} data-category="Define functions">

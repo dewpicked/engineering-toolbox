@@ -72,15 +72,11 @@ Open the deployed HTTPS URL in Safari on iPhone or Chrome on Android. To launch 
 
 ## Languages
 
-The app starts in English and saves the selected language in the browser. Shared interface labels are in `src/content/interface.json`. Swedish method and objective translations use the existing IDs in `src/content/sv/`. Use the same method IDs for translated diagrams and recommendation reasons. Routes and category filter values are shared across languages. Reference titles stay in their published language.
+The app starts in English and saves the selected language in the browser. Shared interface labels are in `src/content/interface.json`. Swedish method and objective translations use the existing IDs in `src/content/sv/`. Use the same method IDs for translated diagrams and recommendation reasons. Search also matches method titles in either language and the method-specific terms in `src/content/search-aliases.json`. Routes and category filter values are shared across languages. Reference titles stay in their published language.
 
-## Project Manager Pam and Stage-Gate Checker
+## Project Manager Pam
 
-Pam’s story is available at `/pam` with shareable chapter links, and the standalone checker at `/stage-gate-checker`. Both use the shared English and Swedish language preference. The story, artwork and dashboard live in `src/pam/`. The checker separates bilingual gate definitions (`templates.js`), data and state rules (`model.js`), presentation, and A4 reporting (`report.js`). It uses the existing PDF engine on demand.
-
-The five generic gate templates have twelve questions each. Assessments store separate deliverable and knowledge responses keyed by stable item ID. JSON files include a schema version and a copy of the exact gate template used. Import validates the file, creates a new local copy and shows differences from current templates. Prior assessments and their decisions remain in the browser when a follow-up is created. Open issues retain their IDs and history, with prior acceptance records and restrictions visible while review at the new gate is pending. Coverage counts measure questionnaire progress only.
-
-The checker stores assessments in local storage for this browser profile and device. It saves edits locally as they are entered and offers explicit save, export, import and delete actions. Use JSON for a portable backup. Reports and AI prompts are built locally. The initial checker has no accounts, collaboration, custom gate editor or network submission.
+Pam’s illustrated story follows Oscar’s project through decisions about evidence, risks and controlled commitments. Share a chapter using its URL, for example `/pam?chapter=checklist`.
 
 ### Pam’s continuity map
 
