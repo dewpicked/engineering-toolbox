@@ -24,11 +24,7 @@
     "skip": "Skip to content",
     "navigation": "Main navigation",
     "oscarStory": "Oscar’s Story",
-    "oscarInvitation": {
-      "title": "New to product development?",
-      "description": "Not sure where to start? Join Oscar on his engineering journey and discover how user needs, requirements, creative thinking and engineering methods come together in practice.",
-      "action": "Start your journey with Oscar"
-    },
+    "oscarByline": "A perfect start if you’re new to product development.",
     "language": "Language",
     "switchLanguage": "Switch to Swedish",
     "sarahStory": {
@@ -142,11 +138,7 @@
     "skip": "Hoppa till innehållet",
     "navigation": "Huvudnavigation",
     "oscarStory": "Oscars berättelse",
-    "oscarInvitation": {
-      "title": "Nyfiken på produktutveckling?",
-      "description": "Vet du inte riktigt var du ska börja? Följ Oscar på hans utvecklingsresa och upptäck hur användarbehov, krav, kreativitet och ingenjörsmetodik samverkar i praktiken.",
-      "action": "Följ med Oscar"
-    },
+    "oscarByline": "En perfekt start för dig som är ny inom produktutveckling.",
     "language": "Språk",
     "switchLanguage": "Byt till engelska",
     "sarahStory": {
