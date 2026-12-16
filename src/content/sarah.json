@@ -3,7 +3,8 @@
     "heading": "Meet the engineer",
     "bio": "Sarah is a mechanical product development engineer at a service equipment manufacturer. She likes getting a relationship to make sense and gets even more interested when it doesn’t.",
     "brief": "We need a lightweight aluminium trolley with a folding frame, large wheels and a telescopic handle.",
-    "note": "Fictional teaching case. Requirements and targets are assumed. The analysis is simplified and every trial result is simulated."
+    "note": "Fictional teaching case. Requirements and targets are assumed. The analysis is simplified and every trial result is simulated.",
+    "educationalNote": "An educational case study with assumed requirements and targets, simplified analysis and simulated trial results."
   },
   "ui": [
     "What do we know so far?",
@@ -25,7 +26,7 @@
     "Unresolved or unexplored",
     "Feasible within investigated conditions",
     "Not pursued",
-    "Fictional teaching data"
+    "Case assumptions and simulated trials"
   ],
   "principles": [
     "Map the design space",
@@ -475,7 +476,7 @@
       "title": "Knowledge that survives the project",
       "scene": "“We thought we needed to choose the right trolley,” Sarah says. “We needed to understand which trolleys could work, why they could work, and where their limitations were.”",
       "answers": [
-        "The business has a justified architecture commitment and a record of how it got there. The results are conditional on this fictional project’s loading, configuration and storage assumptions.",
+        "The business has a justified architecture commitment and a record of how it got there. The results are conditional on the project’s assumptions about loading, configuration and storage.",
         "How do we keep the knowledge useful when the next van, payload or market is different?",
         "Archive the boundaries and the assumptions that produced them, the compatible pairs, the force and stability models, the guide stall, the tooling and supplier limitations, and the known dead ends. Record open verification and name the decision each check could reopen. A wider bay or different process could bring the panel or scissor family back into play.",
         "The next team inherits engineering knowledge as well as a proposed trolley. Good engineering includes understanding the space of possible solutions.",

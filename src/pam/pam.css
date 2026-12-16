@@ -20,9 +20,61 @@
 .pam-chapters a[aria-current] { font-weight:750; }
 .pam-chapters a span { min-width:1.3em; font-variant-numeric:tabular-nums; color:var(--blue); }
 .pam-exhibit { margin:1.15rem 0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:.65rem; }
-.pam-diagram { display:block; width:100%; max-height:190px; }
-.pam-exhibit ol { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.45rem .8rem; margin:.6rem .3rem .1rem; font-size:.83rem; }
-.pam-exhibit li span { color:var(--blue); font-weight:750; margin-right:.15rem; }
+.pam-diagram { display:grid; gap:.55rem; background:var(--page); padding:clamp(.65rem, 2vw, 1rem); }
+.pam-diagram-node {
+  display:grid;
+  align-content:center;
+  gap:.17rem;
+  min-width:0;
+  padding:.55rem .65rem;
+  border:1px solid #b8cdca;
+  border-radius:7px;
+  background:#e4eeea;
+  color:var(--ink);
+  text-align:center;
+  font-size:.875rem;
+  line-height:1.35;
+  overflow-wrap:break-word;
+}
+.pam-diagram-node strong { font-weight:740; }
+.pam-diagram-node span { font-size:.825rem; }
+.pam-diagram-node[data-tone="1"] { border-color:#c3ced7; background:#e9eef2; }
+.pam-diagram-node[data-tone="2"] { border-color:#d6bca9; background:#f3e8de; }
+.pam-diagram-flow, .pam-diagram-comparison, .pam-diagram-overlap, .pam-diagram-limit { display:flex; align-items:stretch; gap:.35rem; }
+.pam-diagram-comparison { gap:.6rem; }
+.pam-diagram-flow > .pam-diagram-node,
+.pam-diagram-comparison > .pam-diagram-node,
+.pam-diagram-overlap > .pam-diagram-node,
+.pam-diagram-limit > .pam-diagram-node { flex:1 1 0; }
+.pam-diagram-arrow { display:block; width:clamp(16px, 3vw, 28px); height:16px; flex:none; align-self:center; color:var(--blue); }
+.pam-diagram-arrow[data-direction="down"] { transform:rotate(90deg); }
+.pam-diagram-inputs { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.pam-diagram-inputs .pam-diagram-node { flex:1 1 7rem; }
+.pam-diagram-join { display:grid; justify-items:center; gap:0; }
+.pam-diagram-join::before { content:""; width:70%; height:.35rem; border:solid #a0b7b7; border-width:0 1px 1px; border-radius:0 0 4px 4px; }
+.pam-diagram-target { justify-self:center; min-width:min(100%, 12rem); max-width:32rem; }
+.pam-diagram-gate { position:relative; isolation:isolate; display:grid; justify-items:center; gap:.5rem; }
+.pam-diagram-gate::before { content:""; position:absolute; z-index:-1; inset:0 auto 0 50%; border-left:1px dashed #7b8e9b; }
+.pam-diagram-overlap { align-self:stretch; justify-self:stretch; }
+.pam-diagram-carry {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.35rem;
+  padding:.3rem .6rem;
+  border:1px dashed #a8684e;
+  border-radius:7px;
+  background:#f3e8de;
+  color:#653e31;
+  font-size:.85rem;
+  text-align:center;
+}
+@media (max-width:530px) {
+  .pam-diagram-flow[data-stack] { flex-direction:column; gap:.1rem; }
+  .pam-diagram-flow[data-stack] > .pam-diagram-arrow { transform:rotate(90deg); }
+  .pam-diagram-flow:not([data-stack]) { gap:.2rem; }
+  .pam-diagram-node { padding:.45rem .35rem; }
+}
 .pam-story-body .pam-outcome { background:var(--wash); padding:.8rem 1rem; border-left:3px solid var(--blue); color:var(--ink); }
 .pam-dashboard { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin-top:1.25rem; padding:1rem; }
 .pam-dashboard dl { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.55rem; margin-top:.75rem; }
@@ -44,8 +96,12 @@
   .pam-hero { grid-template-columns:minmax(0, 1fr) 85px; gap:.6rem; }
   .pam-scene { grid-template-columns:1fr; }
   .pam-cast { max-width:130px; }
-  .pam-dashboard dl, .pam-exhibit ol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pam-dashboard dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .pam-gate-table { width:100%; table-layout:fixed; margin:1rem 0; background:var(--surface); font-size:.88rem; }
 .pam-gate-table :is(th,td) { text-align:left; overflow-wrap:anywhere; vertical-align:top; padding:.55rem .65rem; border:1px solid var(--line); }
 .pam-gate-table th { background:var(--wash); color:var(--blue); }
+@media (max-width:365px) {
+  .pam-diagram-flow:not([data-stack]) { flex-direction:column; gap:.1rem; }
+  .pam-diagram-flow:not([data-stack]) > .pam-diagram-arrow { transform:rotate(90deg); }
+}

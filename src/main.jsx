@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, pamUrl, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
 import Demo from './components/Demo.jsx';
+import LanguageToggle from './components/LanguageToggle.jsx';
 import { SarahEntrySketch } from './sarah/Illustrations.jsx';
 import { PamEntrySketch } from './pam/Illustrations.jsx';
 import './pam/pam.css';
@@ -49,33 +50,28 @@ function App() {
     document.querySelector('meta[name="description"]').content = text.heroCopy;
   }, [language, locale, text, principles]);
 
-  function changeLanguage(event) {
-    const next = event.target.value;
+  function toggleLanguage() {
+    const next = language === 'en' ? 'sv' : 'en';
     saveLanguage(next);
     setLanguage(next);
   }
   const destinations = [
+    { page: 'home', href: '/', label: text.navHome },
     { page: 'library', detail: 'method', href: '/methods', label: text.library },
     { page: 'objectives', detail: 'recommendations', href: '/objectives', label: text.objectives },
     { page: 'principles', detail: 'principle', href: principleUrl(), label: principles.title },
-    { page: 'demo', href: '/demo', label: text.oscarStory },
-    { page: 'sarah', href: sarahUrl(), label: text.sarahStory.navigation },
-    { page: 'pam', href: pamUrl(), label: text.pam.navigation },
     { page: 'gateChecker', href: '/stage-gate-checker', label: 'Stage-Gate Checker' },
   ];
   return <LocaleContext.Provider value={locale}>
     <a href="#main" className="skip">{text.skip}</a>
     <header className="site-header">
       <div className="shell header-layout">
-        <a className="brand" href="/" aria-current={route.page === 'home' ? 'page' : undefined}><Mark />Engineering Toolbox</a>
+        <a className="brand" href="/"><Mark />Engineering Toolbox</a>
         <nav className="main-nav" aria-label={text.navigation}>
           {destinations.map(({ page, detail, href, label }) => <a key={page} href={href}
             aria-current={route.page === page ? 'page' : route.page === detail ? 'location' : undefined}>{label}</a>)}
         </nav>
-        <select className="language-select" aria-label={text.language} value={language} onChange={changeLanguage}>
-          <option value="en" lang="en">English</option>
-          <option value="sv" lang="sv">Svenska</option>
-        </select>
+        <LanguageToggle language={language} label={text.switchLanguage} onToggle={toggleLanguage} />
       </div>
     </header>
     <main id="main" className="shell" tabIndex="-1"><Page /></main>

@@ -43,7 +43,8 @@ function StoryBookend({ content, closing = false }) {
 }
 
 function DemoExhibit({ diagram, id }) {
-  const exhibit = <MethodDiagram diagram={diagram} methodId={id} headingLevel="h5" />;
+  const visibleDiagram = diagram.webCaption ? { ...diagram, caption: diagram.webCaption } : diagram;
+  const exhibit = <MethodDiagram diagram={visibleDiagram} methodId={id} headingLevel="h5" />;
   return diagram.type === 'table' ? <details className="demo-exhibit">
     <summary>{diagram.title}</summary>{exhibit}
   </details> : exhibit;
@@ -86,7 +87,7 @@ export default function Demo() {
       <h2 id="demo-case-title" className="section-title">{demo.caseTitle}</h2>
       <article className="demo-slide" data-category={method.category} aria-labelledby="demo-slide-title">
         <ProjectPhases phases={demo.phases} active={story.phase} label={demo.labels.phases} />
-        <p className="demo-orientation">{demo.orientation}</p>
+        {index === 0 && <p className="demo-orientation">{demo.orientation}</p>}
         <label className="demo-step-picker">
           {demo.labels.jump}
           <select value={index} onChange={event => selectStep(Number(event.target.value))}>

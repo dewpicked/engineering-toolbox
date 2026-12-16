@@ -598,7 +598,8 @@
             "Underkänn över 80 N · ompröva D:s lasthjälp."
           ]
         ],
-        "caption": "Alla mätvärden och observationer är fiktiva. Följ upp med fler cykelgeometrier och användare med olika förmåga."
+        "caption": "Alla mätvärden och observationer är fiktiva. Följ upp med fler cykelgeometrier och användare med olika förmåga.",
+        "webCaption": "Följ upp med fler cykelgeometrier och användare med olika fysisk förmåga."
       },
       "art": {
         "variant": "experiment",
@@ -775,7 +776,7 @@
     "decide": "Välja",
     "optimise": "Förfina"
   },
-  "orientation": "Berättelsen följer ett projekt. Oscar går tillbaka till tidigare beslut när underlaget ändras.",
+  "orientation": "Ett utbildningsfall som följer Oscar i utvecklingen av en elcykelhållare. Han omprövar tidigare beslut när nya underlag kommer fram.",
   "intro": {
     "heading": "Möt Oscar",
     "setup": "Oscar är mekanisk produktutvecklare hos en tillverkare av cykelhållare. Han gillar kluriga mekanismer, CAD och kaffe. På måndagsmorgonen kommer produktchefen med ett uppdrag.",

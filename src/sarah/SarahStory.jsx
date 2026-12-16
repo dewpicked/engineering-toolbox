@@ -169,7 +169,7 @@ export default function SarahStory() {
             <a href={sarahUrl(id)} onClick={event => chapterLink(event, i)} aria-label={title}>{i + 1}</a>
           </li>)}
         </ol>
-        <p className="demo-orientation">{sarah.intro.note}</p>
+        {index === 0 && <p className="demo-orientation">{sarah.intro.educationalNote}</p>}
         <details ref={overview} className="sarah-chapter-overview" id="sarah-overview">
           <summary>{sarah.navigation.overview}</summary>
           <ol>{sarah.chapters.map(({ id, title }, i) => <li key={id}>

@@ -3,7 +3,8 @@
     "heading": "Möt konstruktören",
     "bio": "Sarah är mekanikkonstruktör hos en tillverkare av serviceutrustning. Hon gillar när sambanden går ihop och blir ännu mer nyfiken när de inte gör det.",
     "brief": "Vi behöver en lätt aluminiumvagn med hopfällbar ram, stora hjul och teleskophandtag.",
-    "note": "Fiktivt utbildningsfall med antagna krav och mål, förenklade beräkningar och simulerade provresultat."
+    "note": "Fiktivt utbildningsfall med antagna krav och mål, förenklade beräkningar och simulerade provresultat.",
+    "educationalNote": "Ett utbildningsfall med antagna krav och mål, förenklade beräkningar och simulerade provresultat."
   },
   "ui": [
     "Vad vet vi hittills?",
@@ -25,7 +26,7 @@
     "Oklart eller ännu ej undersökt",
     "Genomförbar under provade villkor",
     "Utreds inte vidare",
-    "Fiktivt underlag"
+    "Projektets antaganden och simulerade prov"
   ],
   "principles": [
     "Kartlägg lösningsrymden",
@@ -475,7 +476,7 @@
       "title": "Spara kunskapen för nästa projekt",
       "scene": "”Vi trodde att vi skulle välja rätt vagn”, säger Sarah. ”Vi behövde förstå vilka vagnar som kan fungera, varför och var deras begränsningar finns.”",
       "answers": [
-        "Företaget har ett motiverat arkitekturval och kan följa vägen dit. Resultaten gäller för det fiktiva projektets antaganden om last, konfiguration och förvaring.",
+        "Företaget har ett motiverat arkitekturval och kan följa vägen dit. Resultaten gäller under projektets antaganden om last, konfiguration och förvaring.",
         "Vilken kunskap kan vi använda igen om nästa servicebil, last eller marknad ser annorlunda ut?",
         "Spara gränserna och deras antaganden, kompatibla måttpar, kraft- och stabilitetsmodeller, kärvningen i B samt begränsningar hos verktyg och leverantörer. Skriv upp vad som återstår att verifiera och vilket beslut varje kontroll kan göra aktuellt igen. Ett bredare förvaringsfack eller en annan tillverkningsprocess kan göra panel- eller saxvarianten intressant på nytt.",
         "Nästa team får både ett vagnförslag och underlag för att förstå vilka andra lösningar som kan fungera under andra förutsättningar.",

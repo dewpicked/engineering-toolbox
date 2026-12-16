@@ -6,7 +6,7 @@
       "eyebrow": "Beyond the Checklist",
       "description": "Follow Oscar’s project manager as she turns uncertainty into better decisions about what the team can commit to.",
       "intro": "Pam manages the e-bike carrier project from Oscar’s story. Follow her through a launch-date request, a contested rig slot and a concept review where the next commitment matters more than the checklist.",
-      "fiction": "The project, simulated trials and technical conclusions follow Oscar’s case. Meetings, roles, project budgets and governance decisions added here are fictional examples.",
+      "educationalNote": "An educational case study based on Oscar’s e-bike carrier project, seen from the project manager’s perspective.",
       "attribution": "Cooper describes conditional gates and overlapping development phases. “Leaky Gate” is the label used in this story for controlled overlap and explicit follow-up. Pam’s dashboard and the generic checker are Engineering Toolbox interpretations.",
       "start": "Start Pam’s story",
       "chapters": "Chapters",
@@ -31,6 +31,7 @@
       "action": "Start your journey with Oscar"
     },
     "language": "Language",
+    "switchLanguage": "Switch to Swedish",
     "sarahStory": {
       "entry": "Meet Set-Based Sarah",
       "title": "The Adventures of Set-Based Sarah",
@@ -56,6 +57,7 @@
     "about": "About",
     "missing": "Page not found",
     "home": "Back to home",
+    "navHome": "Home",
     "heroLabel": "Product development methods",
     "heroCopy": "Find practical methods for solving engineering design problems.",
     "explore": "Explore methods",
@@ -123,7 +125,7 @@
       "eyebrow": "Bortom checklistan",
       "description": "Följ Oscars projektledare när hon hanterar osäkerhet och förbereder beslut om vad gruppen kan åta sig.",
       "intro": "Pam leder utvecklingen av elcykelhållaren i Oscars berättelse. Följ henne från kravet på ett lanseringsdatum, via kampen om provriggen, till konceptbeslutet där nästa åtagande väger tyngre än checklistan.",
-      "fiction": "Projektet, de simulerade proven och de tekniska slutsatserna följer Oscars fall. Tillagda möten, roller, projektbudgetar och styrbeslut är fiktiva exempel.",
+      "educationalNote": "Ett utbildningsfall som följer Oscars projekt med elcykelhållaren ur projektledarens perspektiv.",
       "attribution": "Cooper beskriver villkorade beslutspunkter och överlappande utvecklingsfaser. ”Leaky Gate” är benämningen i berättelsen för kontrollerad överlappning med uttrycklig uppföljning. Pams lägesbild och den generella bedömningsmallen är Engineering Toolbox egna tillämpningar.",
       "start": "Börja läsa om Pam",
       "chapters": "Kapitel",
@@ -148,6 +150,7 @@
       "action": "Följ med Oscar"
     },
     "language": "Språk",
+    "switchLanguage": "Byt till engelska",
     "sarahStory": {
       "entry": "Möt Set-Based Sarah",
       "title": "Set-Based Sarahs äventyr",
@@ -173,6 +176,7 @@
     "about": "Om verktyget",
     "missing": "Sidan hittades inte",
     "home": "Till startsidan",
+    "navHome": "Startsida",
     "heroLabel": "Metoder för produktutveckling",
     "heroCopy": "Hitta praktiska metoder för att lösa problem inom produktutveckling.",
     "explore": "Utforska metoder",

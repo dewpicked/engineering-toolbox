@@ -1,7 +1,8 @@
 import { methodUrl, pamUrl, principleUrl } from '../catalog.js';
 import { useLocale } from '../LocaleContext.js';
 import Oscar from '../components/Oscar.jsx';
-import { PamDiagram, PamPortrait } from './Illustrations.jsx';
+import { PamPortrait } from './Illustrations.jsx';
+import PamDiagram from './PamDiagram.jsx';
 import { chapters, references } from './story.js';
 
 const dashboard = {
@@ -9,7 +10,7 @@ const dashboard = {
     areas: ['Mandate', 'User needs', 'Requirements', 'Feasibility', 'Risk understanding', 'Cost and business', 'Manufacturing', 'Resources and schedule', 'Open commitments'],
     status: ['Supported for this decision', 'Partly supported', 'Yet to investigate', 'Evidence shows a problem', 'Critical uncertainty'],
     views: {
-      3: ['Execution report: on plan in this fictional review. Readiness: plan the trials and hold tooling.', [0,1,1,2,4,1,2,0,1]],
+      3: ['The project is on schedule. Plan the trials and hold off on tooling.', [0,1,1,2,4,1,2,0,1]],
       6: ['The simulated screen supports further verification of B. C’s instability remains evidence against the current tilt concept.', [0,1,1,1,4,1,2,0,1]],
       8: ['Conditional Go for verification. PM-01 carries forward. Tooling and production release remain outside the approved scope.', [0,1,1,1,4,1,2,0,0]],
       10: ['B remains provisional. PM-01 remains open. Fit, retention, manufacturing and updated estimates still need evidence.', [0,1,1,1,4,1,1,0,0]],
@@ -19,8 +20,8 @@ const dashboard = {
     areas: ['Mandat', 'Användarbehov', 'Krav', 'Genomförbarhet', 'Riskförståelse', 'Kostnad och affär', 'Tillverkning', 'Resurser och tidplan', 'Öppna åtaganden'],
     status: ['Underbyggt för beslutet', 'Delvis underbyggt', 'Ännu inte undersökt', 'Underlaget visar ett problem', 'Kritisk osäkerhet'],
     views: {
-      3: ['Projektuppföljning: enligt plan vid den fiktiva avstämningen. Beslutsberedskap: planera proven och avvakta med verktyg.', [0,1,1,2,4,1,2,0,1]],
-      6: ['De simulerade proven ger stöd för fortsatt verifiering av B. Instabiliteten talar mot nuvarande tiltkoncept C.', [0,1,1,1,4,1,2,0,1]],
+      3: ['Projektet ligger enligt tidplan. Planera proven och avvakta med verktygsbeställning.', [0,1,1,2,4,1,2,0,1]],
+      6: ['De simulerade proven ger stöd för fortsatt verifiering av B. Instabiliteten talar mot C i dess nuvarande utförande.', [0,1,1,1,4,1,2,0,1]],
       8: ['Conditional Go för verifiering. PM-01 förs vidare. Verktyg och produktionsfrisläppning ligger utanför beslutet.', [0,1,1,1,4,1,2,0,0]],
       10: ['B är fortfarande preliminärt. PM-01 är öppet. Passning, fasthållning, tillverkning och uppdaterade kalkyler kräver fortsatt underlag.', [0,1,1,1,4,1,1,0,0]],
     },
@@ -83,7 +84,7 @@ export default function PamStory() {
       <p>{copy.intro}</p><a className="button" href={pamUrl(chapters[0].id)}>{copy.start} →</a></div>
       <PamPortrait />
     </header>
-    <p className="pam-note">{copy.fiction}</p>
+    <p className="pam-note">{copy.educationalNote}</p>
     {jump}
     <section className="pam-related"><a href="/demo">{demo.title} →</a><a href="/stage-gate-checker">Stage-Gate Checker →</a></section>
     <section className="pam-refs"><h2 className="section-title">{copy.sources}</h2><p>{copy.attribution}</p>
@@ -102,7 +103,7 @@ export default function PamStory() {
           <div><p>{situation}</p><p>{reasoning}</p></div>
         </div>
         <p>{action}</p>
-        <PamDiagram title={topic} index={index} labels={labels} />
+        <PamDiagram title={topic} chapter={chapter.id} labels={labels} />
         {index === 6 && <GateExamples language={language} />}
         <p className="pam-outcome">{outcome}</p>
         <Dashboard language={language} index={index} title={copy.dashboard} />

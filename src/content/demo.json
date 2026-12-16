@@ -547,7 +547,8 @@
             "High / unverified"
           ]
         ],
-        "caption": "Importance reflects the effect of being wrong. Evidence remains weak or absent in this illustrative case."
+        "caption": "Importance reflects the effect of being wrong. Evidence remains weak or absent in this illustrative case.",
+        "webCaption": "Importance reflects the effect of being wrong. At this stage, evidence remains weak or absent."
       },
       "story": {
         "phase": "learn",
@@ -598,7 +599,8 @@
             "Reject above 80 N · revisit the loading aid for D."
           ]
         ],
-        "caption": "All figures and observations are fictional. Follow-up should include different user capabilities and bike geometries."
+        "caption": "All figures and observations are fictional. Follow-up should include different user capabilities and bike geometries.",
+        "webCaption": "Follow-up should include different user capabilities and bike geometries."
       },
       "art": {
         "variant": "experiment",
@@ -775,7 +777,7 @@
     "decide": "Decide",
     "optimise": "Optimise"
   },
-  "orientation": "This case follows one project. Oscar revisits earlier decisions when the evidence changes.",
+  "orientation": "An educational case study following Oscar through one e-bike carrier project. He revisits earlier decisions as the evidence changes.",
   "intro": {
     "heading": "Meet Oscar",
     "setup": "Oscar is a mechanical product development engineer at a bicycle carrier manufacturer. He likes clever mechanisms, CAD and coffee. On Monday morning, his product manager brings him an assignment.",
