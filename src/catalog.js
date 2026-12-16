@@ -17,6 +17,8 @@ export function resolveRoute(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/') return { page: 'home', title: 'Engineering Toolbox' };
   if (path === sarahUrl() || path === '/sara') return { page: 'sarah', title: 'The Adventures of Set-Based Sarah' };
+  if (path === pamUrl()) return { page: 'pam', title: 'The Adventures of Project Manager Pam' };
+  if (path === '/stage-gate-checker') return { page: 'gateChecker', title: 'Stage-Gate Checker' };
   if (path === '/demo') return { page: 'demo', title: 'Demo' };
   if (path === '/methods') return { page: 'library', title: 'Method Library' };
   if (path === '/objectives') return { page: 'objectives', title: 'I want to…' };
@@ -75,6 +77,10 @@ export function sarahUrl(chapter) {
   return chapter ? '/sarah?' + new URLSearchParams({ chapter }) : '/sarah';
 }
 
+export function pamUrl(chapter) {
+  return chapter ? '/pam?' + new URLSearchParams({ chapter }) : '/pam';
+}
+
 export function methodContext(search) {
   const from = new URLSearchParams(search).get('from');
   if (from?.startsWith('/methods?') || from === '/methods') {
@@ -89,6 +95,8 @@ export function methodContext(search) {
   if (from && /^\/sarah?\?chapter=[a-z]+(?:-[a-z]+)*$/.test(from)) {
     return { href: from, label: 'backSarah' };
   }
+  if (from && /^\/pam\?chapter=[a-z]+(?:-[a-z]+)*$/.test(from)) return { href: from, label: 'backPam' };
+  if (from && /^\/stage-gate-checker(?:#[a-z]+(?:-[a-z]+)*)?$/.test(from)) return { href: from, label: 'backGate' };
   if (principles.articles.some(article => from === principleUrl(article.id))) {
     return { href: from, label: 'backPrinciple' };
   }

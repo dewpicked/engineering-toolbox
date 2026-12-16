@@ -1,8 +1,10 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
+import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, pamUrl, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
 import Demo from './components/Demo.jsx';
 import { SarahEntrySketch } from './sarah/Illustrations.jsx';
+import { PamEntrySketch } from './pam/Illustrations.jsx';
+import './pam/pam.css';
 import BikeCarrierSketch from './components/BikeCarrierSketch.jsx';
 import TechnicalSketch from './components/TechnicalSketch.jsx';
 import Blueprint from './components/Blueprint.jsx';
@@ -16,6 +18,8 @@ import './style.css';
 
 const route = resolveRoute(location.pathname);
 const SarahStory = lazy(() => import('./sarah/SarahStory.jsx'));
+const PamStory = lazy(() => import('./pam/PamStory.jsx'));
+const GateChecker = lazy(() => import('./gates/GateChecker.jsx'));
 
 function Mark() {
   return <span className="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>;
@@ -32,6 +36,8 @@ function App() {
       library: text.library,
       demo: locale.demo.title,
       sarah: text.sarahStory.title,
+      pam: text.pam.title,
+      gateChecker: 'Stage-Gate Checker',
       objectives: text.objectives,
       method: locale.methods.find(entry => entry.id === route.data?.id)?.title,
       recommendations: locale.objectives.find(entry => entry.id === route.data?.id)?.title,
@@ -54,6 +60,8 @@ function App() {
     { page: 'principles', detail: 'principle', href: principleUrl(), label: principles.title },
     { page: 'demo', href: '/demo', label: text.oscarStory },
     { page: 'sarah', href: sarahUrl(), label: text.sarahStory.navigation },
+    { page: 'pam', href: pamUrl(), label: text.pam.navigation },
+    { page: 'gateChecker', href: '/stage-gate-checker', label: 'Stage-Gate Checker' },
   ];
   return <LocaleContext.Provider value={locale}>
     <a href="#main" className="skip">{text.skip}</a>
@@ -82,6 +90,8 @@ function Page() {
     case 'library': return <Library />;
     case 'demo': return <Demo />;
     case 'sarah': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><SarahStory /></Suspense>;
+    case 'pam': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><PamStory /></Suspense>;
+    case 'gateChecker': return <Suspense fallback={<p role="status">{text.sarahStory.loading}</p>}><GateChecker /></Suspense>;
     case 'objectives': return <Objectives />;
     case 'principles': return <PrinciplesOverview />;
     case 'principle': return <PrincipleArticle article={principles.articles.find(article => article.id === route.data.id)} />;
@@ -138,6 +148,11 @@ function Home() {
     <a className="demo-entry" href={sarahUrl()} title={text.sarahStory.action} data-category="Define functions">
       <SarahEntrySketch />
       <span className="demo-entry-copy"><strong>{text.sarahStory.entry}</strong><span>{text.sarahStory.description}</span></span>
+      <span className="demo-entry-arrow" aria-hidden="true">→</span>
+    </a>
+    <a className="demo-entry" href={pamUrl()} data-category="Define functions">
+      <PamEntrySketch />
+      <span className="demo-entry-copy"><strong>{text.pam.title}</strong><span>{text.pam.description}</span></span>
       <span className="demo-entry-arrow" aria-hidden="true">→</span>
     </a>
     <section id="about" className="about-section" aria-labelledby="about-title">

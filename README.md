@@ -73,3 +73,29 @@ Open the deployed HTTPS URL in Safari on iPhone or Chrome on Android. To launch 
 ## Languages
 
 The app starts in English and saves the selected language in the browser. Shared interface labels are in `src/content/interface.json`. Swedish method and objective translations use the existing IDs in `src/content/sv/`. Use the same method IDs for translated diagrams and recommendation reasons. Routes and category filter values are shared across languages. Reference titles stay in their published language.
+
+## Project Manager Pam and Stage-Gate Checker
+
+Pam’s story is available at `/pam` with shareable chapter links, and the standalone checker at `/stage-gate-checker`. Both use the shared English and Swedish language preference. The story, artwork and dashboard live in `src/pam/`. The checker separates bilingual gate definitions (`templates.js`), data and state rules (`model.js`), presentation, and A4 reporting (`report.js`). It uses the existing PDF engine on demand.
+
+The five generic gate templates have twelve questions each. Assessments store separate deliverable and knowledge responses keyed by stable item ID. JSON files include a schema version and a copy of the exact gate template used. Import validates the file, creates a new local copy and shows differences from current templates. Prior assessments and their decisions remain in the browser when a follow-up is created. Open issues retain their IDs and history, with prior acceptance records and restrictions visible while review at the new gate is pending. Coverage counts measure questionnaire progress only.
+
+The checker stores assessments in local storage for this browser profile and device. It saves edits locally as they are entered and offers explicit save, export, import and delete actions. Use JSON for a portable backup. Reports and AI prompts are built locally. The initial checker has no accounts, collaboration, custom gate editor or network submission.
+
+### Pam’s continuity map
+
+Oscar’s original demonstration is the source for technical evidence. Pam’s organisational roles, meetings, budget figures, issue PM-01 and steering decisions are fictional additions. The chapter metadata links Pam back to Oscar’s corresponding steps.
+
+| Pam chapter | Oscar chapters and canonical evidence |
+| --- | --- |
+| What are we committing to? | 1–4. A ramp was requested. The need is independent e-bike loading in a typical parking space. The documented vehicle towbar limit is binding. |
+| A plan for the unknown | 3 and 5. Parking and handling scenarios inform provisional technical limits. Pam’s schedule and resource assumptions are fictional. |
+| Three parallel journeys | 3, 5–6 and 8–11. Requirements evolve alongside functional analysis, four working principles and assumptions to test. |
+| Everything is green | 5, 9–10. A draft specification and sketches precede the simulated evidence. The green schedule is fictional. |
+| The expensive experiment | 10–11. A requires 1.50 m at 72 N. B requires 0.85 m at 54 N. C loses contact at one support. D reaches 112 N. Limits are provisional 80 N and 0.90 m. The economic example is separate and fictional. |
+| The Wedding March | 9 and 11–12. A ramp, B assisted platform, C tilt and D detachable modules. Eligibility is checked before preferences. A can re-enter if 1.50 m becomes acceptable. |
+| Beyond the Checklist | 5 and 10–12. B clears the simulated loading screen only. R1 payload, R7 fit, R8 retention and R9 durability retain their original meaning. R4–R6 and R10 remain provisional targets. |
+| The Leaky Gate | 11–13. R7 and R8 remain open. PM-01, ownership, permitted overlap, escalation and tooling restrictions are fictional governance examples. |
+| The difficult decision | 11–12. Oscar provisionally advances B for verification. The fictional Conditional Go authorises the same limited direction. |
+| Managing the change | 12–13. Standard assistance, integrated guides and fewer assembly operations are concept refinements. R3 is unaltered in the story. R10 is an illustrative direct manufacturing cost target of €180 at the agreed volume. |
+| Knowledge delivered | 13 and ending. Verify handling, clearance, stability, fit, retention and durability and update cost and assembly estimates before detailed engineering. The project ends at provisional concept selection. |
