@@ -153,7 +153,17 @@ function Home() {
     </a>
     <section id="about" className="about-section" aria-labelledby="about-title">
       <h2 id="about-title" className="section-title">{about.title}</h2>
+      <p className="about-opening"><strong>{about.opening}</strong></p>
       {about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      <footer className="about-signature">
+        <p><strong>{about.author.name}</strong><br />{about.author.role}</p>
+        <a href={about.author.linkedIn} target="_blank" rel="noopener noreferrer" aria-label={about.author.newTabLabel}>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M1.2 0h13.6c.7 0 1.2.5 1.2 1.2v13.6c0 .7-.5 1.2-1.2 1.2H1.2C.5 16 0 15.5 0 14.8V1.2C0 .5.5 0 1.2 0Zm1.2 6.1v7.5h2.3V6.1H2.4Zm1.2-3.7a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Zm2.9 3.7v7.5h2.3V9.9c0-1 .2-1.9 1.4-1.9 1.2 0 1.2 1.1 1.2 2v3.6h2.3V9.4c0-2.1-.4-3.5-2.7-3.5-.9 0-1.7.4-2.1 1.2h-.1v-1H6.5Z" fillRule="evenodd" />
+          </svg>
+          LinkedIn
+        </a>
+      </footer>
     </section>
   </>;
 }

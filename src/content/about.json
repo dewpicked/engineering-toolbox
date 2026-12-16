@@ -1,8 +1,17 @@
 {
   "title": "About Engineering Toolbox",
+  "opening": "Good product development begins with curiosity.",
   "paragraphs": [
-    "Engineers have long been masters at solving the wrong problem. A well-defined problem doesn’t happen by chance. It takes structured work.",
-    "Even skilled engineers can lack the tools to determine which problem is worth solving. I created Engineering Toolbox to make that work easier. The methods help you explore needs, test assumptions and define the problem before choosing a solution.",
-    "The toolbox is for anyone involved in development, whatever their role. Each method page gives you an overview. To understand a method in more depth and get more out of it, start with the references on its page."
-  ]
+    "We engineers are sometimes world champions at solving the wrong problems. Product development is about more than finding elegant technical solutions. It is about understanding needs, exploring possibilities, challenging assumptions, building knowledge and making informed decisions.",
+    "After more than 20 years in product development, I have seen the difference a structured approach can make. Yet many valuable engineering methods and principles are not always readily accessible in everyday engineering practice. That is why I created Engineering Toolbox.",
+    "Here, you can explore engineering methods and design principles, follow Oscar, Sarah and Pam through different development challenges, and use practical tools to support your own projects.",
+    "The ambition is not to prescribe a development process, but to inspire a more thoughtful, creative and knowledge-driven approach to engineering.",
+    "The material is freely accessible to anyone curious about product development, regardless of experience or professional role. References to established literature are provided for those who wish to explore the subject further."
+  ],
+  "author": {
+    "name": "Niklas Dahlberg",
+    "role": "Product Developer",
+    "linkedIn": "https://www.linkedin.com/in/niklas-dahlberg-8900b730",
+    "newTabLabel": "LinkedIn (opens in a new tab)"
+  }
 }

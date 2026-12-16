@@ -24,7 +24,7 @@ const locales = {
         recommendations: objective.recommendations.map(entry => ({ ...entry, reason: reasons[entry.method] })),
       };
     }),
-    about: swedishAbout,
+    about: { ...swedishAbout, author: { ...englishAbout.author, ...swedishAbout.author } },
     demo: swedishDemo,
     diagrams: swedishDiagrams,
     principles: {

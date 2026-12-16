@@ -217,6 +217,19 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 }
 .about-section p { max-width: 68ch; color: var(--muted); line-height: 1.65; }
 .about-section p + p { margin-top: .75rem; }
+.about-opening strong, .about-signature strong { color: var(--ink); }
+.about-signature { display: grid; justify-items: start; gap: .25rem; margin-top: 1.15rem; }
+.about-signature p { line-height: 1.45; }
+.about-signature a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 24px;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.about-signature a:hover { text-decoration: underline; }
 .site-footer a[href="/#about"]:hover { text-decoration: underline; }
 
 .language-toggle {

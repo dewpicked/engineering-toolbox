@@ -1,8 +1,15 @@
 {
   "title": "Om Engineering Toolbox",
+  "opening": "Bra produktutveckling börjar med nyfikenhet.",
   "paragraphs": [
-    "Ingenjörer har länge varit mästare på att lösa fel problem. Ett väldefinierat problem är ingen slump. Det är resultatet av strukturerat arbete.",
-    "Även skickliga ingenjörer kan sakna verktyg för att avgöra vilket problem som är värt att lösa. Jag skapade Engineering Toolbox för att göra det arbetet lättare. Metoderna hjälper dig att undersöka behov, pröva antaganden och formulera problemet innan du väljer en lösning.",
-    "Verktyget är till för alla som arbetar med utveckling, oavsett roll. Metodbeskrivningarna ger en överblick. Vill du förstå en metod på djupet och få ut mer av den, kan du läsa vidare i källorna på respektive metodsida."
-  ]
+    "Vi ingenjörer är ibland världsmästare på att lösa fel problem. Produktutveckling handlar om mer än att hitta eleganta tekniska lösningar. Det handlar om att förstå behov, utforska möjligheter, utmana antaganden, bygga kunskap och fatta välgrundade beslut.",
+    "Efter mer än 20 år inom produktutveckling har jag sett vilken skillnad ett strukturerat arbetssätt kan göra. Samtidigt är många värdefulla metoder och principer inte alltid så lättillgängliga i det dagliga ingenjörsarbetet. Det var därför jag skapade Engineering Toolbox.",
+    "Här kan du utforska metoder och designprinciper, följa Oscar, Sarah och Pam genom olika utvecklingsutmaningar och använda praktiska verktyg som stöd i dina egna projekt.",
+    "Ambitionen är inte att föreskriva en utvecklingsprocess, utan att inspirera till ett mer medvetet, kreativt och kunskapsdrivet ingenjörsarbete.",
+    "Materialet är fritt tillgängligt för alla som är nyfikna på produktutveckling, oavsett erfarenhet eller yrkesroll. För den som vill fördjupa sig finns referenser till etablerad litteratur."
+  ],
+  "author": {
+    "role": "Produktutvecklare",
+    "newTabLabel": "LinkedIn (öppnas i en ny flik)"
+  }
 }
