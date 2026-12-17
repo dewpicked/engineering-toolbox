@@ -342,21 +342,18 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
   border-radius: var(--radius);
 }
 .home-heading-copy { padding: clamp(1rem, 4vw, 3rem); }
-.home-heading .blueprint {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  height: 100%;
-  background-image: linear-gradient(#236b9820 1px, transparent 1px), linear-gradient(90deg, #236b9820 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(90deg, transparent, black 15%);
+.home-heading .hero-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, black 7%, black 98%, transparent),
+    linear-gradient(180deg, transparent, black 9%, black 91%, transparent);
+  mask-composite: intersect;
 }
-.home-heading .blueprint svg { width: 100%; max-height: 265px; }
 @media (max-width: 620px) {
   .home-heading { grid-template-columns: minmax(0, 1fr); }
   .home-heading-copy { padding-bottom: .35rem; }
-  .home-heading .blueprint { mask-image: linear-gradient(180deg, transparent, black 20%); }
-  .home-heading .blueprint svg { max-height: 130px; }
+  .home-heading .hero-illustration { justify-self: center; max-width: 480px; }
 }
 .home-heading .eyebrow { color: var(--blue); font-size: .73rem; margin-bottom: .5rem; }
 .home-heading p { max-width: 46ch; font-size: clamp(1rem, 2vw, 1.15rem); }
