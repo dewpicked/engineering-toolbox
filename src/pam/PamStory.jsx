@@ -71,7 +71,7 @@ function LegacyAssessmentDownload({ language }) {
     const url = URL.createObjectURL(new Blob([backup], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'engineering-toolbox-assessments.json';
+    link.download = 'pd-toolbox-assessments.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

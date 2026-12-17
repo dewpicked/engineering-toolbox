@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, pamUrl, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
+import Oscar from './components/Oscar.jsx';
 import Demo from './components/Demo.jsx';
 import LanguageToggle from './components/LanguageToggle.jsx';
 import { SarahEntrySketch } from './sarah/Illustrations.jsx';
@@ -15,6 +16,9 @@ import { PrincipleArticle, PrinciplesOverview } from './components/Principles.js
 import { LocaleContext, useLocale } from './LocaleContext.js';
 import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
+
+const brand = 'The Product Development Toolbox';
+const wordmark = 'Product Development Toolbox';
 
 const route = resolveRoute(location.pathname);
 if (route.redirect) location.replace(route.redirect);
@@ -44,8 +48,23 @@ function App() {
       principle: principles.articles.find(entry => entry.id === route.data?.id)?.title,
       missing: text.missing,
     };
-    document.title = titles[route.page] ? titles[route.page] + ' | Engineering Toolbox' : 'Engineering Toolbox';
-    document.querySelector('meta[name="description"]').content = text.heroCopy;
+    const pageTitle = titles[route.page];
+    document.title = pageTitle ? `${pageTitle} | ${brand}` : `${brand} | ${text.seoTitle}`;
+    document.querySelector('meta[name="description"]').content = text.seoDescription;
+    document.querySelector('meta[property="og:title"]').content = document.title;
+    document.querySelector('meta[property="og:description"]').content = text.seoDescription;
+    document.querySelector('meta[property="og:locale"]').content = language === 'sv' ? 'sv_SE' : 'en_GB';
+    const primaryOrigin = document.querySelector('meta[name="pd-toolbox-primary-origin"]')?.content;
+    if (primaryOrigin && route.page !== 'missing' && !route.redirect) {
+      const canonical = document.querySelector('link[rel="canonical"]') ?? document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = new URL(location.pathname.replace(/\/+$/, '') || '/', primaryOrigin).href;
+      document.head.append(canonical);
+      const ogUrl = document.querySelector('meta[property="og:url"]') ?? document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      ogUrl.content = canonical.href;
+      document.head.append(ogUrl);
+    }
   }, [language, locale, text, principles]);
 
   function toggleLanguage() {
@@ -63,7 +82,7 @@ function App() {
     <a href="#main" className="skip">{text.skip}</a>
     <header className="site-header">
       <div className="shell header-layout">
-        <a className="brand" href="/"><Mark />Engineering Toolbox</a>
+        <a className="brand" href="/"><Mark />{wordmark}</a>
         <nav className="main-nav" aria-label={text.navigation}>
           {destinations.map(({ page, detail, href, label }) => <a key={page} href={href}
             aria-current={route.page === page ? 'page' : route.page === detail ? 'location' : undefined}>{label}</a>)}
@@ -72,7 +91,7 @@ function App() {
       </div>
     </header>
     <main id="main" className="shell" tabIndex="-1"><Page /></main>
-    <footer className="site-footer"><div className="shell"><a href="/#about">{text.about}</a></div></footer>
+    <footer className="site-footer"><div className="shell"><span>{brand}</span><a href="/#about">{text.about}</a></div></footer>
   </LocaleContext.Provider>;
 }
 
@@ -101,7 +120,8 @@ function Home() {
   return <>
     <header className="page-heading home-heading">
       <div className="home-heading-copy">
-        <h1>Engineering Toolbox</h1>
+        <p className="eyebrow">{text.heroEyebrow}</p>
+        <h1>{wordmark}</h1>
         <p>{text.heroCopy}</p>
       </div>
       <Blueprint />
@@ -124,21 +144,26 @@ function Home() {
         <span className="entry-action">{text.principlesAction} <span aria-hidden="true">→</span></span>
       </a>
     </div>
-    <a className="demo-entry" href="/demo?step=1" data-category="Define functions">
-      <span className="sketch-tile demo-entry-sketch"><BikeCarrierSketch compact /></span>
-      <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{text.oscarByline}</span></span>
-      <span className="demo-entry-arrow" aria-hidden="true">→</span>
-    </a>
-    <a className="demo-entry" href={sarahUrl()} title={text.sarahStory.action} data-category="Define functions">
-      <SarahEntrySketch />
-      <span className="demo-entry-copy"><strong>{text.sarahStory.entry}</strong><span>{text.sarahStory.description}</span></span>
-      <span className="demo-entry-arrow" aria-hidden="true">→</span>
-    </a>
-    <a className="demo-entry" href={pamUrl()} data-category="Define functions">
-      <PamEntrySketch />
-      <span className="demo-entry-copy"><strong>{text.pam.title}</strong><span>{text.pam.description}</span></span>
-      <span className="demo-entry-arrow" aria-hidden="true">→</span>
-    </a>
+    <section className="home-stories" aria-labelledby="stories-title">
+      <h2 id="stories-title" className="section-title">{text.storiesHeading}</h2>
+      <a className="demo-entry" href="/demo?step=1" data-category="Define functions">
+        <span className="sketch-tile demo-entry-sketch oscar-entry-sketch" aria-hidden="true">
+          <Oscar /><BikeCarrierSketch compact />
+        </span>
+        <span className="demo-entry-copy"><strong>{demo.title}</strong><span>{text.oscarByline}</span></span>
+        <span className="demo-entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <a className="demo-entry" href={sarahUrl()} title={text.sarahStory.action} data-category="Define functions">
+        <SarahEntrySketch />
+        <span className="demo-entry-copy"><strong>{text.sarahStory.title}</strong><span>{text.sarahStory.description}</span></span>
+        <span className="demo-entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <a className="demo-entry" href={pamUrl()} data-category="Define functions">
+        <PamEntrySketch />
+        <span className="demo-entry-copy"><strong>{text.pam.title}</strong><span>{text.pam.description}</span></span>
+        <span className="demo-entry-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
     <section id="about" className="about-section" aria-labelledby="about-title">
       <h2 id="about-title" className="section-title">{about.title}</h2>
       <p className="about-opening"><strong>{about.opening}</strong></p>

@@ -35,7 +35,7 @@
           "id": "three-principles",
           "title": "Tre principer för Set-Based Concurrent Engineering",
           "paragraphs": [
-            "Sobek, Ward och Liker beskriver tre arbetssätt i sin studie av Toyota. Exemplen nedan tillämpar principerna på cykelhållaren i Engineering Toolbox."
+            "Sobek, Ward och Liker beskriver tre arbetssätt i sin studie av Toyota. Exemplen nedan tillämpar principerna på cykelhållaren i The Product Development Toolbox."
           ],
           "topics": [
             { "title": "1. Kartlägg lösningsrymden", "paragraph": "Identifiera rimliga lösningsfamiljer, vilka parametrar som kan varieras och vilka gränser som spelar roll. För en ramp kan det vara lutning, arbetslängd och mått i hopfällt läge. För en lyftplattform kan det vara lyftrörelse, intervallet för lasthjälp och lasten på dragkroken. Markera var det finns belägg och var gränsen fortfarande bygger på ett antagande." },

@@ -1,6 +1,6 @@
-# Engineering Toolbox
+# The Product Development Toolbox
 
-Engineering Toolbox is a static reference app for design engineers. Browse and search the **Method Library** or use **I want to…** to find methods for an engineering objective. Both entry points open the same method pages. Recommendations explain when each method can help and are optional.
+The Product Development Toolbox is a static reference app for design engineers. Browse and search the **Method Library** or use **I want to…** to find methods for an engineering objective. Both entry points open the same method pages. Recommendations explain when each method can help and are optional.
 
 ## Start locally
 
@@ -95,3 +95,9 @@ Oscar’s original demonstration is the source for technical evidence. Pam’s o
 | The difficult decision | 11–12. Oscar provisionally advances B for verification. The fictional Conditional Go authorises the same limited direction. |
 | Managing the change | 12–13. Standard assistance, integrated guides and fewer assembly operations are concept refinements. R3 is unaltered in the story. R10 is an illustrative direct manufacturing cost target of €180 at the agreed volume. |
 | Knowledge delivered | 13 and ending. Verify handling, clearance, stability, fit, retention and durability and update cost and assembly estimates before detailed engineering. The project ends at provisional concept selection. |
+
+### Custom domain
+
+1. In Vercel, add `www.thepdtoolbox.com` and `thepdtoolbox.com` to the existing project. Keep the existing deployment address active during setup.
+2. At the domain registrar, enter the DNS records Vercel lists for those domains. Once both show as verified, configure `thepdtoolbox.com` in Vercel to redirect permanently to `www.thepdtoolbox.com`. Test with a deep link such as `/methods/pugh-matrix`.
+3. After the HTTPS site and redirect work, set the production environment variable `PD_TOOLBOX_DOMAIN_READY=true` in Vercel and redeploy. The build will then publish a sitemap, advertise it in robots.txt, and enable the primary-domain canonical and Open Graph URLs. The redirect is managed in Vercel’s domain settings.

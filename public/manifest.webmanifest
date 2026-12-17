@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Engineering Toolbox",
-  "short_name": "Toolbox",
+  "name": "The Product Development Toolbox",
+  "short_name": "PD Toolbox",
   "description": "Practical product development methods for design engineers.",
   "start_url": "/",
   "scope": "/",

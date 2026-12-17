@@ -33,7 +33,7 @@ main:focus { outline: none; }
 .site-footer .shell { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .header-layout { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; min-height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: -.025em; }
-.mark { display: grid; grid-template-columns: repeat(2, 5px); gap: 3px; padding: 8px; border-radius: 4px; background: var(--blue); }
+.mark { flex-shrink: 0; display: grid; grid-template-columns: repeat(2, 5px); gap: 3px; padding: 8px; border-radius: 4px; background: var(--blue); }
 .mark span { width: 5px; height: 5px; border: 1px solid #fff; border-radius: 1px; }
 .mark span:nth-child(2) { background: var(--surface); }
 .main-nav { display: flex; justify-content: flex-end; gap: 4px; font-size: 14px; font-weight: 650; }
@@ -360,6 +360,7 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
   .home-heading .blueprint { mask-image: linear-gradient(180deg, transparent, black 20%); }
   .home-heading .blueprint svg { max-height: 130px; }
 }
+.home-heading .eyebrow { color: var(--blue); font-size: .73rem; margin-bottom: .5rem; }
 .home-heading p { max-width: 46ch; font-size: clamp(1rem, 2vw, 1.15rem); }
 .entry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 700px) {
@@ -544,11 +545,19 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 }
 
 .bike-carrier-sketch { display: block; width: min(100%, 250px); height: auto; color: var(--sketch-ink); }
-.demo-entry .demo-entry-sketch { width: 108px; height: 54px; }
-.demo-entry-sketch .bike-carrier-sketch { width: 98px; }
-.demo-entry .sarah-entry-sketch { display: flex; justify-content: center; gap: 1px; }
-.sarah-entry-sketch .oscar-portrait { width: 43%; height: auto; }
-.sarah-entry-sketch > svg:last-child { width: 38%; height: 45px; }
+.home-stories { margin-top: 1.65rem; }
+.home-stories .section-title { margin-bottom: .65rem; }
+.home-stories .demo-entry { margin-top: .65rem; padding-block: .75rem; }
+.demo-entry .demo-entry-sketch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: 136px;
+  height: 68px;
+}
+.demo-entry-sketch .oscar-portrait { width: 48%; height: 100%; }
+.demo-entry-sketch > svg:last-child { width: 45%; height: auto; max-height: 85%; }
 .demo-explanation { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .demo-explanation > div { flex: 1 1 16rem; }
 .demo-worked > .bike-carrier-sketch { margin: .35rem auto; }
@@ -572,8 +581,7 @@ h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.06; font-weight: 7
 .demo-slide .demo-output h4 { margin-top: 0; }
 @media (max-width: 620px) {
   .demo-concept-grid { grid-template-columns: minmax(0, 1fr); }
-  .demo-entry .demo-entry-sketch { width: 80px; }
-  .demo-entry-sketch .bike-carrier-sketch { width: 72px; }
+  .demo-entry .demo-entry-sketch { width: 94px; height: 58px; }
   .demo-exhibit .diagram-table th, .demo-exhibit .diagram-table td { min-width: 7rem; }
 }
 .demo-step-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-bottom: .75rem; font-size: .85rem; font-weight: 650; }

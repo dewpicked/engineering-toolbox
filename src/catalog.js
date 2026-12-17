@@ -31,9 +31,9 @@ export function searchMethods(query, category = '', entries = methods, categoryL
 
 export function resolveRoute(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
-  if (path === '/') return { page: 'home', title: 'Engineering Toolbox' };
-  if (path === sarahUrl() || path === '/sara') return { page: 'sarah', title: 'The Adventures of Set-Based Sarah' };
-  if (path === pamUrl()) return { page: 'pam', title: 'The Adventures of Project Manager Pam' };
+  if (path === '/') return { page: 'home', title: 'The Product Development Toolbox' };
+  if (path === sarahUrl() || path === '/sara') return { page: 'sarah', title: 'Set-Based Sarah' };
+  if (path === pamUrl()) return { page: 'pam', title: 'Project Manager Pam' };
   if (path === '/stage-gate-checker') return { page: 'pam', title: 'Pam', redirect: pamUrl('checklist') };
   if (path === '/demo') return { page: 'demo', title: 'Demo' };
   if (path === '/methods') return { page: 'library', title: 'Method Library' };

@@ -35,7 +35,7 @@
           "id": "three-principles",
           "title": "Three principles of Set-Based Concurrent Engineering",
           "paragraphs": [
-            "Sobek, Ward and Liker describe three practices in their study of Toyota. The examples below apply those principles to the Engineering Toolbox bicycle-carrier case."
+            "Sobek, Ward and Liker describe three practices in their study of Toyota. The examples below apply those principles to the bicycle-carrier case in The Product Development Toolbox."
           ],
           "topics": [
             { "title": "1. Map the design space", "paragraph": "Identify plausible solution families, the parameters you can vary and the limits that matter. For a ramp, track its slope, working length and folded envelope. For a lifting platform, track travel, the range of assistance and the loads at the towbar. Record where there is evidence and where the boundary is still a guess." },

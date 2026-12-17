@@ -38,7 +38,7 @@ for (const language of ['en', 'sv']) {
     assert.equal([...pdf.matchAll(/\/Type \/Page\b/g)].length, definition.content.length);
     assert.equal([...pdf.matchAll(/\/MediaBox \[0 0 1280 720\]/g)].length, definition.content.length);
     assert.match(definition.info.title, /Set-Based Sarah/);
-    assert.equal(sarahPdfFilename(language), 'Engineering-Toolbox-Set-Based-Sarah-' + language.toUpperCase() + '.pdf');
+    assert.equal(sarahPdfFilename(language), 'PD-Toolbox-Set-Based-Sarah-' + language.toUpperCase() + '.pdf');
   });
 }
 

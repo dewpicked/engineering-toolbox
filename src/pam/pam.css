@@ -1,7 +1,5 @@
 .pam-hero { display:grid; grid-template-columns:minmax(0, 1fr) minmax(100px, 185px); gap:1.5rem; align-items:center; max-width:860px; }
 .pam-hero svg { width:100%; }
-.demo-entry .pam-entry-sketch { display:flex; align-items:center; justify-content:center; gap:2px; }
-.pam-entry-sketch .oscar-portrait { width:44%; height:100%; }
 .pam-note, .pam-story-body > p, .pam-scene p, .pam-refs p { line-height:1.65; color:var(--muted); }
 .pam-note { margin-bottom:1.5rem; max-width:76ch; }
 .pam-story-layout { display:grid; grid-template-columns:minmax(0, 1fr) 248px; gap:clamp(1rem, 3vw, 2.5rem); align-items:start; }

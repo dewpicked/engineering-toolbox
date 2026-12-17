@@ -4,7 +4,7 @@ import swedish from './content/sv/training.json' with { type: 'json' };
 export const oscarPageSize = { width: 1280, height: 720 };
 export const trainingMono = 'SourceCodePro-Regular.ttf';
 
-const brand = 'Engineering Toolbox';
+const brand = 'The Product Development Toolbox';
 const page = '#f7f6f1';
 const ink = '#233238';
 const muted = '#526067';
@@ -23,7 +23,7 @@ const palette = {
 const projectColors = palette['Define functions'];
 
 export function oscarPdfFilename(language) {
-  return `Engineering-Toolbox-The-Adventures-of-Oscar-${language === 'sv' ? 'SV' : 'EN'}.pdf`;
+  return `PD-Toolbox-The-Adventures-of-Oscar-${language === 'sv' ? 'SV' : 'EN'}.pdf`;
 }
 
 function chapterSlides(step, copy, labels) {

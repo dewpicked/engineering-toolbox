@@ -6,7 +6,7 @@ import { getSarahStory } from './story.js';
 const categories = ['Understand needs', 'Generate concepts', 'Define functions', 'Reduce uncertainty', 'Evaluate and refine'];
 
 export function sarahPdfFilename(language) {
-  return `Engineering-Toolbox-Set-Based-Sarah-${language === 'sv' ? 'SV' : 'EN'}.pdf`;
+  return `PD-Toolbox-Set-Based-Sarah-${language === 'sv' ? 'SV' : 'EN'}.pdf`;
 }
 
 export function buildSarahPresentation(locale, art) {
