@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">The Product Development Toolbox – Logo C</title>
+  <rect width="160" height="160" rx="24" fill="#245563"/>
+  <g fill="none" stroke="#fffdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 40,80 C 55,80 65,71 76,60 C 88,47 98,44 112,44 H 135"/>
+    <path d="M 40,81 C 53,82 63,88 73,100 C 86,115 98,111 110,111 H 123"/>
+    <path d="M 123,32 L 135,44 L 123,56"/>
+    <path d="M 111,99 L 123,111 L 111,123"/>
+  </g>
+  <circle cx="30" cy="81" r="15" fill="#fffdf8"/>
+  <circle cx="30" cy="81" r="9" fill="#f3a623"/>
+</svg>

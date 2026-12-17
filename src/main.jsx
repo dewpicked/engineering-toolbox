@@ -1,3 +1,4 @@
+import logo from './assets/pd-toolbox-logo-c.svg';
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, pamUrl, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
@@ -24,10 +25,6 @@ const route = resolveRoute(location.pathname);
 if (route.redirect) location.replace(route.redirect);
 const SarahStory = lazy(() => import('./sarah/SarahStory.jsx'));
 const PamStory = lazy(() => import('./pam/PamStory.jsx'));
-
-function Mark() {
-  return <span className="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>;
-}
 
 function App() {
   const [language, setLanguage] = useState(readLanguage);
@@ -82,7 +79,7 @@ function App() {
     <a href="#main" className="skip">{text.skip}</a>
     <header className="site-header">
       <div className="shell header-layout">
-        <a className="brand" href="/"><Mark />{wordmark}</a>
+        <a className="brand" href="/"><img className="brand-mark" src={logo} alt="" width="29" height="29" />{wordmark}</a>
         <nav className="main-nav" aria-label={text.navigation}>
           {destinations.map(({ page, detail, href, label }) => <a key={page} href={href}
             aria-current={route.page === page ? 'page' : route.page === detail ? 'location' : undefined}>{label}</a>)}

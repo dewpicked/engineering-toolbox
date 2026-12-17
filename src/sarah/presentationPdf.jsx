@@ -1,3 +1,4 @@
+import logo from '../assets/pd-toolbox-logo-c.svg?raw';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createTrainingPdf } from '../pdf/trainingPdf.js';
 import PrincipleDiagram from '../components/PrincipleDiagram.jsx';
@@ -6,6 +7,7 @@ import { SarahPortrait, TrolleyDrawing } from './Illustrations.jsx';
 import { buildSarahPresentation, sarahPdfFilename } from './presentation.js';
 
 const art = {
+  logo,
   sarah: pose => renderToStaticMarkup(<SarahPortrait pose={pose} />),
   trolley: (family, folded) => renderToStaticMarkup(<TrolleyDrawing family={family} folded={folded} />),
   principle: figure => renderToStaticMarkup(<PrincipleDiagram kind={figure.kind} labels={figure.labels} constructionLines />),

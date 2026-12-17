@@ -476,21 +476,24 @@ export function buildOscarPresentation(locale, art) {
   const { labels } = language === 'sv' ? swedish : english;
   const slides = oscarTrainingSlides(locale);
   return trainingPresentation({
-    title: demo.title + ' – ' + demo.caseTitle, language, slides,
+    title: demo.title + ' – ' + demo.caseTitle, language, slides, logo: art.logo,
     render: slide => renderSlide(slide, { labels, sketch, demo, art }),
   });
 }
 
-function trainingPresentation({ title, language, slides, render }) {
+function trainingPresentation({ title, language, slides, render, logo }) {
   return {
     pageSize: oscarPageSize,
     pageMargins: [margin, 48, margin, 64],
     defaultStyle: { font: 'Roboto', color: ink, lineHeight: 1.07 },
     info: { title, author: brand, language },
-    background: current => ({ canvas: [
-      { type: 'rect', x: 0, y: 0, w: 1280, h: 720, color: page },
-      { type: 'rect', x: margin, y: 30, w: 40, h: 3, color: slides[current - 1]?.colors.accent ?? petrol },
-    ] }),
+    background: current => [
+      { canvas: [
+        { type: 'rect', x: 0, y: 0, w: 1280, h: 720, color: page },
+        { type: 'rect', x: margin, y: 30, w: 40, h: 3, color: slides[current - 1]?.colors.accent ?? petrol },
+      ] },
+      ...(logo ? [{ svg: logo, width: 28, height: 28, absolutePosition: { x: 1188, y: 22 } }] : []),
+    ],
     footer: (current, total) => ({
       margin: [margin, 12, margin, 0],
       stack: [

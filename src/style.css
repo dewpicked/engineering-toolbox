@@ -33,9 +33,7 @@ main:focus { outline: none; }
 .site-footer .shell { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .header-layout { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; min-height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: -.025em; }
-.mark { flex-shrink: 0; display: grid; grid-template-columns: repeat(2, 5px); gap: 3px; padding: 8px; border-radius: 4px; background: var(--blue); }
-.mark span { width: 5px; height: 5px; border: 1px solid #fff; border-radius: 1px; }
-.mark span:nth-child(2) { background: var(--surface); }
+.brand-mark { flex-shrink: 0; width: 29px; height: 29px; }
 .main-nav { display: flex; justify-content: flex-end; gap: 4px; font-size: 14px; font-weight: 650; }
 .main-nav a { display: flex; align-items: center; min-height: 44px; padding: 9px 11px; border-radius: 4px; white-space: nowrap; }
 .main-nav a:hover, .main-nav [aria-current] { background: var(--wash); color: var(--blue); }

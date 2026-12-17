@@ -195,5 +195,5 @@ export function buildSarahPresentation(locale, art) {
     ], { left: 590, right: '*', gap: 55 }),
   ], story.ui[11]);
 
-  return trainingPresentation({ title: `${book.title} – ${book.caseTitle}`, language, slides, render: slide => slide.stack });
+  return trainingPresentation({ title: `${book.title} – ${book.caseTitle}`, language, slides, logo: art.logo, render: slide => slide.stack });
 }

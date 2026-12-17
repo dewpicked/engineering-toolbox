@@ -1,3 +1,4 @@
+import logo from './assets/pd-toolbox-logo-c.svg?raw';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createTrainingPdf } from './pdf/trainingPdf.js';
 import CarrierDrawing from './components/CarrierDrawing.jsx';
@@ -6,6 +7,7 @@ import PrincipleDiagram from './components/PrincipleDiagram.jsx';
 import { buildOscarPresentation, oscarPdfFilename } from './presentation.js';
 
 const art = {
+  logo,
   oscar: pose => renderToStaticMarkup(<Oscar pose={pose} />),
   principle: figure => renderToStaticMarkup(<PrincipleDiagram kind={figure.kind} labels={figure.labels} constructionLines />),
   bike(variant, colors, labels) {
