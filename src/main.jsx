@@ -19,7 +19,6 @@ import { getLocale, readLanguage, saveLanguage } from './locales.js';
 import './style.css';
 
 const brand = 'The Product Development Toolbox';
-const wordmark = 'Product Development Toolbox';
 
 const route = resolveRoute(location.pathname);
 if (route.redirect) location.replace(route.redirect);
@@ -79,7 +78,7 @@ function App() {
     <a href="#main" className="skip">{text.skip}</a>
     <header className="site-header">
       <div className="shell header-layout">
-        <a className="brand" href="/"><img className="brand-mark" src={logo} alt="" width="29" height="29" />{wordmark}</a>
+        <a className="brand" href="/"><img className="brand-mark" src={logo} alt="" width="29" height="29" />{brand}</a>
         <nav className="main-nav" aria-label={text.navigation}>
           {destinations.map(({ page, detail, href, label }) => <a key={page} href={href}
             aria-current={route.page === page ? 'page' : route.page === detail ? 'location' : undefined}>{label}</a>)}
@@ -118,7 +117,7 @@ function Home() {
     <header className="page-heading home-heading">
       <div className="home-heading-copy">
         <p className="eyebrow">{text.heroEyebrow}</p>
-        <h1>{wordmark}</h1>
+        <h1>{brand}</h1>
         <p>{text.heroCopy}</p>
       </div>
       <Blueprint />
