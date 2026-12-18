@@ -1,6 +1,7 @@
 import logo from './assets/pd-toolbox-logo-c.svg';
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import { categories, libraryFilters, libraryGroups, libraryUrl, objectiveMethods, pamUrl, principleUrl, resolveRoute, sarahUrl } from './catalog.js';
 import Oscar from './components/Oscar.jsx';
 import Demo from './components/Demo.jsx';
@@ -88,6 +89,7 @@ function App() {
     </header>
     <main id="main" className="shell" tabIndex="-1"><Page /></main>
     <footer className="site-footer"><div className="shell"><span>{brand}</span><a href="/#about">{text.about}</a></div></footer>
+    <Analytics />
   </LocaleContext.Provider>;
 }
 
